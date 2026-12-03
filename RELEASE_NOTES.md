@@ -3,6 +3,23 @@
 Changes in ChamberSim Reloaded. Pre-built binaries are on the
 [releases page](https://github.com/Schildkroet/ChamberSim-Reloaded/releases).
 
+## 0.19
+
+### Added and changed
+
+- **Cast lead bullets in pistol and revolver cartridges (Physical Model)** slide with half the stress of a jacketed
+  bullet, as lead bullets in rifles already did (0.45 x). Fitted on the lead-bullet loads of the Lyman Reloading
+  Handbook 50th edition and the MidwayUSA LoadMap: velocity rms 8.3 % to 7.4 % (the model was 4.2 % too slow, now 2.0 %),
+  peak pressure unchanged. Rifle, shotgun and jacketed loads, and the Original profile, are unchanged. Cast bullet
+  lengths are still estimated, so cast loads stay less accurate (9 to 11 % velocity rms) than jacketed ones.
+- **Powders.** New records for Hodgdon HS-7 and IMR SR 7625, fitted to 1,195 and 849 published loads (velocity error
+  11.6 % and 7.3 % rms, pressure 27.9 % and 17.7 %: handgun powders, use with more caution).
+- **Load data.** The Hornady Handbook 10th edition (8,609 new loads), the Lyman Reloading Handbook 50th edition
+  (6,104 jacketed and 4,432 cast loads, with pressures) and the MidwayUSA LoadMap ladders for 9 mm, .357 Magnum,
+  .44 Magnum and .45 ACP (26,565 loads with pressures) were added to the loads the powders are fitted to. The
+  rifle and pistol powder values stayed (a refit changed the pistol pressure error from 15.5 % to 13.1 % but the
+  velocity error from 8.4 % to 8.9 %, which is no gain).
+
 ## 0.18
 
 ### Added and changed
