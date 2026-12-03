@@ -121,6 +121,11 @@ Both publish measured pressures with every load, so `csr_fitdata --use-pressure`
   length of the table's first row), per powder the start and the maximum load with velocity, case and primer; no pressures, no twist. 4,757 samples of 212 PDFs (65 cartridges,
   Accurate, Alliant, Hodgdon, IMR, Ramshot, Vihtavuori and Winchester powders). The shipped powder records reproduce the rifle loads (4,285 simulated) with 5.2 % velocity rms
   (bias +1.2 %); only 41 handgun loads can be simulated (powders without records: BE-86, Sport Pistol, CFE Pistol, AutoComp) with 6.5 %.
+- `handbook_csv_import.py` turns transcribed load tables (CSV, one row per ladder step or per start / maximum load) of the Hornady Handbook 10th edition, the Lyman Reloading
+  Handbook 50th edition and the MidwayUSA LoadMap ladders (357 Magnum, 44 Remington Magnum, 45 ACP, 9 mm) into sample files (`hornady10_samples.csv`, `lyman50_samples.csv`,
+  `lyman50_cast_samples.csv` with `gmaterial` = lead, `midway_samples.csv`) and drops what an existing sample file already has. The tables name no barrel: it is taken from the
+  existing samples of the cartridge (`barrel_assumed` = 1). Lyman psi and the MidwayUSA psi become `pressure_bar` (C.U.P. is left out). 2026-12-03: 8,609 new Hornady, 6,104 Lyman
+  (2,046 with psi), 4,432 Lyman cast (473) and 26,565 MidwayUSA samples (all with psi); HS-7 and SR 7625 got records from them.
 - `by_maker.py` sorts all sample files by the maker of the powder and writes `sources/samples/by_maker/<maker>.csv` (Hodgdon, IMR, Winchester, Accurate, Ramshot, Alliant, ADI,
   Vectan, Vihtavuori, Lovex, Reload Swiss, RWS-Rottweil, Norma): the loads of every source for the maker's powders, identical loads once, a column `source` names the file.
   A source that lists powders of many makers (the H&N catalogue, a bullet maker's PDF such as Barnes) is split among the makers' files; run the script again after
