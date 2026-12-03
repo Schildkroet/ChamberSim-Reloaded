@@ -40,6 +40,8 @@ reference runs (table below) got worse: peak pressure mean 29.3 -> 39.5 %, max 9
 
 *2026-11-02, lead bullets:* projectile records and loads have a bullet material (`gmaterial`: empty = jacketed, `lead` = cast or swaged lead without a jacket). Against the cast-bullet loads of the Lyman Cast Bullet Handbook (3rd ed. 1980 and 4th ed. 2010, extracted from scans; the powders' Ba as fitted on the jacketed loads; loads more than 20 % off left out as misreadings) the model predicted the rifle loads too slow (-2.4 %) and their pressure too high (median +15.6 % on 62 loads with psi): less sliding friction than a jacket explains both, a lower engraving resistance does not. A lead bullet in a rifle cartridge now slides with 0.45 x the stress (`leadSlideFactor`, fitted on half of the cartridges and tested on the other: 7.38 / 7.10 % -> 5.96 / 6.28 % velocity rms; all rifle cast loads 7.24 -> 6.12 %, pressure median +15.6 -> +10.3 %). Pistol and revolver cast loads (about 650) gain nothing from any factor (the two halves disagree), their factor is 1. Shotgun: not concerned. Jacketed bullets and the reference runs of the original program are unchanged; 61 project records of unplated lead bullets (LRN, LSWC, LWC, "Lead", "Blei", ...) are marked.
 
+*2026-12-03, pistol lead bullets:* the Lyman Reloading Handbook 50th edition (4,432 cast loads, 473 with psi) and the lead bullets of the MidwayUSA LoadMap ladders (2,962 loads with psi) gave pistol and revolver cast loads a consistent signal: with the jacketed sliding stress the model was too slow (MidwayUSA -4.2 %, Lyman -1.7 % velocity bias; rms 8.3 / 11.2 %). `leadSlideFactorHandgun` 1.0 -> 0.5: MidwayUSA 8.3 -> 7.4 % rms (bias -2.0 %), Lyman 11.2 -> 11.3 % rms (bias -0.1 %); pressure rms unchanged (16.1 / 19.6 %). Rifle (0.45) and shotgun unchanged: on the 50th edition's 2,187 rifle cast loads the factor is flat within 1 point (9.1 % rms, bias +2.8 %). All Lyman cast bullets have estimated lengths (no mould records), which limits the accuracy more than the factor. Jacketed bullets and the original's profile are unchanged.
+
 Before = the constants until 2026-10-04, after = the constants of that date (the same fit on the same data, 106 powders,
 about 42,000 loads of Hodgdon, Western, Lovex, Reload Swiss, Vihtavuori, ADI and Vectan):
 
@@ -177,7 +179,7 @@ without a trend). Open: a heat loss that depends on time or gas temperature.
 | Other | 1 | 60.2 % | 60.2 % | 5.9 % | 5.9 % | 80.8 % |
 | **All runs** | 501 | 67.2 % | 363.4 % | 9.1 % | 50.4 % | 45.8 % |
 
-_Absolute deviations against 502 runs of the original program; updated 2026-11-18 with `tools/update_accuracy.py`. "Curve shape" is the rms relative pressure error along the barrel (where the pressure is above 5 % of its maximum). The charge-too-high rule matches the original for all tested loads._
+_Absolute deviations against 502 runs of the original program; updated 2026-12-03 with `tools/update_accuracy.py`. "Curve shape" is the rms relative pressure error along the barrel (where the pressure is above 5 % of its maximum). The charge-too-high rule matches the original for all tested loads._
 <!-- accuracy:end -->
 
 Unusual loads, other powders and other cartridges than the ones tested can deviate more. The known weak spot is

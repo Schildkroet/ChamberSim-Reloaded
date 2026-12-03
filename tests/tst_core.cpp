@@ -3120,12 +3120,14 @@ void CoreTest::leadBulletSlidesMoreEasily()
     // the original's model has no material
     const csr::Calibration original = csr::calibrationFor(csr::CalibrationProfile::Original);
     QCOMPARE(csr::simulate(inL, original).muzzleVelocity_ms, csr::simulate(inJ, original).muzzleVelocity_ms);
-    // a handgun's lead bullet: the jacketed friction (factor 1); the material still sets the density of the nose estimate, so compare with
-    // the one-calibre nose
+    // a handgun's lead bullet slides with half the jacketed stress (leadSlideFactorHandgun, fitted on the Lyman 50th cast and MidwayUSA lead loads);
+    // the material still sets the density of the nose estimate, so compare with the one-calibre nose
     csr::SimInput handJ = inJ, handL = inL;
     handJ.handgun = handL.handgun = true;
     csr::Calibration oneCalibre = cal;
     oneCalibre.noseFromMass = 0.0;
+    QVERIFY(csr::simulate(handL, oneCalibre).muzzleVelocity_ms > csr::simulate(handJ, oneCalibre).muzzleVelocity_ms);
+    oneCalibre.leadSlideFactorHandgun = 1.0;  // the jacketed friction: the same velocity
     QCOMPARE(csr::simulate(handL, oneCalibre).muzzleVelocity_ms, csr::simulate(handJ, oneCalibre).muzzleVelocity_ms);
 
     // *.csrload keeps it, the *.grtload export leaves it out

@@ -1114,7 +1114,7 @@ Calibration calibrationFor(CalibrationProfile profile)
         cal.neckStressHandgun_MPa = 0.689956;
         cal.slideStressHandgun_MPa = 0.735815;
         cal.slideInterferenceHandgun = 0.941458;
-        cal.leadSlideFactorHandgun = 1.0;
+        cal.leadSlideFactorHandgun = 0.5;
         cal.heatTransferFactorHandgun = 0.0831061;
         cal.heatVelocityHandgun_ms = 195.953;
         cal.gasConstantHandgun_JkgK = 327.644;
