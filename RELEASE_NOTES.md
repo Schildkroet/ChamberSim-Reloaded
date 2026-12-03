@@ -7,6 +7,14 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
 
 ### Added and changed
 
+- **Languages.** Spanish, Swedish and Norwegian (Bokmål) join German, French and Italian, with flags in the language
+  menu; the system languages "no" and "nn" select Norwegian. German, French and Italian got the strings that were
+  missing (case volume, V0 column error, About header, license).
+- **Input panels:** the tooltip of each field says what it means and how it changes the result, with the file key in
+  small print below. Translated into all six languages.
+- **Garmin ShotView import** (Measurements): the Excel export (`.xlsx`) is read directly, one sheet per session, which
+  becomes one series.
+- **Bullet data.** Barnes TAC-TX 32470 (6mm ARC 90 gr) and TTSX 30187 / 30188 (.224 55 / 62 gr).
 - **Cast lead bullets in pistol and revolver cartridges (Physical Model)** slide with half the stress of a jacketed
   bullet, as lead bullets in rifles already did (0.45 x). Fitted on the lead-bullet loads of the Lyman Reloading
   Handbook 50th edition and the MidwayUSA LoadMap: velocity rms 8.3 % to 7.4 % (the model was 4.2 % too slow, now 2.0 %),
