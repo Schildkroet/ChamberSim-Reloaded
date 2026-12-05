@@ -27,6 +27,7 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QDir>
 #include <QFile>
@@ -132,6 +133,10 @@ MeasurementView::MeasurementView(QWidget *parent)
     , m_newSeries(new QPushButton(tr("New series")))
     , m_removeSeries(new QPushButton(tr("Remove series")))
     , m_title(new QLineEdit)
+    , m_useSeries(new QCheckBox(tr("Use this series")))
+    , m_temperature(new QLineEdit)
+    , m_airPressure(new QLineEdit)
+    , m_humidity(new QLineEdit)
     , m_charges(new QTableWidget(0, ColumnCount))
     , m_shots(new QTableWidget(0, ShotColumnCount))
     , m_note(new QLineEdit)
@@ -149,6 +154,14 @@ MeasurementView::MeasurementView(QWidget *parent)
 {
     m_title->setPlaceholderText(tr("Title of the measurement series"));
     m_seriesBox->setToolTip(tr("The measurement series of this load (for example one per range session or rifle)"));
+    m_useSeries->setToolTip(tr("Series that are not used stay in the load but are left out of the fit to the measurements"));
+    m_temperature->setPlaceholderText(tr("not recorded"));
+    m_airPressure->setPlaceholderText(tr("not recorded"));
+    m_humidity->setPlaceholderText(tr("not recorded"));
+    m_temperature->setToolTip(tr("Air temperature during this session (recorded with the series, not used by the simulation)"));
+    m_airPressure->setToolTip(tr("Air pressure during this session (recorded with the series, not used by the simulation)"));
+    m_humidity->setToolTip(tr("Relative humidity during this session in % (recorded with the series, not used by the simulation)"));
+    for (QLineEdit *e : {m_temperature, m_airPressure, m_humidity}) e->setMaximumWidth(110);
     m_newSeries->setToolTip(tr("Start another, empty measurement series"));
     m_removeSeries->setToolTip(tr("Remove the shown series with all its charges (the last one stays, but is emptied)"));
     m_addCharge->setIcon(style()->standardIcon(QStyle::SP_FileDialogNewFolder));
@@ -198,6 +211,19 @@ MeasurementView::MeasurementView(QWidget *parent)
     seriesBar->addWidget(new QLabel(tr("Title:")));
     seriesBar->addWidget(m_title, 1);
 
+    m_temperatureLabel = new QLabel;
+    m_airPressureLabel = new QLabel;
+    auto *conditionBar = new QHBoxLayout;
+    conditionBar->addWidget(m_useSeries);
+    conditionBar->addSpacing(16);
+    conditionBar->addWidget(m_temperatureLabel);
+    conditionBar->addWidget(m_temperature);
+    conditionBar->addWidget(m_airPressureLabel);
+    conditionBar->addWidget(m_airPressure);
+    conditionBar->addWidget(new QLabel(tr("Humidity [%]:")));
+    conditionBar->addWidget(m_humidity);
+    conditionBar->addStretch(1);
+
     auto *shotBar = new QHBoxLayout;
     shotBar->addWidget(m_addShot);
     shotBar->addWidget(m_removeShot);
@@ -224,6 +250,7 @@ MeasurementView::MeasurementView(QWidget *parent)
     auto *tl = new QVBoxLayout(top);
     tl->setContentsMargins(0, 0, 0, 0);
     tl->addLayout(seriesBar);
+    tl->addLayout(conditionBar);
     tl->addLayout(bar);
     tl->addWidget(m_hint);
     tl->addWidget(m_charges, 1);
@@ -264,6 +291,16 @@ MeasurementView::MeasurementView(QWidget *parent)
                 refreshShots();
                 updateButtons();
             });
+    connect(m_useSeries, &QCheckBox::toggled, this,
+            [this](bool use)
+            {
+                if (m_updating || use != data().ignored) return;
+                data().ignored = !use;
+                refreshSeriesBox();
+                emit edited();
+            });
+    for (QLineEdit *e : {m_temperature, m_airPressure, m_humidity})
+        connect(e, &QLineEdit::editingFinished, this, &MeasurementView::onConditionEdited);
     connect(m_title, &QLineEdit::editingFinished, this,
             [this]
             {
@@ -304,7 +341,10 @@ void MeasurementView::refreshSeriesBox()
     const QScopedValueRollback updating(m_updating, true);
     m_seriesBox->clear();
     for (std::size_t i = 0; i < m_series.size(); ++i)
-        m_seriesBox->addItem(m_series[i].title.isEmpty() ? tr("Series %1").arg(i + 1) : m_series[i].title);
+    {
+        const QString name = m_series[i].title.isEmpty() ? tr("Series %1").arg(i + 1) : m_series[i].title;
+        m_seriesBox->addItem(m_series[i].ignored ? tr("%1 (not used)").arg(name) : name);
+    }
     m_seriesBox->setCurrentIndex(m_index);
     m_seriesBox->setEnabled(m_series.size() > 1);
     m_removeSeries->setEnabled(m_series.size() > 1 || !data().charges.empty());
@@ -395,8 +435,44 @@ MeasurementView::Simulated MeasurementView::simulated(double charge_g)
     return s;
 }
 
+void MeasurementView::refreshConditions()
+{
+    const QScopedValueRollback updating(m_updating, true);
+    const csr::Measurement &m = data();
+    m_useSeries->setChecked(!m.ignored);
+    m_temperatureLabel->setText(tr("Temperature [%1]:").arg(symbol(Quantity::Temperature)));
+    m_airPressureLabel->setText(tr("Air pressure [%1]:").arg(symbol(Quantity::Pressure)));
+    m_temperature->setText(m.temperature_c ? shownValue(*m.temperature_c, Quantity::Temperature, 1) : QString());
+    m_airPressure->setText(m.airPressure_bar ? shownValue(*m.airPressure_bar, Quantity::Pressure, 3) : QString());
+    m_humidity->setText(m.humidity_percent ? QString::number(*m.humidity_percent, 'f', 0) : QString());
+}
+
+void MeasurementView::onConditionEdited()
+{
+    if (m_updating) return;
+    const auto read = [](QLineEdit *e, Quantity q) -> std::optional<double>
+    {
+        if (e->text().trimmed().isEmpty()) return std::nullopt;
+        return csr::units::parseToBase(e->text(), unitOf(q));
+    };
+    csr::Measurement &m = data();
+    const auto temperature = read(m_temperature, Quantity::Temperature);
+    const auto pressure = read(m_airPressure, Quantity::Pressure);
+    std::optional<double> humidity;
+    bool ok = false;
+    const double h = QLocale().toDouble(m_humidity->text().trimmed().remove(u'%'), &ok);
+    if (ok && h >= 0.0 && h <= 100.0) humidity = h;
+    const bool same = temperature == m.temperature_c && pressure == m.airPressure_bar && humidity == m.humidity_percent;
+    m.temperature_c = temperature;
+    m.airPressure_bar = pressure;
+    m.humidity_percent = humidity;
+    refreshConditions();  // shows what was understood; unreadable input is dropped
+    if (!same) emit edited();
+}
+
 void MeasurementView::refreshAll()
 {
+    refreshConditions();
     m_title->setText(data().title);
     m_charges->setHorizontalHeaderLabels({tr("Name"), tr("Charge [%1]").arg(symbol(Quantity::BulletMass)), tr("Shots"),
                                           tr("Velocity [%1]").arg(symbol(Quantity::Velocity)), tr("SD"), tr("ES"), tr("Simulated"), tr("Δ"),

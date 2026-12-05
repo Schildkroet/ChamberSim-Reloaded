@@ -1587,7 +1587,7 @@ Eksportere den likevel?</translation>
 <context>
     <name>MeasurementView</name>
     <message>
-        <location filename="../src/app/measurementview.cpp" line="+132"/>
+        <location filename="../src/app/measurementview.cpp" line="+133"/>
         <source>New series</source>
         <translation>Ny serie</translation>
     </message>
@@ -1597,7 +1597,12 @@ Eksportere den likevel?</translation>
         <translation>Fjern serie</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+2"/>
+        <source>Use this series</source>
+        <translation>Bruk denne serien</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>Add charge</source>
         <translation>Legg til kruttmengde</translation>
     </message>
@@ -1628,13 +1633,13 @@ Eksportere den likevel?</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+498"/>
+        <location line="+569"/>
         <location line="+12"/>
         <source>Import chronograph file</source>
         <translation>Importer kronograffil</translation>
     </message>
     <message>
-        <location line="-509"/>
+        <location line="-580"/>
         <source>Fit to measurements</source>
         <translation>Tilpass til målingene</translation>
     </message>
@@ -1650,6 +1655,33 @@ Eksportere den likevel?</translation>
     </message>
     <message>
         <location line="+1"/>
+        <source>Series that are not used stay in the load but are left out of the fit to the measurements</source>
+        <translation>Serier som ikke brukes blir værende i ladningen, men hoppes over ved tilpasning til målingene</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>not recorded</source>
+        <translation>ikke registrert</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Air temperature during this session (recorded with the series, not used by the simulation)</source>
+        <translation>Lufttemperatur under denne økten (lagres med serien, brukes ikke av simuleringen)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Air pressure during this session (recorded with the series, not used by the simulation)</source>
+        <translation>Lufttrykk under denne økten (lagres med serien, brukes ikke av simuleringen)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Relative humidity during this session in % (recorded with the series, not used by the simulation)</source>
+        <translation>Relativ luftfuktighet under denne økten i % (lagres med serien, brukes ikke av simuleringen)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>Start another, empty measurement series</source>
         <translation>Start en ny, tom måleserie</translation>
     </message>
@@ -1694,12 +1726,12 @@ Eksportere den likevel?</translation>
         <translation>Legg til skudd fra utklippstavlen: ett skudd per linje, hastighet og eventuelt topptrykket i de viste enhetene (f.eks. kopiert fra en kronografeksport eller et regneark)</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Read the shots of a Garmin Xero (FIT or CSV), MagnetoSpeed or Labradar file (Labradar: the &quot;Report.csv&quot; of a series)</source>
-        <translation>Les skuddene fra en Garmin Xero-fil (FIT eller CSV), MagnetoSpeed- eller Labradar-fil (Labradar: «Report.csv» for en serie)</translation>
+        <location line="+2"/>
+        <source>Read the shots of a Garmin Xero (FIT, CSV or Excel), MagnetoSpeed or Labradar file (Labradar: the &quot;Report.csv&quot; of a series)</source>
+        <translation>Leser skuddene fra en Garmin Xero- (FIT, CSV eller Excel), MagnetoSpeed- eller Labradar-fil (Labradar: «Report.csv» for en serie)</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>Note (rifle, chronograph, conditions, …)</source>
         <translation>Notat (våpen, kronograf, forhold, …)</translation>
     </message>
@@ -1719,17 +1751,37 @@ Eksportere den likevel?</translation>
         <translation>Tittel:</translation>
     </message>
     <message>
-        <location line="+101"/>
+        <location line="+12"/>
+        <source>Humidity [%]:</source>
+        <translation>Luftfuktighet [%]:</translation>
+    </message>
+    <message>
+        <location line="+113"/>
         <source>MEASUREMENTS %1</source>
         <translation>MÅLINGER %1</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Series %1</source>
         <translation>Serie %1</translation>
     </message>
     <message>
-        <location line="+94"/>
+        <location line="+1"/>
+        <source>%1 (not used)</source>
+        <translation>%1 (brukes ikke)</translation>
+    </message>
+    <message>
+        <location line="+97"/>
+        <source>Temperature [%1]:</source>
+        <translation>Temperatur [%1]:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Air pressure [%1]:</source>
+        <translation>Lufttrykk [%1]:</translation>
+    </message>
+    <message>
+        <location line="+33"/>
         <source>Name</source>
         <translation>Navn</translation>
     </message>
@@ -1862,8 +1914,8 @@ Eksportere den likevel?</translation>
     </message>
     <message>
         <location line="+153"/>
-        <source>Chronograph files (*.fit *.FIT *.csv *.CSV);;All files (*)</source>
-        <translation>Kronograffiler (*.fit *.FIT *.csv *.CSV);;Alle filer (*)</translation>
+        <source>Chronograph files (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX);;All files (*)</source>
+        <translation>Kronografiler (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX);;Alle filer (*)</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -3114,7 +3166,7 @@ trykk Δ</translation>
 <context>
     <name>csr</name>
     <message>
-        <location filename="../src/core/chronograph.cpp" line="+88"/>
+        <location filename="../src/core/chronograph.cpp" line="+92"/>
         <source>Series %1</source>
         <translation>Serie %1</translation>
     </message>
@@ -3123,11 +3175,12 @@ trykk Δ</translation>
         <location line="+98"/>
         <location line="+120"/>
         <location line="+73"/>
+        <location line="+192"/>
         <source>The file contains no shots.</source>
         <translation>Filen inneholder ingen skudd.</translation>
     </message>
     <message>
-        <location line="-223"/>
+        <location line="-415"/>
         <source>The file has no V0 column.</source>
         <translation>Filen har ingen V0-kolonne.</translation>
     </message>
@@ -3165,7 +3218,8 @@ trykk Δ</translation>
         <translation>Denne FIT-filen er ikke en skuddøkt fra en kronograf.</translation>
     </message>
     <message>
-        <location line="+107"/>
+        <location line="+235"/>
+        <location line="+62"/>
         <source>Not a Garmin Xero, MagnetoSpeed or Labradar file.</source>
         <translation>Ikke en Garmin Xero-, MagnetoSpeed- eller Labradar-fil.</translation>
     </message>

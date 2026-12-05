@@ -102,6 +102,7 @@ private slots:
     void physicalCaliberScale();
     void measurementStatistics();
     void measurementIgnoredShotsAndRemarks();
+    void measurementIgnoredSeriesAndConditions();
     void simInputFromLoad();
     void chargeTooHighIsRejected();
     void temperatureCoefficients();
@@ -1348,6 +1349,43 @@ void CoreTest::measurementStatistics()
 
 // An ignored shot stays in the series (own format) but not in the statistics; the *.grtload export leaves it out.
 // The remark is the shot's name attribute, which the original writes empty.
+void CoreTest::measurementIgnoredSeriesAndConditions()
+{
+    std::vector<csr::Measurement> series(2);
+    for (int i = 0; i < 2; ++i)
+    {
+        series[static_cast<std::size_t>(i)].title = QStringLiteral("S%1").arg(i + 1);
+        series[static_cast<std::size_t>(i)].charges = {csr::MeasuredCharge::create(u"A"_s, 2.5)};
+        series[static_cast<std::size_t>(i)].charges[0].shots = {{.velocity_ms = 800.0 + 10.0 * i}};
+    }
+    series[1].ignored = true;
+    series[0].temperature_c = 21.5;
+    series[0].airPressure_bar = 1.013;
+    series[0].humidity_percent = 45.0;
+    const QString appendix = csr::writeMeasurements(u"<note index=\"1\" />"_s, series);
+    const auto back = csr::readMeasurements(appendix);
+    QCOMPARE(back.size(), std::size_t{2});
+    QVERIFY(!back[0].ignored);
+    QVERIFY(back[1].ignored);
+    QCOMPARE(*back[0].temperature_c, 21.5);
+    QCOMPARE(*back[0].airPressure_bar, 1.013);
+    QCOMPARE(*back[0].humidity_percent, 45.0);
+    QVERIFY(!back[1].temperature_c);
+
+    // clearing a value removes the attribute
+    auto edited = back;
+    edited[0].temperature_c.reset();
+    edited[1].ignored = false;
+    const auto again = csr::readMeasurements(csr::writeMeasurements(appendix, edited));
+    QVERIFY(!again[0].temperature_c);
+    QVERIFY(!again[1].ignored);
+
+    // the export for the original leaves the ignored series out
+    const auto exported = csr::readMeasurements(csr::withoutIgnoredShots(appendix));
+    QCOMPARE(exported.size(), std::size_t{1});
+    QCOMPARE(exported[0].title, u"S1"_s);
+}
+
 void CoreTest::measurementIgnoredShotsAndRemarks()
 {
     csr::Measurement m{.title = u"M"_s, .charges = {csr::MeasuredCharge::create(u"A"_s, 2.5)}, .attributes = {}};

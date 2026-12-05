@@ -3,6 +3,16 @@
 Changes in ChamberSim Reloaded. Pre-built binaries are on the
 [releases page](https://github.com/Schildkroet/ChamberSim-Reloaded/releases).
 
+## 0.20
+
+### Added and changed
+
+- **Measurements: use or leave out a series.** Each series has a "Use this series" checkbox. A series that is switched
+  off stays in the load but is left out of "Fit to measurements" and of a `*.grtload` export (the original does not
+  know the flag); the series list marks it "(not used)".
+- **Measurements: weather per series.** Temperature, air pressure and humidity of a session are stored with its series
+  (optional, shown in your units). They are only recorded; the simulation does not use them.
+
 ## 0.19
 
 ### Added and changed

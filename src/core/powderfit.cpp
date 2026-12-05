@@ -272,6 +272,7 @@ std::vector<Sample> samples(const LoadFile &load, const QString &source, QString
     for (const Measurement &m : series)
         for (const MeasuredCharge &c : m.charges)
         {
+            if (m.ignored) continue;
             const ShotStatistics v = velocityStatistics(c);
             if (v.count == 0) continue;
             const ShotStatistics p = pressureStatistics(c);

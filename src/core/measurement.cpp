@@ -109,7 +109,16 @@ MeasuredCharge readCharge(QXmlStreamReader &r)
 void writeBlock(QXmlStreamWriter &w, const Measurement &m)
 {
     w.writeStartElement(u"Measurement"_s);
-    writeAttributes(w, m.attributes, {{u"title"_s, percentEncode(m.title)}});
+    // the optional attributes are written only while set
+    RawAttributes raw = m.attributes;
+    std::erase_if(raw, [](const auto &p)
+                  { return p.first == u"ignored" || p.first == u"temperature" || p.first == u"airpressure" || p.first == u"humidity"; });
+    RawAttributes own{{u"title"_s, percentEncode(m.title)}};
+    if (m.ignored) own.emplace_back(u"ignored"_s, u"true"_s);
+    if (m.temperature_c) own.emplace_back(u"temperature"_s, number(*m.temperature_c));
+    if (m.airPressure_bar) own.emplace_back(u"airpressure"_s, number(*m.airPressure_bar));
+    if (m.humidity_percent) own.emplace_back(u"humidity"_s, number(*m.humidity_percent));
+    writeAttributes(w, raw, own);
     for (const MeasuredCharge &c : m.charges)
     {
         w.writeStartElement(u"charge"_s);
@@ -210,6 +219,16 @@ std::vector<Measurement> readMeasurements(const QString &appendixXml)
         Measurement m;
         m.attributes = rawAttributes(r.attributes());
         m.title = percentDecode(attribute(m.attributes, u"title"));
+        m.ignored = attribute(m.attributes, u"ignored") == u"true";
+        const auto optional = [&](QStringView name) -> std::optional<double>
+        {
+            bool ok = false;
+            const double v = attribute(m.attributes, name).toDouble(&ok);
+            return ok ? std::optional<double>(v) : std::nullopt;
+        };
+        m.temperature_c = optional(u"temperature");
+        m.airPressure_bar = optional(u"airpressure");
+        m.humidity_percent = optional(u"humidity");
         while (r.readNextStartElement())
         {
             if (r.name() == u"charge") m.charges.push_back(readCharge(r));
@@ -281,7 +300,7 @@ QString writeMeasurement(const QString &appendixXml, const Measurement &m)
 QString withoutIgnoredShots(const QString &appendixXml)
 {
     std::vector<Measurement> series = readMeasurements(appendixXml);
-    bool any = false;
+    bool any = std::erase_if(series, [](const Measurement &m) { return m.ignored; }) > 0;
     for (Measurement &m : series)
         for (MeasuredCharge &c : m.charges) any |= std::erase_if(c.shots, [](const Shot &s) { return s.ignored; }) > 0;
     return any ? writeMeasurements(appendixXml, series) : appendixXml;

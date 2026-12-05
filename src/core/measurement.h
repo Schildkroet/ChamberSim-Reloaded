@@ -62,12 +62,18 @@ struct MeasuredCharge
     [[nodiscard]] static MeasuredCharge create(const QString &name, double charge_g);
 };
 
-// The measurement results of a load ("Measurement" tab of the original program).
+// The measurement results of a load ("Measurement" tab of the original program). An ignored series stays in the file
+// but is left out of the fit (and of a *.grtload export, the original does not know the flag). The weather of the
+// session is optional and only recorded (attributes temperature [degC], airpressure [bar], humidity [%]).
 struct Measurement
 {
     QString title;
     std::vector<MeasuredCharge> charges;
     RawAttributes attributes;  // index, showinreport, title, ... as read
+    bool ignored{};
+    std::optional<double> temperature_c;
+    std::optional<double> airPressure_bar;
+    std::optional<double> humidity_percent;
 };
 
 struct ShotStatistics
@@ -98,7 +104,7 @@ struct ShotStatistics
 [[nodiscard]] std::optional<Measurement> readMeasurement(const QString &appendixXml);
 [[nodiscard]] QString writeMeasurement(const QString &appendixXml, const Measurement &m);
 
-// The appendix without the ignored shots (for the *.grtload export); unchanged if there are none.
+// The appendix without the ignored shots and series (for the *.grtload export); unchanged if there are none.
 [[nodiscard]] QString withoutIgnoredShots(const QString &appendixXml);
 
 }  // namespace csr

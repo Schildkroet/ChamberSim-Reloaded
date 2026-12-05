@@ -30,6 +30,7 @@
 #include <map>
 #include <vector>
 
+class QCheckBox;
 class QComboBox;
 class QLabel;
 class QLineEdit;
@@ -103,6 +104,8 @@ private:
     void refreshCharges();
     void refreshShots();
     void refreshChart();
+    void refreshConditions();
+    void onConditionEdited();
     void updateButtons();
     void onChargeChanged(int row, int column);
     void onShotChanged(int row, int column);
@@ -120,6 +123,12 @@ private:
     QPushButton *m_newSeries;
     QPushButton *m_removeSeries;
     QLineEdit *m_title;
+    QCheckBox *m_useSeries;
+    QLineEdit *m_temperature;
+    QLineEdit *m_airPressure;
+    QLineEdit *m_humidity;
+    QLabel *m_temperatureLabel{};
+    QLabel *m_airPressureLabel{};
     QTableWidget *m_charges;
     QTableWidget *m_shots;
     QLineEdit *m_note;

@@ -13,7 +13,12 @@ simulation and to fit the powder model.
 
 A load can have several *series* (for example one per range day or
 rifle). New series starts an empty series, Remove series deletes the
-shown one, and the title field names it. Inside a series:
+shown one, and the title field names it. Use this series switches the
+series off: it stays in the load, but Fit to measurements and the
+`*.grtload` export leave it out (the dropdown shows “not used”). The
+fields Temperature, Air pressure and Humidity record the weather of the
+session with the series; they are optional, in your chosen units, and the
+simulation does not use them. Inside a series:
 
 Add charge  
 adds a charge (the load’s charge, or the next ladder charge). Add ladder

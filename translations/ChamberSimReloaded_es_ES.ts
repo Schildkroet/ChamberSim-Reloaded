@@ -1587,7 +1587,7 @@ Export it anyway?</source>
 <context>
     <name>MeasurementView</name>
     <message>
-        <location filename="../src/app/measurementview.cpp" line="+132"/>
+        <location filename="../src/app/measurementview.cpp" line="+133"/>
         <source>New series</source>
         <translation>Nueva serie</translation>
     </message>
@@ -1597,7 +1597,12 @@ Export it anyway?</source>
         <translation>Quitar serie</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+2"/>
+        <source>Use this series</source>
+        <translation>Usar esta serie</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>Add charge</source>
         <translation>Añadir carga</translation>
     </message>
@@ -1628,13 +1633,13 @@ Export it anyway?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+498"/>
+        <location line="+569"/>
         <location line="+12"/>
         <source>Import chronograph file</source>
         <translation>Importar archivo del cronógrafo</translation>
     </message>
     <message>
-        <location line="-509"/>
+        <location line="-580"/>
         <source>Fit to measurements</source>
         <translation>Ajustar a las mediciones</translation>
     </message>
@@ -1650,6 +1655,33 @@ Export it anyway?</source>
     </message>
     <message>
         <location line="+1"/>
+        <source>Series that are not used stay in the load but are left out of the fit to the measurements</source>
+        <translation>Las series no usadas permanecen en la carga pero se omiten al ajustar a las mediciones</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>not recorded</source>
+        <translation>no registrado</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Air temperature during this session (recorded with the series, not used by the simulation)</source>
+        <translation>Temperatura del aire durante esta sesión (se guarda con la serie, no la usa la simulación)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Air pressure during this session (recorded with the series, not used by the simulation)</source>
+        <translation>Presión del aire durante esta sesión (se guarda con la serie, no la usa la simulación)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Relative humidity during this session in % (recorded with the series, not used by the simulation)</source>
+        <translation>Humedad relativa durante esta sesión en % (se guarda con la serie, no la usa la simulación)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>Start another, empty measurement series</source>
         <translation>Empezar otra serie de mediciones vacía</translation>
     </message>
@@ -1694,12 +1726,12 @@ Export it anyway?</source>
         <translation>Añadir disparos desde el portapapeles: un disparo por línea, la velocidad y opcionalmente la presión máxima en las unidades mostradas (p. ej. copiados de una exportación del cronógrafo o de una hoja de cálculo)</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Read the shots of a Garmin Xero (FIT or CSV), MagnetoSpeed or Labradar file (Labradar: the &quot;Report.csv&quot; of a series)</source>
-        <translation>Leer los disparos de un archivo de Garmin Xero (FIT o CSV), MagnetoSpeed o Labradar (Labradar: el «Report.csv» de una serie)</translation>
+        <location line="+2"/>
+        <source>Read the shots of a Garmin Xero (FIT, CSV or Excel), MagnetoSpeed or Labradar file (Labradar: the &quot;Report.csv&quot; of a series)</source>
+        <translation>Lee los disparos de un archivo Garmin Xero (FIT, CSV o Excel), MagnetoSpeed o Labradar (Labradar: el «Report.csv» de una serie)</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>Note (rifle, chronograph, conditions, …)</source>
         <translation>Nota (arma, cronógrafo, condiciones, …)</translation>
     </message>
@@ -1719,17 +1751,37 @@ Export it anyway?</source>
         <translation>Título:</translation>
     </message>
     <message>
-        <location line="+101"/>
+        <location line="+12"/>
+        <source>Humidity [%]:</source>
+        <translation>Humedad [%]:</translation>
+    </message>
+    <message>
+        <location line="+113"/>
         <source>MEASUREMENTS %1</source>
         <translation>MEDICIONES %1</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Series %1</source>
         <translation>Serie %1</translation>
     </message>
     <message>
-        <location line="+94"/>
+        <location line="+1"/>
+        <source>%1 (not used)</source>
+        <translation>%1 (no usada)</translation>
+    </message>
+    <message>
+        <location line="+97"/>
+        <source>Temperature [%1]:</source>
+        <translation>Temperatura [%1]:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Air pressure [%1]:</source>
+        <translation>Presión del aire [%1]:</translation>
+    </message>
+    <message>
+        <location line="+33"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
@@ -1862,8 +1914,8 @@ Export it anyway?</source>
     </message>
     <message>
         <location line="+153"/>
-        <source>Chronograph files (*.fit *.FIT *.csv *.CSV);;All files (*)</source>
-        <translation>Archivos del cronógrafo (*.fit *.FIT *.csv *.CSV);;Todos los archivos (*)</translation>
+        <source>Chronograph files (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX);;All files (*)</source>
+        <translation>Archivos de cronógrafo (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX);;Todos los archivos (*)</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -3114,7 +3166,7 @@ presión Δ</translation>
 <context>
     <name>csr</name>
     <message>
-        <location filename="../src/core/chronograph.cpp" line="+88"/>
+        <location filename="../src/core/chronograph.cpp" line="+92"/>
         <source>Series %1</source>
         <translation>Serie %1</translation>
     </message>
@@ -3123,11 +3175,12 @@ presión Δ</translation>
         <location line="+98"/>
         <location line="+120"/>
         <location line="+73"/>
+        <location line="+192"/>
         <source>The file contains no shots.</source>
         <translation>El archivo no contiene disparos.</translation>
     </message>
     <message>
-        <location line="-223"/>
+        <location line="-415"/>
         <source>The file has no V0 column.</source>
         <translation>El archivo no tiene columna V0.</translation>
     </message>
@@ -3165,7 +3218,8 @@ presión Δ</translation>
         <translation>Este archivo FIT no es una sesión de disparos de un cronógrafo.</translation>
     </message>
     <message>
-        <location line="+107"/>
+        <location line="+235"/>
+        <location line="+62"/>
         <source>Not a Garmin Xero, MagnetoSpeed or Labradar file.</source>
         <translation>No es un archivo de Garmin Xero, MagnetoSpeed ni Labradar.</translation>
     </message>
