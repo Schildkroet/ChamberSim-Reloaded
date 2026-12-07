@@ -2646,7 +2646,7 @@ pressione Δ</translation>
     <message>
         <location line="+5"/>
         <source>Force the selected model for GRT files (*.grtload)</source>
-        <translation type="unfinished"></translation>
+        <translation>Forza il modello selezionato per i file GRT (*.grtload)</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -2751,7 +2751,7 @@ pressione Δ</translation>
     <message>
         <location line="+9"/>
         <source>Off: a load whose file is a *.grtload of Gordon&apos;s Reloading Tool is simulated with GRT Original and the burn values in the file, whatever model is chosen above: the results are close to those of the original program. On: these files use the chosen model too. Loads saved as *.csrload always use the chosen model.</source>
-        <translation type="unfinished"></translation>
+        <translation>Disattivato: una carica il cui file è un *.grtload di Gordon&apos;s Reloading Tool viene simulata con GRT Original e i valori di combustione del file, qualunque sia il modello scelto sopra: i risultati sono vicini a quelli del programma originale. Attivato: anche questi file usano il modello scelto. Le cariche salvate come *.csrload usano sempre il modello scelto.</translation>
     </message>
     <message>
         <location line="+3"/>

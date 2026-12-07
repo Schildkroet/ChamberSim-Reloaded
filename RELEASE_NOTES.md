@@ -12,6 +12,15 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
   know the flag); the series list marks it "(not used)".
 - **Measurements: weather per series.** Temperature, air pressure and humidity of a session are stored with its series
   (optional, shown in your units). They are only recorded; the simulation does not use them.
+- **GRT files keep the original's model.** A `*.grtload` is calculated with GRT Original and the burn values in the file,
+  so the results stay close to what Gordon's Reloading Tool shows. The new setting "Force the selected model for GRT
+  files" (Settings > Solver, off by default) uses the selected model for them instead; it is a new setting, an earlier
+  value is not carried over. Its banner "Powder values differ from the database" is not shown for GRT files with GRT
+  Original.
+- **Save As `*.csrload` converts a GRT file.** The load takes the database's current powder values (and the physical
+  burn values) so it simulates correctly with the selected model when opened again; charge and other settings stay.
+  If the database's powder values were applied to an opened `*.grtload`, they are not written back to a `*.grtload`:
+  the file keeps the values it came with.
 
 ## 0.19
 

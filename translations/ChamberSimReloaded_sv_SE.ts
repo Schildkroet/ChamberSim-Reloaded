@@ -2646,7 +2646,7 @@ tryck Δ</translation>
     <message>
         <location line="+5"/>
         <source>Force the selected model for GRT files (*.grtload)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tvinga valt modell för GRT-filer (*.grtload)</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -2751,7 +2751,7 @@ tryck Δ</translation>
     <message>
         <location line="+9"/>
         <source>Off: a load whose file is a *.grtload of Gordon&apos;s Reloading Tool is simulated with GRT Original and the burn values in the file, whatever model is chosen above: the results are close to those of the original program. On: these files use the chosen model too. Loads saved as *.csrload always use the chosen model.</source>
-        <translation type="unfinished"></translation>
+        <translation>Av: En laddning vars fil är en *.grtload från Gordon&apos;s Reloading Tool simuleras med GRT Original och brinnvärdena i filen, oavsett vilken modell som valts ovan: resultaten ligger nära originalprogrammets. På: Dessa filer använder också den valda modellen. Laddningar som sparats som *.csrload använder alltid den valda modellen.</translation>
     </message>
     <message>
         <location line="+3"/>
