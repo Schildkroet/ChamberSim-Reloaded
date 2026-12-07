@@ -226,7 +226,7 @@ void GuiTest::initTestCase()
     QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
     UnitPreferences::instance().resetFieldUnits();
     UnitPreferences::instance().setSystem(csr::units::System::Original);
-    SolverPreferences::instance().setOriginalForGrtFiles(false);  // the other tests expect the chosen model for every file
+    SolverPreferences::instance().setForceModelForGrtFiles(true);  // the other tests expect the chosen model for every file
 
     const QString dbPath = QStringLiteral(CSR_SOURCE_DIR "/tools/GordonsReloadingTool.plain.db");
     if (!QFile::exists(dbPath)) QSKIP("plain database not available");
@@ -386,7 +386,9 @@ void GuiTest::grtFilesCanUseGrtOriginal()
 {
     auto &prefs = SolverPreferences::instance();
     QCOMPARE(prefs.profile(), csr::CalibrationProfile::Physical);
-    QVERIFY(!prefs.originalForGrtFiles());  // the shipped default is on; initTestCase switches it off for the other tests
+    QVERIFY(
+        prefs
+            .forceModelForGrtFiles());  // the shipped default is off (GRT Original); initTestCase forces the chosen model for the other tests
     LoadView view;
     QString error;
     QVERIFY2(view.load(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"), &error), qPrintable(error));
@@ -401,12 +403,12 @@ void GuiTest::grtFilesCanUseGrtOriginal()
 
     // Settings > Solver: the option, applied to the open load
     SettingsDialog dlg;
-    auto *box = dlg.findChild<QCheckBox *>(u"originalForGrtFiles"_s);
-    QVERIFY(box && !box->isChecked());
-    box->setChecked(true);
+    auto *box = dlg.findChild<QCheckBox *>(u"forceModelForGrtFiles"_s);
+    QVERIFY(box && box->isChecked());
+    box->setChecked(false);
     dlg.findChild<QDialogButtonBox *>()->button(QDialogButtonBox::Apply)->click();
-    QVERIFY(prefs.originalForGrtFiles());
-    QCOMPARE(QSettings().value(u"solver/originalForGrtFiles"_s).toBool(), true);
+    QVERIFY(!prefs.forceModelForGrtFiles());
+    QCOMPARE(QSettings().value(u"solver/forceModelForGrtFiles"_s).toBool(), false);
     QCOMPARE(prefs.profile(), csr::CalibrationProfile::Physical);  // the chosen model stays
     QCOMPARE(view.result().maxPressure_bar, original);             // exactly what GRT Original gives
     QCOMPARE(view.result().muzzleVelocity_ms, originalVelocity);
@@ -424,7 +426,7 @@ void GuiTest::grtFilesCanUseGrtOriginal()
     QVERIFY(view.save(dir.filePath(u"load.grtload"_s)));
     QCOMPARE(view.result().maxPressure_bar, original);
 
-    prefs.setOriginalForGrtFiles(false);  // as in initTestCase, for the other tests
+    prefs.setForceModelForGrtFiles(true);  // as in initTestCase, for the other tests
     QCOMPARE(view.result().maxPressure_bar, physical);
 }
 
@@ -2995,7 +2997,7 @@ void GuiTest::settingsInfoTextIsNotCutOff()
     for (int i = 0; i < 5; ++i) QApplication::processEvents();  // the labels grow, the layout and the dialog follow
     if (const QString shots = qEnvironmentVariable("CSR_SHOT_DIR"); !shots.isEmpty()) dlg.grab().save(shots + u"/settings.png"_s);
     // nothing overlaps its neighbour: the check box row under the model description starts below it
-    const QCheckBox *grtFiles = dlg.findChild<QCheckBox *>(u"originalForGrtFiles"_s);
+    const QCheckBox *grtFiles = dlg.findChild<QCheckBox *>(u"forceModelForGrtFiles"_s);
     QVERIFY(grtFiles);
     for (auto *label : dlg.findChildren<QLabel *>())
         if (label->wordWrap() && label->isVisible() && label->text().startsWith(u"Recommended"_s))

@@ -660,7 +660,7 @@ bool LoadView::save(const QString &path, QString *error)
     m_path = path;
     m_cleanDepth = static_cast<int>(m_undo.size());
     setModified(false);
-    if (converted || (isGrtFile() != wasGrtFile && SolverPreferences::instance().originalForGrtFiles()))
+    if (converted || (isGrtFile() != wasGrtFile && !SolverPreferences::instance().forceModelForGrtFiles()))
     {
         rebuildPanels();
         recompute();  // the model may change with the format, and the powder values with it

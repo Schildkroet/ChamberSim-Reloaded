@@ -405,29 +405,29 @@
     <name>LoadView</name>
     <message>
         <location filename="../src/app/loadview.cpp" line="+299"/>
-        <location line="+1086"/>
+        <location line="+1128"/>
         <source>Maximum pressure</source>
         <translation>Maksimaltrykk</translation>
     </message>
     <message>
-        <location line="-1078"/>
-        <location line="+1079"/>
+        <location line="-1120"/>
+        <location line="+1121"/>
         <source>Muzzle pressure</source>
         <translation>Munningstrykk</translation>
     </message>
     <message>
-        <location line="-1086"/>
+        <location line="-1128"/>
         <source>Projectile energy</source>
         <translation>Kulens energi</translation>
     </message>
     <message>
         <location line="-1"/>
-        <location line="+1088"/>
+        <location line="+1130"/>
         <source>Muzzle velocity</source>
         <translation>Utgangshastighet</translation>
     </message>
     <message>
-        <location line="-1087"/>
+        <location line="-1129"/>
         <source>Barrel time (BT)</source>
         <translation>Tid i løpet (BT)</translation>
     </message>
@@ -480,12 +480,12 @@
     <message>
         <location line="+96"/>
         <location line="+78"/>
-        <location line="+765"/>
+        <location line="+807"/>
         <source>Charge</source>
         <translation>Kruttmengde</translation>
     </message>
     <message>
-        <location line="-843"/>
+        <location line="-885"/>
         <source>Max. pressure</source>
         <translation>Maks. trykk</translation>
     </message>
@@ -522,21 +522,21 @@
     <message>
         <location line="-147"/>
         <location line="+147"/>
-        <location line="+196"/>
-        <location line="+597"/>
+        <location line="+229"/>
+        <location line="+606"/>
         <source>Projectile</source>
         <translation>Prosjektil</translation>
     </message>
     <message>
-        <location line="-939"/>
+        <location line="-981"/>
         <location line="+146"/>
-        <location line="+197"/>
-        <location line="+597"/>
+        <location line="+230"/>
+        <location line="+606"/>
         <source>Propellant</source>
         <translation>Krutt</translation>
     </message>
     <message>
-        <location line="-1004"/>
+        <location line="-1046"/>
         <location line="+211"/>
         <source>Select Caliber</source>
         <translation>Velg kaliber</translation>
@@ -555,12 +555,12 @@
     </message>
     <message>
         <location line="+14"/>
-        <location line="+216"/>
+        <location line="+249"/>
         <source>No database available</source>
         <translation>Ingen database tilgjengelig</translation>
     </message>
     <message>
-        <location line="-194"/>
+        <location line="-227"/>
         <source>Cartridge</source>
         <translation>Patron</translation>
     </message>
@@ -581,17 +581,17 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+651"/>
+        <location line="+693"/>
         <source>Measurements</source>
         <translation>Målinger</translation>
     </message>
     <message>
-        <location line="-650"/>
+        <location line="-692"/>
         <source>Report</source>
         <translation>Rapport</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+175"/>
         <source>Caliber / cartridge</source>
         <translation>Kaliber / patron</translation>
     </message>
@@ -611,7 +611,7 @@
         <translation>Tilbakestill setedybden (maksimal patronlengde)</translation>
     </message>
     <message>
-        <location line="+484"/>
+        <location line="+493"/>
         <source>Case volume</source>
         <translation>Hylsevolum</translation>
     </message>
@@ -636,12 +636,12 @@
         <translation>Prosjektillengde</translation>
     </message>
     <message>
-        <location line="-494"/>
+        <location line="-503"/>
         <source>Also set barrel length, seating depth and charge to the defaults of the new caliber</source>
         <translation>Sett også løpslengde, setedybde og kruttmengde til standardverdiene for det nye kaliberet</translation>
     </message>
     <message>
-        <location line="-453"/>
+        <location line="-486"/>
         <source>Bullet lead time (BLT)</source>
         <translation>Kulens forløpstid (BLT)</translation>
     </message>
@@ -656,7 +656,7 @@
         <translation>Løp</translation>
     </message>
     <message>
-        <location line="+458"/>
+        <location line="+491"/>
         <source>Show only bullets that fit the caliber</source>
         <translation>Vis bare kuler som passer til kaliberet</translation>
     </message>
@@ -697,7 +697,7 @@
         <translation> (tilpasset)</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+56"/>
         <source>&lt;b&gt;Powder values differ from the database.&lt;/b&gt; The load uses its own values of %1. &lt;a href=&quot;powder&quot;&gt;Use the database values…&lt;/a&gt;</source>
         <translation>&lt;b&gt;Kruttverdiene avviker fra databasen.&lt;/b&gt; Ladningen bruker egne verdier for %1. &lt;a href=&quot;powder&quot;&gt;Bruk databasens verdier…&lt;/a&gt;</translation>
     </message>
@@ -717,7 +717,7 @@ The charge and all other settings stay as they are.</source>
 Kruttmengden og alle andre innstillinger forblir som de er.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+18"/>
         <location line="+8"/>
         <source>Physical burn values</source>
         <translation>Fysiske brenneverdier</translation>
@@ -2645,8 +2645,8 @@ trykk Δ</translation>
     </message>
     <message>
         <location line="+5"/>
-        <source>Always use GRT Original for original GRT files (*.grtload)</source>
-        <translation>Bruk alltid GRT Original for originale GRT-filer (*.grtload)</translation>
+        <source>Force the selected model for GRT files (*.grtload)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
@@ -2750,8 +2750,8 @@ trykk Δ</translation>
     </message>
     <message>
         <location line="+9"/>
-        <source>A load whose file is a *.grtload of Gordon&apos;s Reloading Tool is simulated with GRT Original and the burn values in the file, whatever model is chosen above: the results are close to those of the original program. Loads saved as *.csrload use the chosen model.</source>
-        <translation>En ladning der filen er en *.grtload fra Gordon&apos;s Reloading Tool, simuleres med GRT Original og filens brenneverdier, uansett hvilken modell som er valgt ovenfor: resultatene ligger nær originalprogrammets. Ladninger lagret som *.csrload bruker den valgte modellen.</translation>
+        <source>Off: a load whose file is a *.grtload of Gordon&apos;s Reloading Tool is simulated with GRT Original and the burn values in the file, whatever model is chosen above: the results are close to those of the original program. On: these files use the chosen model too. Loads saved as *.csrload always use the chosen model.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
@@ -2832,7 +2832,7 @@ trykk Δ</translation>
 <context>
     <name>SolverPreferences</name>
     <message>
-        <location filename="../src/app/solverprefs.cpp" line="+76"/>
+        <location filename="../src/app/solverprefs.cpp" line="+77"/>
         <source>GRT Original</source>
         <translation>GRT Original</translation>
     </message>

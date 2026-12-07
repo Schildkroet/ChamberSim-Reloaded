@@ -67,12 +67,14 @@ different numbers; they are not exchangeable.
 
 ### Original GRT files.
 
-With Always use GRT Original for original GRT files (\*.grtload) a load
-whose file is a `.grtload` is always calculated with GRT Original and
+A load whose file is a `.grtload` is calculated with GRT Original and
 the burn values in the file, whatever model is selected. Its results are
 then close to those Gordon’s Reloading Tool shows for the same file (the
-results line says GRT Original (original GRT file, …)). Once the load is
-saved as a `.csrload`, it uses the selected model again.
+results line says GRT Original (original GRT file, …)). With Force the
+selected model for GRT files (\*.grtload) switched on, these files use
+the selected model like every other load. A load saved as a `.csrload`
+always uses the selected model; its powder values are then those of the
+database.
 
 <figure data-latex-placement="ht">
 <img src="images/propellant.png" />

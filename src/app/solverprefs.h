@@ -36,10 +36,11 @@ public:
     // Sets (and stores) the profile; `remember` false: for this run only (command line).
     void setProfile(csr::CalibrationProfile profile, bool remember = true);
 
-    // "GRT Original for original GRT files": a load whose file is the original program's *.grtload is simulated with GRT Original
-    // (the original's constants and the file's own burn values), whatever profile() is, so its results match the original program.
-    [[nodiscard]] bool originalForGrtFiles() const noexcept { return m_originalForGrtFiles; }
-    void setOriginalForGrtFiles(bool on);
+    // "Force the selected model for GRT files": off (the default), a load whose file is the original program's *.grtload is simulated
+    // with GRT Original (the original's constants and the file's own burn values), whatever profile() is, so its results match the
+    // original program; on, it uses profile() like every other load.
+    [[nodiscard]] bool forceModelForGrtFiles() const noexcept { return m_forceModelForGrtFiles; }
+    void setForceModelForGrtFiles(bool on);
     // The profile a load is simulated with (`grtFile`: its file is a *.grtload) and its constants.
     [[nodiscard]] csr::CalibrationProfile profileFor(bool grtFile) const noexcept;
     [[nodiscard]] const csr::Calibration &calibrationFor(bool grtFile) const noexcept;
@@ -57,5 +58,5 @@ private:
     SolverPreferences();
 
     csr::CalibrationProfile m_profile{csr::CalibrationProfile::Physical};
-    bool m_originalForGrtFiles{true};
+    bool m_forceModelForGrtFiles{false};
 };

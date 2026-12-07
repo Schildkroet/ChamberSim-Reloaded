@@ -24,7 +24,8 @@
 namespace
 {
 constexpr auto kSettingsKey = "solver/calibration";
-constexpr auto kOriginalForGrtFilesKey = "solver/originalForGrtFiles";
+// a new key: the earlier "solver/originalForGrtFiles" meant the opposite and is not read
+constexpr auto kForceModelForGrtFilesKey = "solver/forceModelForGrtFiles";
 }  // namespace
 
 SolverPreferences &SolverPreferences::instance()
@@ -38,7 +39,7 @@ SolverPreferences::SolverPreferences()
     const auto stored = fromKey(QSettings().value(QLatin1String(kSettingsKey)).toString());
     m_profile = stored.value_or(csr::CalibrationProfile::Physical);  // the default: the project's own physical model
     csr::setCalibrationProfile(m_profile);
-    m_originalForGrtFiles = QSettings().value(QLatin1String(kOriginalForGrtFilesKey), true).toBool();
+    m_forceModelForGrtFiles = QSettings().value(QLatin1String(kForceModelForGrtFilesKey), false).toBool();
 }
 
 void SolverPreferences::setProfile(csr::CalibrationProfile profile, bool remember)
@@ -50,17 +51,17 @@ void SolverPreferences::setProfile(csr::CalibrationProfile profile, bool remembe
     emit changed();
 }
 
-void SolverPreferences::setOriginalForGrtFiles(bool on)
+void SolverPreferences::setForceModelForGrtFiles(bool on)
 {
-    QSettings().setValue(QLatin1String(kOriginalForGrtFilesKey), on);
-    if (on == m_originalForGrtFiles) return;
-    m_originalForGrtFiles = on;
+    QSettings().setValue(QLatin1String(kForceModelForGrtFilesKey), on);
+    if (on == m_forceModelForGrtFiles) return;
+    m_forceModelForGrtFiles = on;
     emit changed();
 }
 
 csr::CalibrationProfile SolverPreferences::profileFor(bool grtFile) const noexcept
 {
-    return grtFile && m_originalForGrtFiles ? csr::CalibrationProfile::Original : m_profile;
+    return grtFile && !m_forceModelForGrtFiles ? csr::CalibrationProfile::Original : m_profile;
 }
 
 const csr::Calibration &SolverPreferences::calibrationFor(bool grtFile) const noexcept

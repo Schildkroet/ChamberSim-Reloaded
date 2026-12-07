@@ -473,10 +473,7 @@ In \menu{File}\sep\ui{Settings}\sep\ui{Solver} you select the model:
 \end{description}
 The model in use is shown in the results. The three models give different numbers; they are not exchangeable.
 
-\paragraph{Original GRT files.} With \ui{Always use GRT Original for original GRT files (*.grtload)} a load whose file is a \file{.grtload} is
-always calculated with GRT Original and the burn values in the file, whatever model is selected. Its results are then close to those Gordon's
-Reloading Tool shows for the same file (the results line says \ui{GRT Original (original GRT file, \dots)}). Once the load is saved as a
-\file{.csrload}, it uses the selected model again.
+\paragraph{Original GRT files.} A load whose file is a \file{.grtload} is calculated with GRT Original and the burn values in the file, whatever model is selected. Its results are then close to those Gordon's Reloading Tool shows for the same file (the results line says \ui{GRT Original (original GRT file, \dots)}). With \ui{Force the selected model for GRT files (*.grtload)} switched on, these files use the selected model like every other load. A load saved as a \file{.csrload} always uses the selected model; its powder values are then those of the database.
 
 \begin{figure}[ht]
   \centering

@@ -405,29 +405,29 @@
     <name>LoadView</name>
     <message>
         <location filename="../src/app/loadview.cpp" line="+299"/>
-        <location line="+1086"/>
+        <location line="+1128"/>
         <source>Maximum pressure</source>
         <translation>Presión máxima</translation>
     </message>
     <message>
-        <location line="-1078"/>
-        <location line="+1079"/>
+        <location line="-1120"/>
+        <location line="+1121"/>
         <source>Muzzle pressure</source>
         <translation>Presión en boca</translation>
     </message>
     <message>
-        <location line="-1086"/>
+        <location line="-1128"/>
         <source>Projectile energy</source>
         <translation>Energía del proyectil</translation>
     </message>
     <message>
         <location line="-1"/>
-        <location line="+1088"/>
+        <location line="+1130"/>
         <source>Muzzle velocity</source>
         <translation>Velocidad en boca</translation>
     </message>
     <message>
-        <location line="-1087"/>
+        <location line="-1129"/>
         <source>Barrel time (BT)</source>
         <translation>Tiempo en el cañón (BT)</translation>
     </message>
@@ -480,12 +480,12 @@
     <message>
         <location line="+96"/>
         <location line="+78"/>
-        <location line="+765"/>
+        <location line="+807"/>
         <source>Charge</source>
         <translation>Carga</translation>
     </message>
     <message>
-        <location line="-843"/>
+        <location line="-885"/>
         <source>Max. pressure</source>
         <translation>Presión máx.</translation>
     </message>
@@ -522,21 +522,21 @@
     <message>
         <location line="-147"/>
         <location line="+147"/>
-        <location line="+196"/>
-        <location line="+597"/>
+        <location line="+229"/>
+        <location line="+606"/>
         <source>Projectile</source>
         <translation>Proyectil</translation>
     </message>
     <message>
-        <location line="-939"/>
+        <location line="-981"/>
         <location line="+146"/>
-        <location line="+197"/>
-        <location line="+597"/>
+        <location line="+230"/>
+        <location line="+606"/>
         <source>Propellant</source>
         <translation>Pólvora</translation>
     </message>
     <message>
-        <location line="-1004"/>
+        <location line="-1046"/>
         <location line="+211"/>
         <source>Select Caliber</source>
         <translation>Seleccionar calibre</translation>
@@ -555,12 +555,12 @@
     </message>
     <message>
         <location line="+14"/>
-        <location line="+216"/>
+        <location line="+249"/>
         <source>No database available</source>
         <translation>No hay base de datos disponible</translation>
     </message>
     <message>
-        <location line="-194"/>
+        <location line="-227"/>
         <source>Cartridge</source>
         <translation>Cartucho</translation>
     </message>
@@ -581,17 +581,17 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+651"/>
+        <location line="+693"/>
         <source>Measurements</source>
         <translation>Mediciones</translation>
     </message>
     <message>
-        <location line="-650"/>
+        <location line="-692"/>
         <source>Report</source>
         <translation>Informe</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+175"/>
         <source>Caliber / cartridge</source>
         <translation>Calibre / cartucho</translation>
     </message>
@@ -611,7 +611,7 @@
         <translation>Restablecer la profundidad de asentamiento (longitud máxima del cartucho)</translation>
     </message>
     <message>
-        <location line="+484"/>
+        <location line="+493"/>
         <source>Case volume</source>
         <translation>Volumen de la vaina</translation>
     </message>
@@ -636,12 +636,12 @@
         <translation>Longitud del proyectil</translation>
     </message>
     <message>
-        <location line="-494"/>
+        <location line="-503"/>
         <source>Also set barrel length, seating depth and charge to the defaults of the new caliber</source>
         <translation>Poner también la longitud del cañón, la profundidad de asentamiento y la carga en los valores por defecto del nuevo calibre</translation>
     </message>
     <message>
-        <location line="-453"/>
+        <location line="-486"/>
         <source>Bullet lead time (BLT)</source>
         <translation>Tiempo de avance del proyectil (BLT)</translation>
     </message>
@@ -656,7 +656,7 @@
         <translation>Cañón</translation>
     </message>
     <message>
-        <location line="+458"/>
+        <location line="+491"/>
         <source>Show only bullets that fit the caliber</source>
         <translation>Mostrar solo proyectiles que encajen con el calibre</translation>
     </message>
@@ -697,7 +697,7 @@
         <translation> (ajustado)</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+56"/>
         <source>&lt;b&gt;Powder values differ from the database.&lt;/b&gt; The load uses its own values of %1. &lt;a href=&quot;powder&quot;&gt;Use the database values…&lt;/a&gt;</source>
         <translation>&lt;b&gt;Los valores de la pólvora difieren de la base de datos.&lt;/b&gt; La carga usa sus propios valores de %1. &lt;a href=&quot;powder&quot;&gt;Usar los valores de la base de datos…&lt;/a&gt;</translation>
     </message>
@@ -717,7 +717,7 @@ The charge and all other settings stay as they are.</source>
 La carga de pólvora y todos los demás ajustes no cambian.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+18"/>
         <location line="+8"/>
         <source>Physical burn values</source>
         <translation>Valores de combustión físicos</translation>
@@ -2645,8 +2645,8 @@ presión Δ</translation>
     </message>
     <message>
         <location line="+5"/>
-        <source>Always use GRT Original for original GRT files (*.grtload)</source>
-        <translation>Usar siempre GRT Original para archivos GRT originales (*.grtload)</translation>
+        <source>Force the selected model for GRT files (*.grtload)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
@@ -2750,8 +2750,8 @@ presión Δ</translation>
     </message>
     <message>
         <location line="+9"/>
-        <source>A load whose file is a *.grtload of Gordon&apos;s Reloading Tool is simulated with GRT Original and the burn values in the file, whatever model is chosen above: the results are close to those of the original program. Loads saved as *.csrload use the chosen model.</source>
-        <translation>Una carga cuyo archivo es un *.grtload de Gordon&apos;s Reloading Tool se simula con GRT Original y los valores de combustión del archivo, sea cual sea el modelo elegido arriba: los resultados se acercan a los del programa original. Las cargas guardadas como *.csrload usan el modelo elegido.</translation>
+        <source>Off: a load whose file is a *.grtload of Gordon&apos;s Reloading Tool is simulated with GRT Original and the burn values in the file, whatever model is chosen above: the results are close to those of the original program. On: these files use the chosen model too. Loads saved as *.csrload always use the chosen model.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
@@ -2832,7 +2832,7 @@ presión Δ</translation>
 <context>
     <name>SolverPreferences</name>
     <message>
-        <location filename="../src/app/solverprefs.cpp" line="+76"/>
+        <location filename="../src/app/solverprefs.cpp" line="+77"/>
         <source>GRT Original</source>
         <translation>GRT Original</translation>
     </message>
