@@ -198,6 +198,7 @@ private slots:
     void unitConverterConvertsAllUnits();
     void solverCalibrationIsChosenInTheSettings();
     void grtFilesCanUseGrtOriginal();
+    void databasePowderValuesAreNotWrittenToGrtFiles();
     void overallLengthAndSeatingDepthStayInStep();
     void recordDialogShowsReadableFieldsInUserUnits();
     void recordsAreAddedCopiedEditedAndDeleted();
@@ -336,6 +337,49 @@ void GuiTest::solverCalibrationIsChosenInTheSettings()
     QCOMPARE(modelLine(), u"Model: GRT Original"_s);              // above the results: only the model used
     prefs.setProfile(csr::CalibrationProfile::Physical, false);   // the default again, for the other tests
     QVERIFY(modelLine().startsWith(u"Model: Physical Model"_s));  // (the sample's N150 has the original's lot values: with the note)
+}
+
+void GuiTest::databasePowderValuesAreNotWrittenToGrtFiles()
+{
+    // a GRT file whose powder differs from the database's record
+    auto lf = *csr::LoadFile::read(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"));
+    const double ba = lf.propellant.number(u"Ba");
+    lf.propellant.set(u"Ba", ba + 0.1);
+    QTemporaryDir dir;
+    const QString path = dir.filePath(u"load.grtload"_s);
+    QVERIFY(lf.write(path));
+    LoadView view;
+    view.setDatabase(&m_db);
+    QVERIFY(view.load(path));
+    // with the chosen model (option off) the user can take the database's values
+    // (the test database has the original's records only: they count for every model but the Physical one)
+    SolverPreferences::instance().setProfile(csr::CalibrationProfile::Published, false);
+    const auto restore = qScopeGuard([] { SolverPreferences::instance().setProfile(csr::CalibrationProfile::Physical, false); });
+    auto *banner = view.findChild<QWidget *>(u"outdatedPowderNotice"_s);
+    QVERIFY(banner && !banner->isHidden());
+    QTimer::singleShot(0,
+                       []
+                       {
+                           auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+                           QVERIFY(box);
+                           box->button(QMessageBox::Yes)->click();
+                       });
+    emit view.findChild<QLabel *>(u"outdatedPowderNoticeText"_s)->linkActivated(u"powder"_s);
+    QVERIFY(view.isModified());
+
+    // saved as *.grtload: the file keeps the values it came with
+    QVERIFY(view.save(path));
+    QCOMPARE(csr::LoadFile::read(path)->propellant.number(u"Ba"), ba + 0.1);
+    QVERIFY(!view.isModified());
+
+    // saved as *.csrload: the load takes the database's current values, so it simulates correctly when it is opened again
+    const QString own = dir.filePath(u"load.csrload"_s);
+    QVERIFY(view.save(own));
+    const auto saved = csr::LoadFile::read(own);
+    QVERIFY(saved);
+    QVERIFY(std::abs(saved->propellant.number(u"Ba") - (ba + 0.1)) > 1e-9);
+    QCOMPARE(saved->propellant.number(u"mc"), lf.propellant.number(u"mc"));  // the charge stays
+    QVERIFY(!view.isModified());
 }
 
 void GuiTest::grtFilesCanUseGrtOriginal()

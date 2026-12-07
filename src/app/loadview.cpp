@@ -583,6 +583,8 @@ bool LoadView::load(const QString &path, QString *error)
     csr::ensureShotParts(m_file.caliber);  // a shotshell load of an older file: the entries for shell, wad and primer (not chosen)
     if (csr::ensureSebert(m_file)) LOG_Info() << "Sebert factor of" << path << "outside 0..1, set to 0.5";
     csr::ensureBulletMaterial(m_file);  // a load of an older version or of the original: the material entry (empty: jacketed)
+    m_powderUpdated = false;
+    m_grtPowder = isGrtFile() ? m_file.propellant : csr::EntryList{};
     // a load without the caliber's record (from another tool): the record of the caliber it names
     if (m_db && m_db->isOpen() && m_file.caliberFile.entries().empty() && !m_file.caliber.flag(u"shotshell"))
         if (const auto rec = m_db->caliberByName(m_file.caliber.text(u"CaliberName")); rec && csr::attachCaliberRecord(m_file, *rec))
@@ -620,6 +622,34 @@ void LoadView::setNewLoad(csr::LoadFile file)
 
 bool LoadView::save(const QString &path, QString *error)
 {
+    // a GRT file saved as *.csrload gets the database's current powder values (and the physical burn values), so the load simulates
+    // correctly with the chosen model when it is opened again
+    bool converted = false;
+    if (isGrtFile() && csr::formatForPath(path) != csr::FileFormat::Original)
+    {
+        const bool projectOnly = SolverPreferences::instance().profile() == csr::CalibrationProfile::Physical;
+        if (const int id = closestPowderRecord(projectOnly))
+            if (const auto rec = m_db->record(csr::Table::Propellant, id))
+            {
+                csr::applyPropellant(m_file, *rec);  // the charge and the other settings stay
+                LOG_Info() << "Powder values of the database taken for" << path;
+                converted = true;
+            }
+    }
+    // powder values replaced by the database's are not written to a *.grtload: the file keeps the values it came with
+    if (m_powderUpdated && !m_grtPowder.entries().empty() && csr::formatForPath(path) == csr::FileFormat::Original)
+    {
+        const QStringList mine = {u"mc"_s, u"pt"_s, u"laddercnt"_s, u"laddermc"_s};  // the load's own settings, not powder values
+        QMap<QString, QString> settings;
+        for (const QString &name : mine)
+            if (const auto *e = m_file.propellant.find(name)) settings.insert(name, e->value);
+        m_file.propellant = m_grtPowder;
+        for (auto it = settings.cbegin(); it != settings.cend(); ++it) m_file.propellant.set(it.key(), it.value());
+        m_powderUpdated = false;
+        LOG_Info() << "Powder values of the database not written to" << path;
+        rebuildPanels();
+        recompute();
+    }
     if (!m_file.write(path, error))
     {
         LOG_Error() << "Cannot write load" << path << ":" << (error ? *error : QString());
@@ -630,8 +660,11 @@ bool LoadView::save(const QString &path, QString *error)
     m_path = path;
     m_cleanDepth = static_cast<int>(m_undo.size());
     setModified(false);
-    if (isGrtFile() != wasGrtFile && SolverPreferences::instance().originalForGrtFiles())
-        recompute();  // the model may change with the format
+    if (converted || (isGrtFile() != wasGrtFile && SolverPreferences::instance().originalForGrtFiles()))
+    {
+        rebuildPanels();
+        recompute();  // the model may change with the format, and the powder values with it
+    }
     return true;
 }
 
@@ -909,13 +942,9 @@ void LoadView::fitPowder()
 
 // The database record of the load's powder (same maker and name; with the Physical Model only the project's records) closest to the
 // load's values; none when the database has no such powder or one of its records equals the load's values.
-void LoadView::updateOutdatedNotice()
+int LoadView::closestPowderRecord(bool projectOnly) const
 {
-    m_outdatedNotice->hide();
-    m_outdatedRecordId = 0;
-    if (!m_db || !m_db->isOpen() || m_input.shotshell) return;
-    // a GRT file simulated with GRT Original keeps the file's own values on purpose: nothing to point out
-    if (isGrtFile() && SolverPreferences::instance().profileFor(true) == csr::CalibrationProfile::Original) return;
+    if (!m_db || !m_db->isOpen() || m_input.shotshell) return 0;
     QSqlQuery q(m_db->handle());
     // spaces do not count: the original writes "RS 40", the project data "RS40"
     q.prepare(
@@ -923,9 +952,7 @@ void LoadView::updateOutdatedNotice()
         "ORDER BY id DESC"_s);
     q.addBindValue(m_file.propellant.text(u"mname"));
     q.addBindValue(m_file.propellant.text(u"pname"));
-    if (!q.exec()) return;
-    // the Physical Model's powder values come from the project's records: the original's and the own ones do not count for it
-    const bool projectOnly = SolverPreferences::instance().profileFor(isGrtFile()) == csr::CalibrationProfile::Physical;
+    if (!q.exec()) return 0;
     qsizetype fewest = 0;
     int recordId = 0;
     while (q.next())
@@ -934,13 +961,25 @@ void LoadView::updateOutdatedNotice()
         const auto rec = m_db->record(csr::Table::Propellant, id);
         if (!rec || (projectOnly && rec->value(u"source"_s).toString() != QLatin1String(csr::Database::kSourceProject))) continue;
         const QStringList d = csr::propellantDifferences(m_file.propellant, *rec);
-        if (d.isEmpty()) return;             // the load has the values of a current record
+        if (d.isEmpty()) return 0;           // the load has the values of a current record
         if (!recordId || d.size() < fewest)  // the record closest to the load
         {
             recordId = id;
             fewest = d.size();
         }
     }
+    return recordId;
+}
+
+void LoadView::updateOutdatedNotice()
+{
+    m_outdatedNotice->hide();
+    m_outdatedRecordId = 0;
+    // a GRT file simulated with GRT Original keeps the file's own values on purpose: nothing to point out
+    if (isGrtFile() && SolverPreferences::instance().profileFor(true) == csr::CalibrationProfile::Original) return;
+    // the Physical Model's powder values come from the project's records: the original's and the own ones do not count for it
+    const bool projectOnly = SolverPreferences::instance().profileFor(isGrtFile()) == csr::CalibrationProfile::Physical;
+    const int recordId = closestPowderRecord(projectOnly);
     if (!recordId) return;
     m_outdatedRecordId = recordId;
     QString text = tr("<b>Powder values differ from the database.</b> The load uses its own values of %1. "
@@ -964,6 +1003,7 @@ void LoadView::offerPowderUpdate()
     LOG_Info() << "Powder values updated from the database in" << title();
     pushUndo(tr("Powder values"));
     csr::applyPropellant(m_file, *rec);
+    m_powderUpdated = true;
     rebuildPanels();
     recompute();
     setModified(true);

@@ -133,6 +133,7 @@ private:
 
     [[nodiscard]] csr::EntryList &section(int id);
     void rebuildPanels();
+    [[nodiscard]] int closestPowderRecord(bool projectOnly) const;  // the database record the powder values differ from (0: none / current)
     void updateOutdatedNotice();  // shows or hides the banner for powder values that differ from the database record
     void offerPowderUpdate();     // asks whether the load takes the current values of the database record
     void offerPhysicalBurn();     // asks whether the load takes the Physical Model's burn values of its powder
@@ -209,6 +210,10 @@ private:
     QWidget *m_outdatedNotice;  // orange banner: the powder values of the load differ from the database record of that powder
     QLabel *m_outdatedNoticeText;
     int m_outdatedRecordId{0};
+    // the powder section as the opened *.grtload had it, and whether the database values replaced it since: a save to *.grtload
+    // keeps the original's values (the original program must keep calculating with the values the file came with)
+    csr::EntryList m_grtPowder;
+    bool m_powderUpdated{false};
     std::array<QLabel *, 16> m_values{};  // the results: 4 cards, then 4 + 3 + 5 rows in three groups
     QLabel *m_comparison;
     VivacityChart *m_vivacity;
