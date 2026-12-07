@@ -914,6 +914,8 @@ void LoadView::updateOutdatedNotice()
     m_outdatedNotice->hide();
     m_outdatedRecordId = 0;
     if (!m_db || !m_db->isOpen() || m_input.shotshell) return;
+    // a GRT file simulated with GRT Original keeps the file's own values on purpose: nothing to point out
+    if (isGrtFile() && SolverPreferences::instance().profileFor(true) == csr::CalibrationProfile::Original) return;
     QSqlQuery q(m_db->handle());
     // spaces do not count: the original writes "RS 40", the project data "RS40"
     q.prepare(

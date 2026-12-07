@@ -225,6 +225,7 @@ void GuiTest::initTestCase()
     QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
     UnitPreferences::instance().resetFieldUnits();
     UnitPreferences::instance().setSystem(csr::units::System::Original);
+    SolverPreferences::instance().setOriginalForGrtFiles(false);  // the other tests expect the chosen model for every file
 
     const QString dbPath = QStringLiteral(CSR_SOURCE_DIR "/tools/GordonsReloadingTool.plain.db");
     if (!QFile::exists(dbPath)) QSKIP("plain database not available");
@@ -341,7 +342,7 @@ void GuiTest::grtFilesCanUseGrtOriginal()
 {
     auto &prefs = SolverPreferences::instance();
     QCOMPARE(prefs.profile(), csr::CalibrationProfile::Physical);
-    QVERIFY(!prefs.originalForGrtFiles());  // off by default: every load uses the chosen model
+    QVERIFY(!prefs.originalForGrtFiles());  // the shipped default is on; initTestCase switches it off for the other tests
     LoadView view;
     QString error;
     QVERIFY2(view.load(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"), &error), qPrintable(error));
@@ -365,7 +366,8 @@ void GuiTest::grtFilesCanUseGrtOriginal()
     QCOMPARE(prefs.profile(), csr::CalibrationProfile::Physical);  // the chosen model stays
     QCOMPARE(view.result().maxPressure_bar, original);             // exactly what GRT Original gives
     QCOMPARE(view.result().muzzleVelocity_ms, originalVelocity);
-    QVERIFY(view.findChild<QWidget *>(u"burnValuesNotice"_s)->isHidden());  // no note about the Physical Model's values
+    QVERIFY(view.findChild<QWidget *>(u"burnValuesNotice"_s)->isHidden());      // no note about the Physical Model's values
+    QVERIFY(view.findChild<QWidget *>(u"outdatedPowderNotice"_s)->isHidden());  // the file's own powder values are meant here
     bool named = false;
     for (QLabel *l : view.findChildren<QLabel *>()) named |= l->text().startsWith(u"Model: GRT Original (original GRT file"_s);
     QVERIFY(named);
@@ -378,7 +380,7 @@ void GuiTest::grtFilesCanUseGrtOriginal()
     QVERIFY(view.save(dir.filePath(u"load.grtload"_s)));
     QCOMPARE(view.result().maxPressure_bar, original);
 
-    prefs.setOriginalForGrtFiles(false);  // the default again, for the other tests
+    prefs.setOriginalForGrtFiles(false);  // as in initTestCase, for the other tests
     QCOMPARE(view.result().maxPressure_bar, physical);
 }
 

@@ -57,5 +57,5 @@ private:
     SolverPreferences();
 
     csr::CalibrationProfile m_profile{csr::CalibrationProfile::Physical};
-    bool m_originalForGrtFiles{false};
+    bool m_originalForGrtFiles{true};
 };

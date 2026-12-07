@@ -38,7 +38,7 @@ SolverPreferences::SolverPreferences()
     const auto stored = fromKey(QSettings().value(QLatin1String(kSettingsKey)).toString());
     m_profile = stored.value_or(csr::CalibrationProfile::Physical);  // the default: the project's own physical model
     csr::setCalibrationProfile(m_profile);
-    m_originalForGrtFiles = QSettings().value(QLatin1String(kOriginalForGrtFilesKey), false).toBool();
+    m_originalForGrtFiles = QSettings().value(QLatin1String(kOriginalForGrtFilesKey), true).toBool();
 }
 
 void SolverPreferences::setProfile(csr::CalibrationProfile profile, bool remember)
