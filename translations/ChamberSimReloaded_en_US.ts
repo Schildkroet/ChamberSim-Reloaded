@@ -326,11 +326,16 @@
     </message>
     <message>
         <location line="+1"/>
-        <source>Bullet base: %1 %2</source>
+        <source>Bullet travel: %1 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+223"/>
+        <source>Bullet travel [%1]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-222"/>
         <source>Pressure: %1 %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -350,12 +355,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+216"/>
-        <source>Bullet base position [%1]</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
+        <location line="+219"/>
         <source>ms</source>
         <translation type="unfinished"></translation>
     </message>

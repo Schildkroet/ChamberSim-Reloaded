@@ -326,11 +326,16 @@
     </message>
     <message>
         <location line="+1"/>
-        <source>Bullet base: %1 %2</source>
-        <translation>Culot du projectile : %1 %2</translation>
+        <source>Bullet travel: %1 %2</source>
+        <translation>Course de la balle: %1 %2</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+223"/>
+        <source>Bullet travel [%1]</source>
+        <translation>Course de la balle [%1]</translation>
+    </message>
+    <message>
+        <location line="-222"/>
         <source>Pressure: %1 %2</source>
         <translation>Pression : %1 %2</translation>
     </message>
@@ -350,14 +355,9 @@
         <translation>Poudre brûlée : %1 %</translation>
     </message>
     <message>
-        <location line="+216"/>
+        <location line="+219"/>
         <source>ms</source>
         <translation>ms</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Bullet base position [%1]</source>
-        <translation>Position du culot de la balle [%1]</translation>
     </message>
 </context>
 <context>

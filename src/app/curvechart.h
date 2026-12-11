@@ -80,6 +80,7 @@ private:
     };
 
     [[nodiscard]] double xOf(const csr::SimPoint &p) const noexcept;
+    [[nodiscard]] double startMm() const noexcept;  // start position of the bullet base [mm]
     void rebuild();
     void updateMarkerLabels();
     void applyTheme();

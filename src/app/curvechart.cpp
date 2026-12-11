@@ -290,7 +290,7 @@ void CurveChart::drawForeground(QPainter *painter, const QRectF &rect)
     const auto unit = [](const csr::units::Unit &u) { return QString::fromUtf8(u.symbol); };
     const QString lines[] = {
         tr("Time: %1 ms").arg(QLocale().toString(pt->t_ms, 'f', 3)),
-        tr("Bullet base: %1 %2").arg(format(pt->x_mm, *m_lengthUnit), unit(*m_lengthUnit)),
+        tr("Bullet travel: %1 %2").arg(format(pt->x_mm - startMm(), *m_lengthUnit), unit(*m_lengthUnit)),
         tr("Pressure: %1 %2").arg(format(pt->p_bar, *m_pressureUnit), unit(*m_pressureUnit)),
         tr("Velocity: %1 %2").arg(format(pt->v_ms, *m_velocityUnit), unit(*m_velocityUnit)),
         tr("Energy: %1 %2").arg(format(pt->e_J, *m_energyUnit), unit(*m_energyUnit)),
@@ -353,7 +353,12 @@ void CurveChart::applyTheme()
 
 double CurveChart::xOf(const csr::SimPoint &p) const noexcept
 {
-    return m_xAxis == XAxis::Time ? p.t_ms : csr::units::toDisplay(p.x_mm, *m_lengthUnit);
+    return m_xAxis == XAxis::Time ? p.t_ms : csr::units::toDisplay(p.x_mm - startMm(), *m_lengthUnit);
+}
+
+double CurveChart::startMm() const noexcept
+{
+    return m_result.points.empty() ? 0.0 : m_result.points.front().x_mm;
 }
 
 void CurveChart::setUnits(const csr::units::Unit &pressure, const csr::units::Unit &energy, const csr::units::Unit &velocity,
@@ -484,7 +489,7 @@ void CurveChart::rebuild()
         for (QLegendMarker *lm : chart()->legend()->markers(s)) lm->setVisible(haveRef);
 
     // ranges
-    double xMax = 0.0, pMax = 0.0, eMax = 0.0, vMax = 0.0, xMin = 0.0;
+    double xMax = 0.0, pMax = 0.0, eMax = 0.0, vMax = 0.0;
     bool first = true;
     const auto scan = [&](std::span<const csr::SimPoint> p)
     {
@@ -492,10 +497,9 @@ void CurveChart::rebuild()
         {
             if (first)
             {
-                xMin = xMax = xOf(q);
+                xMax = xOf(q);
                 first = false;
             }
-            xMin = std::min(xMin, xOf(q));
             xMax = std::max(xMax, xOf(q));
             pMax = std::max(pMax, P(q.p_bar));
             eMax = std::max(eMax, E(q.e_J));
@@ -505,12 +509,11 @@ void CurveChart::rebuild()
     scan(pts);
     scan(m_reference);
     for (const csr::SimResult &step : m_ladder) scan(step.points);
-    if (m_xAxis == XAxis::Time) xMin = 0.0;
     const double permitted = P(m_permitted);
     pMax = std::max(pMax, m_permitted > 0.0 ? permitted * 1.02 : 0.0);
     const double pTop = niceCeil(pMax * 1.04);
-    m_axisX->setRange(m_xAxis == XAxis::Time ? 0.0 : std::floor(xMin / 10.0) * 10.0, std::max(xMax, xMin + 0.01));
-    m_axisX->setTitleText(m_xAxis == XAxis::Time ? tr("ms") : tr("Bullet base position [%1]").arg(QString::fromUtf8(m_lengthUnit->symbol)));
+    m_axisX->setRange(0.0, std::max(xMax, 0.01));
+    m_axisX->setTitleText(m_xAxis == XAxis::Time ? tr("ms") : tr("Bullet travel [%1]").arg(QString::fromUtf8(m_lengthUnit->symbol)));
     m_axisP->setTitleText(QString::fromUtf8(pu.symbol));
     m_axisE->setTitleText(QString::fromUtf8(eu.symbol));
     m_axisV->setTitleText(QString::fromUtf8(vu.symbol));
