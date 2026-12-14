@@ -222,5 +222,13 @@
   (-0.3 / -0.1 %) instead of 4.15 / 12.28 % (-0.1 / +0.5 %), pistol 7.75 / 15.05 % (-0.7 / +2.1 %) instead of 7.93 / 14.96 % (-0.6 / +2.0 %);
   measured loads (`data/measurements`) about the same. The model is at par with the old one, with bearing surfaces that are about right.
 
+  **Reload Swiss explosion heat** (2026-12-14, adopted). The RS records had the typical Qex of the type that fitted better (most 4300,
+  double-base); the data sheets give 3200-4350 J/g, all single-base (`rs_powder_data.csv`). Records and physical Ba refitted (form kept),
+  on the clean Reload Swiss loads, velocity / pressure rms (bias): rifle 5.92 / 12.55 % (-2.4 / -7.5 %) -> 6.21 / 10.15 % (-0.8 / -1.7 %),
+  pistol 6.80 / 16.99 % (-1.9 / -9.6 %) -> 5.99 / 13.63 % (+0.3 / -2.6 %); held-out cartridges rifle 6.84 -> 9.69 % velocity, pistol
+  8.18 -> 7.49 %. 13 of 14 powders get better; the rifle loss is RS14 (reduced loads, velocity 18.1 -> 20.0 %, held-out 17.3 -> 28.1 %: the
+  lower Qex leaves the big straight-wall cases 18-27 % slow; a free form fit does not help). Measured loads: DEVA RS40 velocity +1.1 /
+  +0.7 % -> +2.5 / +2.0 %, own chronograph RS60 +0.5 / +0.9 % -> +2.7 / +3.5 %.
+
 Method and numbers: `scripts/data/loaddata/README.md`, `analysis/calibrate_published.py`, `analysis/fit_physical_powders.py`,
 `analysis/fit_caliber_scales.py` (and the experiments that did not help in [ACCURACY.md](ACCURACY.md)).

@@ -54,8 +54,9 @@ rebuilt and checked. Records made from estimates say so in their `descr` field.
   Ba was fitted to its published load data (start and maximum loads, about 4,000 samples), which contain no pressures. Lovex
   (Explosia's Reloading Guide 2019), Reload Swiss (online loading data of Nitrochemie), the Hodgdon Reloading Manual 2024 and the
   Western Powders Handloading Guide 8.0 publish pressures as well (the Barnes Bullets load data PDFs, 3,904 start and maximum loads of 56 cartridges, give velocities only: H414, Supreme 780, IMR 4007 SSC and IMR 7977 were added from them together with the Hodgdon manual); the fit uses velocities and pressures (velocity error 3-6 % rms,
-  pressure error 10-20 % rms; each record's `descr` states its numbers). None of them publishes the explosion heat or the bulk
-  density: Qex is a typical value of a single-base (3800 kJ/kg) or double-base (4300 kJ/kg) powder (Lovex: S = single, D = double
+  pressure error 10-20 % rms; each record's `descr` states its numbers). Reload Swiss publishes the type, explosion heat and bulk
+  density on each powder's data sheet (all RS powders single-base, 3200-4350 J/g; `scripts/data/loaddata/rs_powder_data.csv`): its records
+  use them. The others publish neither the explosion heat nor the bulk density: Qex is a typical value of a single-base (3800 kJ/kg) or double-base (4300 kJ/kg) powder (Lovex: S = single, D = double
   base by name; the others: the type that fits the velocities better), pcd is 900 kg/m3 unless a value is known: 130 records have a bulk density from the maker's guides (Vihtavuori, Shooters World, Lee, Nosler) or the original program's record, as collected by github.com/fbastin/tireur_reloaded (MIT; `apply_bulk_densities.py`; the source is in `descr`). The solver uses it only for the load ratio and the charge-too-high check, not for velocity or pressure.
   k and the material density are typical values everywhere; the form function (a0, z1, z2) is not published, it is the combination
   that reproduces the velocities best and the data hardly determine it. Pistol and shotgun powders are included as well (Lovex S011-D037.2, Reload Swiss RS12-RS80,

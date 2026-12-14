@@ -1,0 +1,15 @@
+powder,base,energy_J_g,bulk_density_g_l,grain_diameter_mm,grain_length_mm
+RS12,single-base,4050,630,0.7,1.0
+RS14,single-base,3200,320,,1.2
+RS20,single-base,4100,670,,1.1
+RS24,single-base,4350,850,0.5,0.6
+RS30,single-base,4000,820,0.75,1.0
+RS36,single-base,3950,910,0.6,1.2
+RS40,single-base,3950,940,0.7,1.1
+RS50,single-base,3750,950,0.75,1.0
+RS52,single-base,3900,950,0.75,1.1
+RS60,single-base,4000,970,0.9,1.4
+RS62,single-base,3750,960,0.85,1.9
+RS70,single-base,3900,990,1.0,1.4
+RS76,single-base,3850,990,1.1,1.7
+RS80,single-base,3850,1000,1.2,1.8

@@ -83,6 +83,10 @@ Both publish measured pressures with every load, so `csr_fitdata --use-pressure`
   tables, older rows without pressures or start load). 3,092 samples, 14 powders; the web page and the guide overlap in about 760 loads (the
   velocities and pressures agree), the rest is new (calibers such as 45 ACP, 9 mm, 6 BR Norma, 7 x 64). Both files are merged without
   duplicates into `sources/samples/rs_samples.csv` (3,933 samples) and fitted together (2026-10-10).
+- `rs_powder_data.csv`: type, explosion heat, bulk density and grain size of the 14 RS powders from Reload Swiss's data sheets
+  (reload-swiss.com/Reload Swiss/Produkte/RSxx/RSxx-EN.pdf: all single-base, 3200-4350 J/g, 320-1000 g/l).
+  `published_fit.py --table rs_powder_data.csv` uses them instead of the typical values; refit 2026-12-14 with
+  `--maker ReloadSwiss --max-rms 25 --write --overwrite`, physical Ba refitted with the form kept (`refit.sh` "ba" step, RS powders only).
 - `barnes_pdf_extract.py dir` reads the load data PDFs of barnesbullets.com/load-data (download them first, one per cartridge; `pip install pymupdf
   opencv-python-headless`): per cartridge case, primer, barrel and twist, per bullet weight, type and cartridge length, per powder the starting and
   the maximum load with velocity (no pressures; two layouts, the older one with a picture of each bullet). The picture's silhouette gives the bullet

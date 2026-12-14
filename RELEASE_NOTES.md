@@ -15,7 +15,14 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
 
 - **Reload Swiss bulk densities.** All 14 RS powders take the bulk density of Reload Swiss's data sheets. RS14 had a
   placeholder of 900 g/l instead of about 320 g/l, so its case fill (load ratio) was shown at about a third of the real
-  value. Pressures and velocities do not change.
+  value.
+- **Reload Swiss explosion heat.** The RS powders' data sheets give the explosion heat (3200-4350 J/g) and say they are all
+  single-base; the records had assumed 4300 J/g (double-base) for most of them and 3800 J/g for RS14 and RS24. With the
+  published values and refitted burn rates, the Physical model on Reload Swiss's own load data: rifle velocity error 5.9 ->
+  6.2 % rms, pressure 12.6 -> 10.2 % (bias -7.5 -> -1.7 %); pistol velocity 6.8 -> 6.0 %, pressure 17.0 -> 13.6 %. Most powders
+  get closer; RS14 in rifle cartridges (reduced loads) gets worse (velocity 18 -> 20 % rms, large straight-wall cases up to
+  -27 %), so treat RS14 rifle results with care. Loads with RS powders give somewhat different velocities and pressures than
+  before.
 
 ## 0.20
 

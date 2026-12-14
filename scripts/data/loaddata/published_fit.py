@@ -7,6 +7,8 @@ Per powder csr_fitdata fits Ba (velocities of the start and maximum loads and th
 with the form function a0 = 0, z1 = 0.3, z2 = 0.6 (see README: the data do not determine it) and the explosion heat of a single-base
 (3800 kJ/kg) or a double-base powder (4300 kJ/kg). With --base-from-name the type follows the name (Lovex: S = single, D = double base),
 else both are tried and the one with the smaller velocity error is kept. Qex, k, pc and pcd are not published: typical values.
+With --table (rs_powder_data.csv: powder, base, energy_J_g, bulk_density_g_l) the maker's data sheet gives the type, Qex and pcd of
+the powders it lists; k and pc stay the typical values of that type.
 Records are written for powders with at least --min-samples samples and at most --max-rms percent velocity error.
 """
 import argparse
@@ -36,8 +38,8 @@ def slug(*parts: str) -> str:
     return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s)).strip("-")
 
 
-def fit(csv_path: Path, base: dict, fitdata: Path, pressure: bool) -> dict | None:
-    start = ",".join(f"{k}={v}" for k, v in {**base, "pcd": PCD, **FORM}.items())
+def fit(csv_path: Path, base: dict, fitdata: Path, pressure: bool, pcd: float = PCD) -> dict | None:
+    start = ",".join(f"{k}={v}" for k, v in {**base, "pcd": pcd, **FORM}.items())
     cmd = [str(fitdata), str(csv_path), "--params", "Ba", "--start", start] + (["--use-pressure"] if pressure else [])
     out = subprocess.run(cmd, capture_output=True, text=True).stdout
     m = re.search(r"Ba ([\d.]+) -> ([\d.]+)", out)
@@ -56,6 +58,7 @@ def main() -> int:
     ap.add_argument("--base-from-name", action="store_true", help="S... = single base, D... = double base (Lovex)")
     ap.add_argument("--fitdata", type=Path, default=ROOT / "build" / "release" / "csr_fitdata")
     ap.add_argument("--base", choices=list(BASES), help="the type of all powders when the maker states it (Vectan: single base)")
+    ap.add_argument("--table", type=Path, help="the maker's published values per powder (columns powder, base, energy_J_g, bulk_density_g_l)")
     ap.add_argument("--note", default="", help="added to the description of the records (assumptions about the data)")
     ap.add_argument("--no-pressure", action="store_true", help="fit the velocities only")
     ap.add_argument("--min-samples", type=int, default=40)
@@ -68,6 +71,10 @@ def main() -> int:
     ap.add_argument("--skip-existing", action="store_true", help="do not fit powders that already have a record")
     ap.add_argument("--min-cartridges", type=int, default=1, help="records need samples of at least this many cartridges")
     args = ap.parse_args()
+    table = {}
+    if args.table:
+        with open(args.table, newline="", encoding="utf-8") as f:
+            table = {r["powder"].upper(): r for r in csv.DictReader(f)}
     existing = {recordfiles.key(r): r for _, r in recordfiles.read(args.output)}
     rows, seen, names = [], set(), {}
     for samples in args.samples:
@@ -98,11 +105,15 @@ def main() -> int:
             w = csv.DictWriter(f, list(mine[0].keys()))
             w.writeheader()
             w.writerows(mine)
-        kinds = ([("single-base" if powder.upper().startswith("S") else "double-base")] if args.base_from_name
+        sheet = table.get(powder.upper())
+        kinds = ([sheet["base"]] if sheet
+                 else [("single-base" if powder.upper().startswith("S") else "double-base")] if args.base_from_name
                  else [args.base] if args.base else list(BASES))
+        given = {"Qex": float(sheet["energy_J_g"])} if sheet else {}
+        pcd = float(sheet["bulk_density_g_l"]) if sheet else PCD
         best = None
         for kind in kinds:
-            res = fit(path, BASES[kind], args.fitdata, not args.no_pressure)
+            res = fit(path, {**BASES[kind], **given}, args.fitdata, not args.no_pressure, pcd)
             if res and (best is None or res["v_rms"] < best["v_rms"]):
                 best = {**res, "base": kind}
         if not best:
@@ -113,20 +124,23 @@ def main() -> int:
         print(f"{powder:7} n={best['samples']:4} {best['base']:11} Ba {best['Ba']:.4f}  velocity {best['v_rms']:.2f} %  pressure {best['p_rms']:.1f} %  ({len(cartridges)} cartridges)")
         if not args.write or best["samples"] < args.min_samples or best["v_rms"] > args.max_rms or len(cartridges) < args.min_cartridges:
             continue
-        base = BASES[best["base"]]
+        base = {**BASES[best["base"]], **given}
         how = ("the type follows the name (S = single base, D = double base)" if args.base_from_name
                else f"the maker states {args.base}" if args.base
                else f"the type (single/double base) is not published, {best['base']} assumed because it fits the velocities better")
         maker, pname = (args.maker, powder) if args.maker else powder.split(" ", 1)
         rec = {"mname": maker, "pname": pname, "lotid": "", "Ba": round(best["Ba"], 4), "Qex": base["Qex"], "k": base["k"], **FORM, "a1": 0.0,
-               "pc": base["pc"], "pcd": PCD, "pt": 21.0, "tcc": 0.0, "tch": 0.0,
+               "pc": base["pc"], "pcd": pcd, "pt": 21.0, "tcc": 0.0, "tch": 0.0,
                "Qlty": quality(best["v_rms"], best["samples"], None if args.no_pressure else best["p_rms"]),
                "cdate": date.today().isoformat(), "origin": args.source,
                "descr": (f"Burn rate Ba fitted to {best['samples']} start and maximum loads of the manufacturer's published load data "
                          f"({len(cartridges)} cartridges), velocity error {best['v_rms']:.1f} % rms"
                          + ("" if args.no_pressure else f", pressure error {best['p_rms']:.0f} % rms (published pressures)")
-                         + f". Not published and therefore only typical or chosen values: Qex ({how}), k, material density pc, bulk density pcd, "
-                           "and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data."
+                         + (f". Type ({best['base']}), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). "
+                            "Not published and therefore only typical or chosen values: k, material density pc, "
+                            if sheet else
+                            f". Not published and therefore only typical or chosen values: Qex ({how}), k, material density pc, bulk density pcd, ")
+                         + "and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data."
                          + (f" {args.note}" if args.note else "")
                          + (" Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
                             if best["samples"] < 40 or best["v_rms"] > 5.5 else ""))}
