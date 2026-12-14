@@ -3,6 +3,14 @@
 Changes in ChamberSim Reloaded. Pre-built binaries are on the
 [releases page](https://github.com/Schildkroet/ChamberSim-Reloaded/releases).
 
+## 0.21
+
+### Added and changed
+
+- **Caliber 8.6 Blackout (8.6 BLK).** Case and chamber dimensions, rifling and the maximum pressure (62,000 psi =
+  4275 bar) from SAAMI's drawing of 2026; the case capacity (47.8 grain H₂O) is estimated from the outline like for the
+  other calibers, so measure your own brass for best results.
+
 ## 0.20
 
 ### Added and changed
