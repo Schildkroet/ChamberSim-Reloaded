@@ -11,6 +11,12 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
   4275 bar) from SAAMI's drawing of 2026; the case capacity (47.8 grain H₂O) is estimated from the outline like for the
   other calibers, so measure your own brass for best results.
 
+### Fixed
+
+- **Reload Swiss bulk densities.** All 14 RS powders take the bulk density of Reload Swiss's data sheets. RS14 had a
+  placeholder of 900 g/l instead of about 320 g/l, so its case fill (load ratio) was shown at about a third of the real
+  value. Pressures and velocities do not change.
+
 ## 0.20
 
 ### Added and changed
