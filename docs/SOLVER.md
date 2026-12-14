@@ -228,7 +228,11 @@
   pistol 6.80 / 16.99 % (-1.9 / -9.6 %) -> 5.99 / 13.63 % (+0.3 / -2.6 %); held-out cartridges rifle 6.84 -> 9.69 % velocity, pistol
   8.18 -> 7.49 %. 13 of 14 powders get better; the rifle loss is RS14 (reduced loads, velocity 18.1 -> 20.0 %, held-out 17.3 -> 28.1 %: the
   lower Qex leaves the big straight-wall cases 18-27 % slow; a free form fit does not help). Measured loads: DEVA RS40 velocity +1.1 /
-  +0.7 % -> +2.5 / +2.0 %, own chronograph RS60 +0.5 / +0.9 % -> +2.7 / +3.5 %.
+  +0.7 % -> +2.5 / +2.0 %, own chronograph RS60 +0.5 / +0.9 % -> +2.7 / +3.5 %. RS14 checked again: its loads are consistent, but the
+  velocity error follows the case fill (rifle: -29 % below 45 % fill, +6 % above 75 %; all powders together show no such trend), and Trail
+  Boss (Hodgdon and ADI data) does the same: these porous, low-density powders gain less velocity with charge than the model. Neither Qex
+  (3200-4400), k (1.23-1.29), a free form fit nor the fill exponents of ignition and heat loss fix it in both classes. 58 new loads of the
+  web page (2026-12-14): records refitted, physical Ba refitted but only RS36 adopted (rifle held-out 4.82 / 12.46 -> 4.74 / 12.33 %).
 
 Method and numbers: `scripts/data/loaddata/README.md`, `analysis/calibrate_published.py`, `analysis/fit_physical_powders.py`,
 `analysis/fit_caliber_scales.py` (and the experiments that did not help in [ACCURACY.md](ACCURACY.md)).

@@ -87,6 +87,10 @@ Both publish measured pressures with every load, so `csr_fitdata --use-pressure`
   (reload-swiss.com/Reload Swiss/Produkte/RSxx/RSxx-EN.pdf: all single-base, 3200-4350 J/g, 320-1000 g/l).
   `published_fit.py --table rs_powder_data.csv` uses them instead of the typical values; refit 2026-12-14 with
   `--maker ReloadSwiss --max-rms 25 --write --overwrite`, physical Ba refitted with the form kept (`refit.sh` "ba" step, RS powders only).
+- Web page read again 2026-12-14 (`sources/pdf/rs_loading_data_page.html`, the German and English pages are the same): 58 rows not in
+  the samples (308 Win. with RS40 / 50 / 52 and Lapua TRX, MaxRange, Thac EDH; 44-40 Win. with RS12 / 14 / 20), 8 rows only renamed
+  ("Barnes SBT" -> "Barnes TTSX BT", replaced). Added to `rs_samples.csv` (3,937 samples); records refitted, physical Ba refitted and
+  judged per powder (`adopt_report.py`): only RS36 adopted, the others keep theirs (their `"record"` updated to the new record Ba).
 - `barnes_pdf_extract.py dir` reads the load data PDFs of barnesbullets.com/load-data (download them first, one per cartridge; `pip install pymupdf
   opencv-python-headless`): per cartridge case, primer, barrel and twist, per bullet weight, type and cartridge length, per powder the starting and
   the maximum load with velocity (no pressures; two layouts, the older one with a picture of each bullet). The picture's silhouette gives the bullet

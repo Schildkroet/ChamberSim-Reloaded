@@ -3,7 +3,7 @@
     "mname": "ReloadSwiss",
     "pname": "RS12",
     "lotid": "",
-    "Ba": 2.9766,
+    "Ba": 2.9188,
     "Qex": 4050.0,
     "k": 1.23,
     "a0": 0.0,
@@ -15,16 +15,16 @@
     "pt": 21.0,
     "tcc": 0.0,
     "tch": 0.0,
-    "Qlty": 0.2,
+    "Qlty": 0.15,
     "cdate": "2026-12-14",
     "origin": "Reload Swiss online loading data and loading data guide 2025 (Nitrochemie; loads, V5 velocities, pressures; scripts/data/loaddata)",
-    "descr": "Burn rate Ba fitted to 224 start and maximum loads of the manufacturer's published load data (12 cartridges), velocity error 9.5 % rms, pressure error 33 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
+    "descr": "Burn rate Ba fitted to 236 start and maximum loads of the manufacturer's published load data (13 cartridges), velocity error 9.8 % rms, pressure error 33 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
   },
   {
     "mname": "ReloadSwiss",
     "pname": "RS14",
     "lotid": "",
-    "Ba": 3.9331,
+    "Ba": 3.7173,
     "Qex": 3200.0,
     "k": 1.23,
     "a0": 0.0,
@@ -36,16 +36,16 @@
     "pt": 21.0,
     "tcc": 0.0,
     "tch": 0.0,
-    "Qlty": 0.1,
+    "Qlty": 0.05,
     "cdate": "2026-12-14",
     "origin": "Reload Swiss online loading data and loading data guide 2025 (Nitrochemie; loads, V5 velocities, pressures; scripts/data/loaddata)",
-    "descr": "Burn rate Ba fitted to 134 start and maximum loads of the manufacturer's published load data (23 cartridges), velocity error 17.5 % rms, pressure error 24 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
+    "descr": "Burn rate Ba fitted to 144 start and maximum loads of the manufacturer's published load data (24 cartridges), velocity error 16.8 % rms, pressure error 27 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
   },
   {
     "mname": "ReloadSwiss",
     "pname": "RS20",
     "lotid": "",
-    "Ba": 2.2028,
+    "Ba": 2.1961,
     "Qex": 4100.0,
     "k": 1.23,
     "a0": 0.0,
@@ -57,10 +57,10 @@
     "pt": 21.0,
     "tcc": 0.0,
     "tch": 0.0,
-    "Qlty": 0.15,
+    "Qlty": 0.2,
     "cdate": "2026-12-14",
     "origin": "Reload Swiss online loading data and loading data guide 2025 (Nitrochemie; loads, V5 velocities, pressures; scripts/data/loaddata)",
-    "descr": "Burn rate Ba fitted to 195 start and maximum loads of the manufacturer's published load data (19 cartridges), velocity error 11.1 % rms, pressure error 27 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
+    "descr": "Burn rate Ba fitted to 199 start and maximum loads of the manufacturer's published load data (20 cartridges), velocity error 11.0 % rms, pressure error 27 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
   },
   {
     "mname": "ReloadSwiss",
@@ -129,7 +129,7 @@
     "mname": "ReloadSwiss",
     "pname": "RS40",
     "lotid": "",
-    "Ba": 0.7444,
+    "Ba": 0.7462,
     "Qex": 3950.0,
     "k": 1.23,
     "a0": 0.0,
@@ -144,13 +144,13 @@
     "Qlty": 0.35,
     "cdate": "2026-12-14",
     "origin": "Reload Swiss online loading data and loading data guide 2025 (Nitrochemie; loads, V5 velocities, pressures; scripts/data/loaddata)",
-    "descr": "Burn rate Ba fitted to 286 start and maximum loads of the manufacturer's published load data (28 cartridges), velocity error 8.6 % rms, pressure error 23 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
+    "descr": "Burn rate Ba fitted to 292 start and maximum loads of the manufacturer's published load data (28 cartridges), velocity error 8.5 % rms, pressure error 23 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
   },
   {
     "mname": "ReloadSwiss",
     "pname": "RS50",
     "lotid": "",
-    "Ba": 0.6494,
+    "Ba": 0.6503,
     "Qex": 3750.0,
     "k": 1.23,
     "a0": 0.0,
@@ -165,13 +165,13 @@
     "Qlty": 0.5,
     "cdate": "2026-12-14",
     "origin": "Reload Swiss online loading data and loading data guide 2025 (Nitrochemie; loads, V5 velocities, pressures; scripts/data/loaddata)",
-    "descr": "Burn rate Ba fitted to 335 start and maximum loads of the manufacturer's published load data (28 cartridges), velocity error 6.1 % rms, pressure error 19 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
+    "descr": "Burn rate Ba fitted to 343 start and maximum loads of the manufacturer's published load data (28 cartridges), velocity error 6.1 % rms, pressure error 18 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
   },
   {
     "mname": "ReloadSwiss",
     "pname": "RS52",
     "lotid": "",
-    "Ba": 0.6591,
+    "Ba": 0.6594,
     "Qex": 3900.0,
     "k": 1.23,
     "a0": 0.0,
@@ -186,13 +186,13 @@
     "Qlty": 0.45,
     "cdate": "2026-12-14",
     "origin": "Reload Swiss online loading data and loading data guide 2025 (Nitrochemie; loads, V5 velocities, pressures; scripts/data/loaddata)",
-    "descr": "Burn rate Ba fitted to 486 start and maximum loads of the manufacturer's published load data (39 cartridges), velocity error 6.6 % rms, pressure error 20 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
+    "descr": "Burn rate Ba fitted to 494 start and maximum loads of the manufacturer's published load data (39 cartridges), velocity error 6.5 % rms, pressure error 19 % rms (published pressures). Type (single-base), explosion heat Qex and bulk density pcd from the manufacturer's data sheet (\"approx.\" values). Not published and therefore only typical or chosen values: k, material density pc, and the form function (a0, z1, z2: the data hardly determine it). Check every load against the manufacturer's current load data. Fewer data or a poorer fit than most other records (see the quality Qlty): use with more caution."
   },
   {
     "mname": "ReloadSwiss",
     "pname": "RS60",
     "lotid": "",
-    "Ba": 0.5764,
+    "Ba": 0.5763,
     "Qex": 4000.0,
     "k": 1.23,
     "a0": 0.0,
@@ -213,7 +213,7 @@
     "mname": "ReloadSwiss",
     "pname": "RS62",
     "lotid": "",
-    "Ba": 0.5738,
+    "Ba": 0.5737,
     "Qex": 3750.0,
     "k": 1.23,
     "a0": 0.0,
@@ -234,7 +234,7 @@
     "mname": "ReloadSwiss",
     "pname": "RS70",
     "lotid": "",
-    "Ba": 0.5213,
+    "Ba": 0.5211,
     "Qex": 3900.0,
     "k": 1.23,
     "a0": 0.0,

@@ -21,8 +21,10 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
   published values and refitted burn rates, the Physical model on Reload Swiss's own load data: rifle velocity error 5.9 ->
   6.2 % rms, pressure 12.6 -> 10.2 % (bias -7.5 -> -1.7 %); pistol velocity 6.8 -> 6.0 %, pressure 17.0 -> 13.6 %. Most powders
   get closer; RS14 in rifle cartridges (reduced loads) gets worse (velocity 18 -> 20 % rms, large straight-wall cases up to
-  -27 %), so treat RS14 rifle results with care. Loads with RS powders give somewhat different velocities and pressures than
-  before.
+  -27 %), so treat RS14 rifle results with care: at low case fill (below about 45 %) its rifle loads come out up to 30 % slow, as
+  do Trail Boss's; the model does not yet describe how these porous, low-density powders gain velocity with charge. The 58 loads
+  Reload Swiss has added to its online data since (308 Win., 44-40 Win.) are included. Loads with RS powders give somewhat
+  different velocities and pressures than before.
 
 ## 0.20
 
