@@ -16,6 +16,9 @@ set_tests_properties(gui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # the project's record files must all be usable
 add_test(NAME projectdata COMMAND csr_datacheck "${CMAKE_SOURCE_DIR}/data")
+# physical burn values fitted for another record Ba are reported (the program would ignore them)
+add_test(NAME projectdata_stale_physical COMMAND csr_datacheck "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/datacheck_stale")
+set_tests_properties(projectdata_stale_physical PROPERTIES PASS_REGULAR_EXPRESSION "\"Fixture Stale\" were fitted for another Ba")
 
 # headless simulation
 add_test(NAME sim_cli COMMAND csr_sim --format json "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/8x57is.grtload")

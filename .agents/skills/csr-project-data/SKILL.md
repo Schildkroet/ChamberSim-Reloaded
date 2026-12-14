@@ -34,7 +34,9 @@ Long form: `data/README.md` (format, units per column), `docs/CONTRIBUTING.md` (
 build/debug/csr_datacheck data          # = ctest projectdata, also run by CI
 ```
 
-It checks JSON, known columns, numbers, names, plausible model values and duplicate names. A new record should also be
+It checks JSON, known columns, numbers, names, plausible model values, duplicate names, and that every powder's entry in
+`data/physical/propellants.json` belongs to its record's Ba, a0, z1, z2 (`"record"`; else the program ignores it: after a record refit
+update it or refit the physical values). A new record should also be
 tried in a load (`csr_sim` or the app) and give sane pressure and velocity.
 
 ## Powder fits

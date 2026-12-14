@@ -1,0 +1,21 @@
+[
+  {
+    "mname": "Fixture",
+    "pname": "Stale",
+    "lotid": "",
+    "Ba": 0.55,
+    "Qex": 3800.0,
+    "k": 1.23,
+    "a0": 0.0,
+    "a1": 0.0,
+    "z1": 0.3,
+    "z2": 0.6,
+    "pc": 1580.0,
+    "pcd": 900.0,
+    "pt": 21.0,
+    "tcc": 0.0,
+    "tch": 0.0,
+    "origin": "test fixture",
+    "descr": "Invented values: the physical entry was fitted for Ba 0.6, the record says 0.55 (csr_datacheck must report it)"
+  }
+]

@@ -19,12 +19,14 @@
 
 // Checks the project's record files (data/<calibers|projectiles|propellants>/*.json) the way the program reads them:
 // valid JSON, known columns, numbers where numbers belong, a name, plausible model values, and no two records with
-// the same name. Prints every problem and exits with 1 if there is one (used by CI).
+// the same name; a powder's physical burn values (physical/propellants.json) must belong to its record's Ba, a0, z1, z2,
+// else the program ignores them. Prints every problem and exits with 1 if there is one (used by CI).
 //
 //   csr_datacheck [data directory]      (default: data/ of the source tree)
 
 #include "database.h"
 #include "dbfields.h"
+#include "physicalpowders.h"
 #include "projectdata.h"
 
 #include <QCoreApplication>
@@ -53,6 +55,7 @@ int main(int argc, char *argv[])
     }
 
     QStringList problems = db.projectErrors();
+    csr::setPhysicalBurnFile(dataDir + u"/physical/propellants.json"_s);
     for (const csr::Table t : csr::kRecordTables)
     {
         const csr::projectdata::Loaded loaded = csr::projectdata::load(dataDir, t, db.schema(t));
@@ -63,6 +66,12 @@ int main(int argc, char *argv[])
             if (names.contains(name))
                 problems << csr::projectdata::folderName(t) + u": two records named \""_s + csr::dbfields::recordTitle(t, r) + u'"';
             names.insert(name);
+            // physical values fitted for other record values are not used: refit them, or update their "record" after a record refit
+            // (a lot of the same powder, e.g. "shotshell", has its own Ba and is not meant to get them)
+            if (t == csr::Table::Propellant && r.value(u"lotid"_s).toString().isEmpty() &&
+                csr::findPhysicalBurn(r.value(u"mname"_s).toString(), r.value(u"pname"_s).toString()) && !csr::physicalBurnOf(r))
+                problems << u"physical/propellants.json: the values of \""_s + csr::dbfields::recordTitle(t, r) +
+                                u"\" were fitted for another Ba, a0, z1, z2 than the record's"_s;
         }
         out << csr::projectdata::folderName(t) << ": " << db.projectCount(t) << " records\n";
     }
