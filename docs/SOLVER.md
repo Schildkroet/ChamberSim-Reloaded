@@ -233,6 +233,13 @@
   Boss (Hodgdon and ADI data) does the same: these porous, low-density powders gain less velocity with charge than the model. Neither Qex
   (3200-4400), k (1.23-1.29), a free form fit nor the fill exponents of ignition and heat loss fix it in both classes. 58 new loads of the
   web page (2026-12-14): records refitted, physical Ba refitted but only RS36 adopted (rifle held-out 4.82 / 12.46 -> 4.74 / 12.33 %).
+  2026-12-15: 103 web rows an earlier merge had missed (one half of a start / maximum pair whose other half came from the guide, and a
+  few whole loads) added; 78 of them are dropped again by the 45 % simulated-pressure filter. They are start loads with low pressures
+  (median 43 % of Pmax) whose pairs rise steeply (velocity exponent 1.18 against 1.03 of the other pairs, pressure +77 % for +19 % charge).
+  The model overpredicts low pressures of every source (below 50 % of Pmax: Hodgdon +6 %, ADI +17 %, Lyman and MidwayUSA +22 %, Reload
+  Swiss +39 %; at 70 % of Pmax and above all within +-4 %); bullet construction, length source, barrel and fill explain little. Records
+  refitted; physical Ba refitted, RS20 and RS24 adopted (RS loads, pistol: 6.83 / 18.93 % -> 6.45 / 17.47 %, pressure bias +7.4 ->
+  +3.4 %; rifle unchanged 5.45 / 16.2 %). RS30 passed adopt_report but made both own chronograph RS30 loads 1.5 points slower: kept.
 
 Method and numbers: `scripts/data/loaddata/README.md`, `analysis/calibrate_published.py`, `analysis/fit_physical_powders.py`,
 `analysis/fit_caliber_scales.py` (and the experiments that did not help in [ACCURACY.md](ACCURACY.md)).

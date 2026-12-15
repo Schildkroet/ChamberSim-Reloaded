@@ -179,7 +179,7 @@ without a trend). Open: a heat loss that depends on time or gas temperature.
 | Other | 1 | 60.2 % | 60.2 % | 5.9 % | 5.9 % | 80.8 % |
 | **All runs** | 501 | 67.2 % | 363.4 % | 9.1 % | 50.4 % | 45.8 % |
 
-_Absolute deviations against 502 runs of the original program; updated 2026-12-14 with `tools/update_accuracy.py`. "Curve shape" is the rms relative pressure error along the barrel (where the pressure is above 5 % of its maximum). The charge-too-high rule matches the original for all tested loads._
+_Absolute deviations against 502 runs of the original program; updated 2026-12-15 with `tools/update_accuracy.py`. "Curve shape" is the rms relative pressure error along the barrel (where the pressure is above 5 % of its maximum). The charge-too-high rule matches the original for all tested loads._
 <!-- accuracy:end -->
 
 Unusual loads, other powders and other cartridges than the ones tested can deviate more. The known weak spot is

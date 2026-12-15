@@ -23,8 +23,10 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
   get closer; RS14 in rifle cartridges (reduced loads) gets worse (velocity 18 -> 20 % rms, large straight-wall cases up to
   -27 %), so treat RS14 rifle results with care: at low case fill (below about 45 %) its rifle loads come out up to 30 % slow, as
   do Trail Boss's; the model does not yet describe how these porous, low-density powders gain velocity with charge. The 58 loads
-  Reload Swiss has added to its online data since (308 Win., 44-40 Win.) are included. Loads with RS powders give somewhat
-  different velocities and pressures than before.
+  Reload Swiss has added to its online data since (308 Win., 44-40 Win.) are included, and 103 loads of the online data that an
+  earlier import had missed (mostly start loads; 300 Win. Mag. and 7 x 64 with RS80, 416 Barrett, 44 Rem. Mag. with RS14). RS20
+  and RS24 refitted with them: pistol velocity error on Reload Swiss's loads 6.8 -> 6.4 % rms, pressure 18.9 -> 17.5 % (bias
+  +7.4 -> +3.4 %), rifle unchanged. Loads with RS powders give somewhat different velocities and pressures than before.
 
 ## 0.20
 
