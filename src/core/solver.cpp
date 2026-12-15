@@ -1075,8 +1075,8 @@ Calibration calibrationFor(CalibrationProfile profile)
         cal.noseFromMass = 1.0;
         cal.handgunStartFraction = 0.285399;
         cal.handgunStartGain = 1.0;
-        // rifle cartridges
-        cal.burnExponent = -0.155058;
+        // rifle cartridges (burnExponent -0.155 of the joint fit raised to -0.10 on 2026-12-15: start loads were too high against their maximum load)
+        cal.burnExponent = -0.10;
         cal.impetusFactor = 1.07022;
         cal.capacityFactor = 1.14893;
         cal.gasCovolume_cm3g = 0.844378;

@@ -11,6 +11,13 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
   4275 bar) from SAAMI's drawing of 2026; the case capacity (47.8 grain H₂O) is estimated from the outline like for the
   other calibers, so measure your own brass for best results.
 
+- **Physical Model: start loads of rifle cartridges.** Within a load table the model's pressure rose too little from the start to
+  the maximum load, so start loads came out too high (+1.5 % against the maximum load, Reload Swiss +8 %) and the velocity gained too
+  little with charge (0.79 of the published rise ~ charge^0.91). The burn rate now depends a little more on pressure, and the powders'
+  burn rates were refitted: start loads +0.4 % (Reload Swiss +6.6 %), velocity rise 0.84, which also makes ladders closer to the published
+  tables. Overall rifle accuracy is about the same (velocity 4.7 %, pressure 12.2 % rms on all published loads); pistol and revolver
+  loads are unchanged.
+
 ### Fixed
 
 - **Reload Swiss bulk densities.** All 14 RS powders take the bulk density of Reload Swiss's data sheets. RS14 had a

@@ -1002,6 +1002,17 @@ void CoreTest::physicalModel()
     csr::Calibration unset = cal;
     unset.burnExponentHandgun = csr::kSameAsRifle;
     QCOMPARE(csr::handgunCalibration(unset).burnExponent, cal.burnExponent);
+    // rifle burn exponent -0.10 (2026-12-15, was -0.155): the pressure rises more from a start load (-13 % charge) to the maximum load;
+    // the handgun set keeps its own exponent
+    QVERIFY(cal.burnExponent > -0.12 && cal.burnExponent < -0.08);
+    QVERIFY(csr::handgunCalibration(cal).burnExponent > -0.05);
+    csr::Calibration flatter = cal;
+    flatter.burnExponent = -0.155;
+    csr::SimInput startLoad = in;
+    startLoad.charge_g = 0.87 * in.charge_g;
+    const auto pressureRise = [&](const csr::Calibration &c)
+    { return csr::simulate(in, c).maxPressure_bar / csr::simulate(startLoad, c).maxPressure_bar; };
+    QVERIFY(pressureRise(cal) > pressureRise(flatter));
     bool listed = false;  // the handgun values can be set by name like every constant (csr_eval --set, the fits)
     for (const auto &p : csr::parameters(impetus)) listed = listed || std::string_view(p.name) == "impetusFactorHandgun";
     QVERIFY(listed);

@@ -241,5 +241,23 @@
   refitted; physical Ba refitted, RS20 and RS24 adopted (RS loads, pistol: 6.83 / 18.93 % -> 6.45 / 17.47 %, pressure bias +7.4 ->
   +3.4 %; rifle unchanged 5.45 / 16.2 %). RS30 passed adopt_report but made both own chronograph RS30 loads 1.5 points slower: kept.
 
+  **Rifle burnExponent -0.10** (2026-12-15, adopted). Start loads read too high against their own maximum load. Sorting the loads by the
+  published pressure exaggerates this (a low published pressure is partly noise: below 50 % of Pmax the model looked +6 to +39 % high;
+  sorted by the simulated pressure the sign turns), so it was measured within each table, start load against maximum load: rifle +1.5 %
+  (Reload Swiss +8.1, Lyman +2.8, ADI +1.9, Hodgdon -1.0 %), pistol +3.0 % (Reload Swiss +20, ADI +9, Winchester +7, Lyman +6 %); velocity
+  ~ charge^x rifle 0.79 (published 0.91), pistol 0.70 (0.90). Ba refitted per powder for each setting (scan_physical.py, held-out rifle
+  velocity / pressure, start-max pressure, velocity exponent): -0.155 4.42 / 12.04 %, +1.4 %, 0.79; -0.10 4.48 / 12.43 %, +0.3 %, 0.84;
+  -0.05 4.60 / 12.86 %, -0.7 %, 0.88; 0 4.78 / 13.39 %, -1.9 %, 0.94. Pistols (start floor `handgunStartFraction` 0 / 0.15, handgun
+  burnExponent +0.15): slopes a little steeper, held-out pressure 2.5-6 points worse; unchanged. Adopted -0.10 for rifles, Ba of all powders
+  refitted (`refit.sh "groups ba"`), the new Ba taken for the 145 powders with mostly rifle loads, the 86 others keep theirs (refitting them
+  too cost pistol velocity 0.5-0.7 points). Against the shipped state, held-out cartridges: rifle 4.52 / 12.77 % -> 4.53 / 12.92 %
+  (pressure bias +0.9 -> +0.0 %), pistol 9.26 / 15.83 % -> 9.19 / 15.63 %; all clean loads rifle 4.74 / 11.98 % -> 4.72 / 12.15 %, pistol
+  8.36 / 15.21 % -> 8.34 / 15.17 %. Within the tables: rifle start-max pressure +1.5 -> +0.4 % (Reload Swiss +8.1 -> +6.6 %), velocity
+  exponent 0.79 -> 0.84, pressure exponent 2.00 -> 2.12 (published 2.15); pistol unchanged. Measured loads: RS60 and RS40 closer (own
+  chronograph RS60 +2.2 / +3.5 -> -0.2 / +1.7 %), RS30 45-70 -7.4 -> -9.2 %, .458 SOCOM N120 v -4.7 -> -5.7 %, p +1.5 -> -1.5 %; bullet
+  jump unchanged (8x57 N135: -3.5 % pressure at 1 mm). The Physical Model is further from the original program's runs (mean pressure
+  deviation 67 -> 73 %), a model difference. Caliber factors and bullet start values kept; a joint refit of the other rifle constants at
+  -0.10 was not done.
+
 Method and numbers: `scripts/data/loaddata/README.md`, `analysis/calibrate_published.py`, `analysis/fit_physical_powders.py`,
 `analysis/fit_caliber_scales.py` (and the experiments that did not help in [ACCURACY.md](ACCURACY.md)).

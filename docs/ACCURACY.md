@@ -130,6 +130,11 @@ start-load velocity bias +0.05 % -> -1.4 % (0.75: 4.79 % / +4.3 %). The publishe
 Physical Model, friction and spin none on the exponent. The simulated peak pressure does not change with the barrel length (Hodgdon's measured pressures scatter by 3-4 %
 without a trend). Open: a heat loss that depends on time or gas temperature.
 
+*2026-12-15, rifle burn exponent:* start loads were too high against their own table's maximum load (+1.5 %, Reload Swiss +8 %); the rifle
+burnExponent was raised from -0.155 to -0.10 and Ba refitted. Held-out cartridges, velocity / peak pressure rms: rifle 4.52 / 12.77 % -> 4.53 /
+12.92 % (pressure bias +0.9 -> +0.0 %), pistol and revolver 9.26 / 15.83 % -> 9.19 / 15.63 %; start-to-maximum velocity exponent 0.79 -> 0.84
+(published 0.91), start-load pressure +1.5 -> +0.4 %. Details in [SOLVER.md](SOLVER.md).
+
 ## Against the original program's runs
 
 <!-- accuracy:start -->
@@ -160,24 +165,24 @@ without a trend). Open: a heat loss that depends on time or gas temperature.
 
 | Test set | Runs | Peak pressure: mean error | max | Muzzle velocity: mean error | max | Curve shape: mean deviation |
 |---|---:|---:|---:|---:|---:|---:|
-| Other cartridges (caliber sweep) | 28 | 61.0 % | 131.6 % | 12.5 % | 21.5 % | 45.8 % |
-| Powders (40 powders, one cartridge) | 40 | 41.3 % | 109.3 % | 8.2 % | 28.2 % | 32.3 % |
-| Charge, bullet weight, start pressure, case volume | 24 | 59.8 % | 144.5 % | 9.6 % | 20.1 % | 38.0 % |
-| Barrel length, twist, Sebert factor | 6 | 60.0 % | 75.0 % | 9.4 % | 12.1 % | 37.2 % |
-| Powder temperature | 27 | 57.5 % | 63.4 % | 9.5 % | 11.0 % | 36.2 % |
-| Bullet friction | 12 | 61.2 % | 77.8 % | 8.3 % | 19.8 % | 42.2 % |
-| Almost closed vessel (very heavy bullet) | 9 | 14.9 % | 38.5 % | 7.4 % | 24.1 % | 12.5 % |
-| Fast powders (burn rate, step length, form function) | 22 | 16.4 % | 102.4 % | 2.1 % | 4.8 % | 16.1 % |
-| Fast-powder probes on the 8x57 (Ba 1..8, form function, start pressure, gas, charge) | 14 | 18.1 % | 46.6 % | 2.3 % | 4.8 % | 12.8 % |
-| Powder probes on a 9 mm Luger (Ba 1..32, form function, start pressure, gas, charge) | 34 | 49.9 % | 260.8 % | 6.7 % | 33.2 % | 33.1 % |
-| Pistol and revolver loads with fast powders | 28 | 41.3 % | 112.4 % | 5.6 % | 15.1 % | 36.0 % |
-| Slow powders at low pressure (9 mm Luger: bullet mass, barrel, charge, start pressure, ...) | 33 | 178.1 % | 363.4 % | 2.0 % | 29.9 % | 93.2 % |
-| Bullet jump (0.25 ... 4 mm, 8x57 and 9 mm) | 18 | 40.2 % | 74.2 % | 7.7 % | 11.9 % | 28.8 % |
-| Powder and start-pressure variations of the 8x57 (shotshell batch, flag off) | 12 | 53.0 % | 102.4 % | 7.4 % | 14.0 % | 36.8 % |
-| Loading density (charge, case volume, powder density, Qex) | 22 | 51.4 % | 183.1 % | 6.8 % | 17.5 % | 33.0 % |
-| Slow powders, barrel 150 ... 7620 mm, load ratio 0.6 / 0.95 (burnout batch) | 171 | 83.1 % | 152.1 % | 13.3 % | 50.4 % | 59.1 % |
-| Other | 1 | 60.2 % | 60.2 % | 5.9 % | 5.9 % | 80.8 % |
-| **All runs** | 501 | 67.2 % | 363.4 % | 9.1 % | 50.4 % | 45.8 % |
+| Other cartridges (caliber sweep) | 28 | 69.5 % | 145.0 % | 13.7 % | 22.4 % | 48.6 % |
+| Powders (40 powders, one cartridge) | 40 | 47.4 % | 112.6 % | 9.3 % | 29.6 % | 34.5 % |
+| Charge, bullet weight, start pressure, case volume | 24 | 69.2 % | 147.1 % | 10.7 % | 22.0 % | 40.4 % |
+| Barrel length, twist, Sebert factor | 6 | 69.9 % | 85.8 % | 10.7 % | 13.5 % | 39.9 % |
+| Powder temperature | 27 | 67.3 % | 73.3 % | 10.9 % | 12.4 % | 38.9 % |
+| Bullet friction | 12 | 71.4 % | 89.4 % | 9.7 % | 22.6 % | 45.3 % |
+| Almost closed vessel (very heavy bullet) | 9 | 15.3 % | 39.0 % | 7.3 % | 24.1 % | 13.1 % |
+| Fast powders (burn rate, step length, form function) | 22 | 19.7 % | 103.5 % | 2.2 % | 4.9 % | 16.9 % |
+| Fast-powder probes on the 8x57 (Ba 1..8, form function, start pressure, gas, charge) | 14 | 19.1 % | 44.7 % | 2.3 % | 4.9 % | 13.2 % |
+| Powder probes on a 9 mm Luger (Ba 1..32, form function, start pressure, gas, charge) | 34 | 48.9 % | 250.5 % | 6.6 % | 33.1 % | 32.3 % |
+| Pistol and revolver loads with fast powders | 28 | 41.6 % | 110.7 % | 5.5 % | 15.1 % | 35.6 % |
+| Slow powders at low pressure (9 mm Luger: bullet mass, barrel, charge, start pressure, ...) | 33 | 169.7 % | 338.9 % | 1.9 % | 28.8 % | 87.8 % |
+| Bullet jump (0.25 ... 4 mm, 8x57 and 9 mm) | 18 | 45.8 % | 84.7 % | 8.3 % | 13.3 % | 30.0 % |
+| Powder and start-pressure variations of the 8x57 (shotshell batch, flag off) | 12 | 60.6 % | 104.0 % | 8.4 % | 14.9 % | 38.8 % |
+| Loading density (charge, case volume, powder density, Qex) | 22 | 57.1 % | 181.4 % | 7.4 % | 17.9 % | 34.4 % |
+| Slow powders, barrel 150 ... 7620 mm, load ratio 0.6 / 0.95 (burnout batch) | 171 | 93.9 % | 156.8 % | 14.7 % | 52.6 % | 62.8 % |
+| Other | 1 | 57.5 % | 57.5 % | 5.9 % | 5.9 % | 76.6 % |
+| **All runs** | 501 | 73.4 % | 338.9 % | 10.0 % | 52.6 % | 47.5 % |
 
 _Absolute deviations against 502 runs of the original program; updated 2026-12-15 with `tools/update_accuracy.py`. "Curve shape" is the rms relative pressure error along the barrel (where the pressure is above 5 % of its maximum). The charge-too-high rule matches the original for all tested loads._
 <!-- accuracy:end -->
