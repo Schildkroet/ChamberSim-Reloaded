@@ -52,9 +52,14 @@ PYEOF
 fi
 if has ba; then
   cp "$PHYS/base.json" "$PHYS/ba.json"
-  $PY analysis/fit_physical_powders.py "$EVAL" $FILES --fit ba --keep-form --start "$PHYS/base.json" --out "$PHYS/ba.json" --merge --only "$(cat $WORK/P.txt)" > "$WORK/fitP.log"
-  $PY analysis/fit_physical_powders.py "$EVAL" $FILES --fit ba --keep-form --start "$PHYS/ba.json" --out "$PHYS/ba.json" --merge --limit-pressure --limit-margin 50 \
-      --min-samples 20 --only "$(cat $WORK/Q.txt)" > "$WORK/fitQ.log"
+  # an empty group is skipped (P.txt / Q.txt may be cut down by hand, e.g. to one maker's powders)
+  if [ -n "$(tr -d "[:space:]," < "$WORK/P.txt")" ]; then
+    $PY analysis/fit_physical_powders.py "$EVAL" $FILES --fit ba --keep-form --start "$PHYS/base.json" --out "$PHYS/ba.json" --merge --only "$(cat $WORK/P.txt)" > "$WORK/fitP.log"
+  else echo "P: no powders, skipped"; fi
+  if [ -n "$(tr -d "[:space:]," < "$WORK/Q.txt")" ]; then
+    $PY analysis/fit_physical_powders.py "$EVAL" $FILES --fit ba --keep-form --start "$PHYS/ba.json" --out "$PHYS/ba.json" --merge --limit-pressure --limit-margin 50 \
+        --min-samples 20 --only "$(cat $WORK/Q.txt)" > "$WORK/fitQ.log"
+  else echo "Q: no powders, skipped"; fi
 fi
 if has multistart; then
   # the powders of analysis/form_references.json take the form of their reference: not multi-started
@@ -64,7 +69,9 @@ refs = {k.lower() for k in json.load(open("analysis/form_references.json"))["ref
 print(",".join(p for p in open(sys.argv[1]).read().split(",") if p not in refs))
 PYEOF2
 )
-  $PY analysis/fit_physical_multistart.py "$EVAL" $FILES --powders "$QMS" --keep "$KEEP" --start "$PHYS/base.json" --out "$PHYS/ms.json" --work "$WORK/ms" | tee "$WORK/ms.log"
+  if [ -n "$QMS" ]; then
+    $PY analysis/fit_physical_multistart.py "$EVAL" $FILES --powders "$QMS" --keep "$KEEP" --start "$PHYS/base.json" --out "$PHYS/ms.json" --work "$WORK/ms" | tee "$WORK/ms.log"
+  else echo "multistart: no powders, skipped"; fi
 fi
 if has compare; then
   echo "== shipped file as --physical (must be zero change)"

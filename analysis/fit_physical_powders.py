@@ -196,7 +196,8 @@ def run(powder, with_form, form=(0.0, 0.3, 0.6)):
     burn = fit(powder, train, x0 if with_form else x0[:1], form)
     return powder, burn, stats(powder, burn, train), stats(powder, burn, test)
 
-only = {o.strip().lower() for o in args.only.split(",")} if args.only else None
+# --only "" (an empty list, e.g. refit.sh's group of powders without pressures) fits nothing, not every powder
+only = {o.strip().lower() for o in args.only.split(",") if o.strip()} if args.only is not None else None
 candidates = [p for p, rs in by_powder.items() if len(rs) >= args.min_samples and (only is None or p in only or records[p]["pname"].lower() in only)]
 with_p = [p for p in candidates if p not in REF_FORM and sum(1 for r in by_powder[p] if r["pressure_bar"]) >= 20] if args.fit == "form" else []
 without_p = [p for p in candidates if p not in with_p]
