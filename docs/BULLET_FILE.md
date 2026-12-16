@@ -65,7 +65,7 @@ the text). Keys that are left out stay empty (0 or empty text).
 | `gtaildiaB` | for a boat tail | base diameter [mm] |
 | `gtailh` | for a boat tail | length of the taper (or the depth of the hollow base) [mm] |
 | `gdepthmax` | no | maximum seating depth [mm] |
-| `gpressure` | recommended | start pressure [bar], the gas pressure at which the bullet leaves the case and engraves: about 150 lead, 250 jacketed, 290 brass, 350 copper monolithic. 0 is not meant to be "none"; leave a typical value |
+| `gpressure` | recommended | start pressure [bar], the gas pressure at which the bullet leaves the case and engraves: about 150 lead, 250 jacketed and CNC-turned lead-free bullets with driving bands, 290 brass, 300 copper monolithic. 0 is not meant to be "none"; leave a typical value |
 | `gfriction` | no | extra friction [bar] (negative for coated bullets) |
 | `g1bc`, `g7bc` | no | ballistic coefficients (G1, G7) |
 | `gUBCS` | no | UBCS code |

@@ -30,9 +30,12 @@ rebuilt and checked. Records made from estimates say so in their `descr` field.
   automated requests and is not included.
   The initial gas pressure (`gpressure`, the pressure at which the bullet starts and engraves) is an estimate from the construction
   (`start_pressure.py`): lead (cast, plated) 150 bar, jacketed 250 bar, brass monolithic 290 bar, copper monolithic (Barnes TSX/TTSX/LRX,
-  Hornady CX/GMX, lead-free ...) 350 bar. Checked with the physical model against published pressures: copper loads median peak
+  Hornady CX/GMX, lead-free ...) 300 bar, CNC-turned lead-free bullets with driving bands (Fox, Hasler, Sax, Styria Arms AERO, GPA,
+  "bleifrei") 250 bar. Checked with the physical model against published pressures: copper loads median peak
   pressure error 7.6 -> 6.3 % (no longer 5 % too low), lead loads bias +4 -> -2 %; the original's 150 bar for jacketed handgun bullets
-  made those results worse and is not used.
+  made those results worse and is not used. Copper was 350 bar until 2026-12-16, when about 3,000 published Barnes and Fox loads that had
+  kept short length estimates got their records' lengths: rifle copper loads 12.31 % pressure rms at 350 bar, 11.91 % at 300; the turned
+  bullets read +5.9 % at 250 bar and +10.3 % at 350 (116 loads with pressures).
   Where a bullet matches a record of the original's database (maker, name, mass, diameter; 335 of 2,481), `scripts/data/bulletdata/apply_original_start_values.py`
   takes that record's `gpressure` and, when it is not 0, its `gfriction` (Fox Classic Hunter +100 bar, whole line; the original also has negative values,
   e.g. Peregrine -100 bar). Lead bullets keep 150 bar.

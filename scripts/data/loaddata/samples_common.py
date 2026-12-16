@@ -54,7 +54,7 @@ MAKER_ALIASES = {"fox bullets": "fox", "sologne": "gpa", "campro": "cam pro", "s
 
 
 def material(maker: str, name: str) -> str:
-    """Construction class of a bullet for matching: copper, brass, lead or jacketed (start_pressure.py, without the handgun class)."""
+    """Construction class of a bullet for matching: copper, turned (lead-free with bands), brass, lead or jacketed (start_pressure.py, without the handgun class)."""
     return start_class(maker, name, handgun=False)[1]
 
 

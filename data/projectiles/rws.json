@@ -150,7 +150,7 @@
     "gdia": 7.21,
     "glen": 29.0,
     "gmass": 140.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length estimated from mass, diameter and bullet type (other), about 10 % uncertain"
   },
   {
@@ -160,7 +160,7 @@
     "gdia": 9.3,
     "glen": 29.0,
     "gmass": 250.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length estimated from mass, diameter and bullet type (other), about 10 % uncertain"
   },
   {
@@ -170,7 +170,7 @@
     "gdia": 10.49,
     "glen": 17.5,
     "gmass": 200.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length estimated from mass, diameter and bullet type (other), about 10 % uncertain"
   },
   {
@@ -180,7 +180,7 @@
     "gdia": 7.82,
     "glen": 25.8,
     "gmass": 150.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length estimated from mass, diameter and bullet type (other), about 10 % uncertain"
   },
   {
@@ -190,7 +190,7 @@
     "gdia": 7.82,
     "glen": 28.4,
     "gmass": 165.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length estimated from mass, diameter and bullet type (other), about 10 % uncertain"
   },
   {
@@ -200,7 +200,7 @@
     "gdia": 8.2,
     "glen": 24.7,
     "gmass": 160.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length estimated from mass, diameter and bullet type (other), about 10 % uncertain"
   },
   {
@@ -210,7 +210,7 @@
     "gdia": 6.71,
     "glen": 29.3,
     "gmass": 120.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length estimated from mass, diameter and bullet type (other), about 10 % uncertain"
   },
   {
@@ -220,7 +220,7 @@
     "gdia": 7.21,
     "glen": 26.9,
     "gmass": 130.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length estimated from mass, diameter and bullet type (other), about 10 % uncertain"
   },
   {

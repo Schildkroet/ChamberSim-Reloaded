@@ -116,7 +116,7 @@
     "gdia": 10.36,
     "glen": 42.6,
     "gmass": 369.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length estimated from mass, diameter and bullet type (copper), about 10 % uncertain"
   },
   {
@@ -126,7 +126,7 @@
     "gdia": 10.36,
     "glen": 50.4,
     "gmass": 469.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length estimated from mass, diameter and bullet type and scaled by 1.12, the median photo / estimate ratio of the maker's bullets, about 10 % uncertain"
   },
   {

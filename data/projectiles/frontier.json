@@ -86,7 +86,7 @@
     "gdia": 9.3,
     "glen": 36.9,
     "gmass": 286.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length measured on the product photo (length / width x diameter, about 5 % uncertain)"
   },
   {
@@ -96,7 +96,7 @@
     "gdia": 7.82,
     "glen": 34.9,
     "gmass": 180.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "gtailtype": 2,
     "gtaildiaA": 7.82,
     "descr": "Length measured on the product photo (length / width x diameter, about 5 % uncertain)"
@@ -142,7 +142,7 @@
     "gdia": 8.2,
     "glen": 38.5,
     "gmass": 200.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "descr": "Length measured on the product photo (length / width x diameter, about 5 % uncertain)"
   },
   {
@@ -152,7 +152,7 @@
     "gdia": 6.71,
     "glen": 33.0,
     "gmass": 120.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "gtailtype": 2,
     "gtaildiaA": 6.71,
     "descr": "Length measured on the product photo (length / width x diameter, about 5 % uncertain)"
@@ -164,7 +164,7 @@
     "gdia": 7.04,
     "glen": 33.9,
     "gmass": 140.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "gtailtype": 2,
     "gtaildiaA": 7.04,
     "descr": "Length measured on the product photo (length / width x diameter, about 5 % uncertain)"
@@ -176,7 +176,7 @@
     "gdia": 7.82,
     "glen": 31.2,
     "gmass": 150.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "gtailtype": 2,
     "gtaildiaA": 7.82,
     "descr": "Length measured on the product photo (length / width x diameter, about 5 % uncertain)"
@@ -188,7 +188,7 @@
     "gdia": 7.82,
     "glen": 32.9,
     "gmass": 165.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "gtailtype": 2,
     "gtaildiaA": 7.82,
     "descr": "Length measured on the product photo (length / width x diameter, about 5 % uncertain)"
@@ -200,7 +200,7 @@
     "gdia": 7.82,
     "glen": 36.4,
     "gmass": 180.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "gtailtype": 2,
     "gtaildiaA": 7.82,
     "descr": "Length measured on the product photo (length / width x diameter, about 5 % uncertain)"
@@ -212,7 +212,7 @@
     "gdia": 8.2,
     "glen": 33.2,
     "gmass": 175.0,
-    "gpressure": 350.0,
+    "gpressure": 300.0,
     "gtailtype": 2,
     "gtaildiaA": 8.2,
     "descr": "Length measured on the product photo (length / width x diameter, about 5 % uncertain)"
