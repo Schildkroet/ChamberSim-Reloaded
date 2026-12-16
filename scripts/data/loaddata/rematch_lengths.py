@@ -7,8 +7,9 @@ Only rows whose length came from a record (len_source "database") and is the len
 weight and diameter) are looked up again; rows matched another way (product numbers), photo measurements and estimates stay. The
 bullet column is "Maker Type" (the maker is the longest record maker that starts it). Without --write it only reports what would change.
 --write rewrites the files in place, after copying the originals to --backup (default: sources/samples_prematch).
---estimates: rows with an estimated length (len_source "estimate:<class>") are estimated again (estimate_length.length_in on the bullet column)
-when the estimate's class changed to or from a copper class (2026-11-16: XPB, Lehigh, Cutting Edge, MonoFlex, Naturalis were lead-core
+--estimates: rows with an estimated length (len_source "estimate:<class>") take the length of the record the matcher finds now (records added
+after the extraction, table maker names in MAKER_ALIASES; 2026-12-16 about 4,000 rows, mostly Barnes and Fox, 20 % too short), else are
+estimated again (estimate_length.length_in on the bullet column) when the estimate's class changed to or from a copper class (2026-11-16: XPB, Lehigh, Cutting Edge, MonoFlex, Naturalis were lead-core
 estimates); other estimates stay (their class can depend on text the extractor had and the bullet column lacks).
 --stale: rows with a record length that no current record has (the record was measured or corrected after the extraction: 2026-11-16 about
 20,000 rows, e.g. Hornady 165 gr GMX 27.8 mm, a lead-core length, the record 33 mm) get the length of the record the matcher finds now, or an
@@ -21,7 +22,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from samples_common import IN, Records, length_in
+from samples_common import IN, MAKER_ALIASES, Records, length_in
 
 HERE = Path(__file__).resolve().parent
 
@@ -49,6 +50,23 @@ def main() -> int:
         changed, seen = 0, {}
         for r in rows:
             if args.estimates and r["len_source"].startswith("estimate:"):
+                # a record added (or a maker alias, MAKER_ALIASES) after the extraction: its length replaces the estimate
+                maker, btype = records.split(r["bullet"])
+                if not maker:
+                    maker = next((a for a in MAKER_ALIASES if r["bullet"].lower().startswith(a + " ")), None)
+                    btype = r["bullet"][len(maker):].strip() if maker else ""
+                rec = records.match(maker, btype, float(r["bullet_gr"]), float(r["bullet_dia_mm"])) if maker else None
+                if rec:
+                    if args.list and (r["bullet"], r["bullet_gr"]) not in total:
+                        total[(r["bullet"], r["bullet_gr"])] = 1
+                        print(f"  {path.name}: {r['bullet']} {r['bullet_gr']} gr: {r['bullet_len_mm']} -> {rec['glen']:.2f} mm "
+                              f"({r['len_source']} -> database)")
+                    r["bullet_len_mm"] = f"{rec['glen']:.2f}"
+                    r["len_source"] = "database"
+                    if "tail_type" in r:
+                        r["tail_type"] = rec.get("gtailtype", 0)
+                    changed += 1
+                    continue
                 est, kind = length_in(float(r["bullet_gr"]), float(r["bullet_dia_mm"]) / IN, r["bullet"])
                 old_kind = r["len_source"].split(":", 1)[1]
                 if kind != old_kind and ("copper" in kind or "copper" in old_kind):  # other classes depend on text the column lacks
