@@ -48,6 +48,11 @@ BULLET_WORDS = {
 MAKER_CODES = {"hdy", "hrn", "sie", "nos", "spr", "bar", "ber", "sft", "sfi", "lap", "swi", "win", "rem", "nor", "ceb"}
 
 
+# bullet makers of the tables -> the maker name of the records
+MAKER_ALIASES = {"fox bullets": "fox", "sologne": "gpa", "campro": "cam pro", "s&b": "sellier & bellot", "sellier": "sellier & bellot",
+                 "steinbock": "steinbockprecision", "alsa pro": "alsa"}
+
+
 def material(maker: str, name: str) -> str:
     """Construction class of a bullet for matching: copper, brass, lead or jacketed (start_pressure.py, without the handgun class)."""
     return start_class(maker, name, handgun=False)[1]
@@ -86,7 +91,8 @@ class Records:
 
     def candidates(self, maker: str, grains: float, dia_mm: float):
         """The records of the maker with this weight and diameter."""
-        return [p for p in self.projectiles if p["mname"].lower() == maker.lower() and abs(p["gmass"] - grains) < 0.8
+        maker = MAKER_ALIASES.get(maker.lower(), maker.lower())
+        return [p for p in self.projectiles if p["mname"].lower() == maker and abs(p["gmass"] - grains) < 0.8
                 and abs(p["gdia"] - dia_mm) < 0.06]
 
     def match(self, maker: str, btype: str, grains: float, dia_mm: float):

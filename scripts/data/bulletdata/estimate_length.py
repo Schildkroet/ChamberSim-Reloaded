@@ -30,7 +30,7 @@ CLASSES = [
     # solid copper before lead ("lead-free"); not a bare "copper", which is also copper-plated lead (Berry's)
     ("copper handgun", r"\b(tac-?xp|xpb)\b|\bx[- ]?pistol", 6.85, 0.0),  # Barnes "X Pistole" = XPB (German listings)
     ("copper", r"\b(tsx|ttsx|lrx|cx|gmx|e-?tip|tac-?tx|vor-?tx|monoflex|naturalis|xd|xtreme defen[cs]e|raptor|maxi)\b|lehigh|cutting edge"
-               r"|monolithic|all-copper|lead-?free", 6.65, 0.0),
+               r"|monolithic|all-copper|lead-?free|bleifrei|\b(ecx|fox|classic hunter|hasler|ariete|k[jd]g|gpa|sologne|aero)\b", 6.65, 0.0),
     ("lead", r"\b(lrn|lfn|wc|swc|lswc|rnfp)\b|wadcutter|round nose lead|lead", 8.9, 0.0),  # by shape: lead_density()
     ("fmj", r"fmj|tmj|total metal|full metal|metal jacket", 8.15, 0.44),
     ("match", r"hpbt|otm|vld|hybrid|match|boat|\bbt\b|a-?max|smk|\bsmk\b|lapua", 7.8, -2.35),

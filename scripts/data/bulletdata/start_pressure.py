@@ -41,7 +41,10 @@ def estimate(maker: str, name: str, diameter_in: str = "", handgun: bool | None 
     text = f"{maker} {name}".lower()
     # Barnes: monolithic copper, except the lead-core Burner, Original, Buster and Varminator and the powder-core MPG / Varmint Grenade
     barnes = maker.lower() == "barnes" and not re.search(r"burner|original|buster|varminator|mpg|varmint grenade", text)
-    if re.search(r"lead[- ]?free", text) or barnes:
+    # lead-free monolithic makers whose product names don't say so (Fox Classic Hunter: copper-zinc; Hasler: CNC-turned; Styria Arms AERO:
+    # 99.5 % copper; Sax KJG / KDG: Kupfer-Jagd- / Kupfer-Deformationsgeschoss; Sologne GPA)
+    leadfree = re.search(r"\bfox\b|classic hunter|\bhasler\b|ariete|styria|\baero\b|\bk[jd]g\b|\bgpa\b|sologne", text)
+    if re.search(r"lead[- ]?free|bleifrei\w*", text) or barnes or (leadfree and not re.search(LEAD_WORDS, text)):
         cls = "copper"
     elif maker.lower() in LEAD_MAKERS or re.search(LEAD_WORDS, text):
         cls = "lead"
