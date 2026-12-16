@@ -15,6 +15,8 @@
              Shotshell loads get a range check here (velocity, charge, shot mass, pressure).
    Copied loads (near_duplicates: the same load in another table or source within rounding) are kept once, so a guide that copies another one
              does not count its loads twice.
+   Start pressures that are the maximum load's pressure scaled with the charge (Hodgdon's tables for Accurate and Ramshot powders) are cleared,
+             the loads keep their velocity (scaled_start_pressures).
    Every rifle and pistol load gets the start pressure gpressure and extra friction gfriction of its bullet as the program uses them (the matching record's, else the construction
              class of start_pressure.py), so the fits and comparisons simulate what the program does; measured rows that have one keep it.
 3. simulate  (with --simulate) analysis/filter_published_outliers.py: loads whose simulated peak pressure is more than --max-dev percent off the published one.
@@ -122,6 +124,39 @@ def near_duplicates(rows: list[dict], measured: set[str]) -> tuple[list[dict], l
             [{**rows[i], "step": "combine", "reason": "near duplicate", "detail": why} for i, why in drop.items()])
 
 
+SCALED_SOURCES = ("hod_samples", "hodgdon_rldc_samples")
+SCALED_MAKERS = ("Accurate", "Ramshot")
+
+
+def scaled_start_pressures(rows: list[dict]) -> int:
+    """Clears the pressure of start loads whose published value is the maximum load's pressure scaled with the charge, not a measurement, and
+    returns how many. Hodgdon's tables (web and Reloading Data Center) give such start pressures for the Accurate and Ramshot powders: in
+    2026-12-16's data 1,450 of 1,600 rifle and 690 of 700 pistol start/max pairs rose with exponent 1.00 +- 0.03 (pressure in proportion to
+    the charge, rounding spreads it more for small pistol charges), the same powders rise with 2.2-2.4 in Lyman's tables and Hodgdon's own powders
+    with 2.3. A pair counts as scaled within 0.15 of exponent 1; the load keeps its velocity."""
+    pairs = collections.defaultdict(list)
+    for r in rows:
+        if r.get("source") in SCALED_SOURCES and r.get("powder", "").split(" ")[0] in SCALED_MAKERS and r.get("kind") in ("start", "max") \
+                and num(r.get("pressure_bar")) and num(r.get("charge_g")):
+            pairs[(r["source"], r["powder"], r.get("caliber"), r.get("bullet"), r.get("bullet_gr"), r.get("col_mm"), r.get("barrel_mm"))].append(r)
+    n = 0
+    for group in pairs.values():
+        starts = [r for r in group if r["kind"] == "start"]
+        maxes = [r for r in group if r["kind"] == "max"]
+        if len(starts) != 1 or len(maxes) != 1:
+            continue
+        s, m = starts[0], maxes[0]
+        ratio = num(m["charge_g"]) / num(s["charge_g"])
+        if ratio < 1.02:
+            continue
+        if abs(math.log(num(m["pressure_bar"]) / num(s["pressure_bar"])) / math.log(ratio) - 1) < 0.15:
+            s["pressure_bar"] = ""
+            if "pressure_sd" in s:
+                s["pressure_sd"] = ""
+            n += 1
+    return n
+
+
 def start_values(records: Records, row: dict, cls: str) -> tuple[str, str]:
     """The bullet start pressure (gpressure, bar) and extra friction (gfriction, bar) the program uses for this load: the matching record's
     (samples_common.Records.match), else the bullet's construction class (start_pressure.py: lead 150, jacketed 250, brass 290, copper 350) and no
@@ -190,6 +225,7 @@ def main() -> int:
         by_class[cls], copies = near_duplicates(by_class[cls], measured)
         removed += copies
         print(f"combine: {cls}: {len(copies)} copied loads removed (same load in another table or source, within rounding)")
+        print(f"combine: {cls}: {scaled_start_pressures(by_class[cls])} start pressures cleared (the maximum load's scaled with the charge)")
 
     # check (rifle, pistol): analysis/check_published_loads.py
     combined = []
