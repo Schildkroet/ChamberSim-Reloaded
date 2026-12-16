@@ -94,7 +94,8 @@ Both publish measured pressures with every load, so `csr_fitdata --use-pressure`
 - 2026-12-15: the same page compared again row by row (same powder, cartridge, kind, bullet weight within 1 gr, charge within 0.011 g
   or 0.5 %, velocity within 2 m/s): 103 rows were still missing (mostly the start or the maximum load of a pair whose other half came
   from the guide), added to `rs_samples.csv` (4,040 samples). Records refitted; physical Ba refitted on the RS powders only (`refit.sh` with
-  `P.txt` cut down to the RS powders and `Q.txt` empty: an empty group is skipped), RS20 and RS24 adopted.
+  `P.txt` cut down to the RS powders and `Q.txt` empty: an empty group is skipped); RS20 and RS24 were adopted, then
+  restored (2026-12-16: their maximum loads read 5-7 % low in pressure).
 - `barnes_pdf_extract.py dir` reads the load data PDFs of barnesbullets.com/load-data (download them first, one per cartridge; `pip install pymupdf
   opencv-python-headless`): per cartridge case, primer, barrel and twist, per bullet weight, type and cartridge length, per powder the starting and
   the maximum load with velocity (no pressures; two layouts, the older one with a picture of each bullet). The picture's silhouette gives the bullet

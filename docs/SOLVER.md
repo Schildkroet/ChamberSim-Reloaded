@@ -236,10 +236,13 @@
   2026-12-15: 103 web rows an earlier merge had missed (one half of a start / maximum pair whose other half came from the guide, and a
   few whole loads) added; 78 of them are dropped again by the 45 % simulated-pressure filter. They are start loads with low pressures
   (median 43 % of Pmax) whose pairs rise steeply (velocity exponent 1.18 against 1.03 of the other pairs, pressure +77 % for +19 % charge).
-  The model overpredicts low pressures of every source (below 50 % of Pmax: Hodgdon +6 %, ADI +17 %, Lyman and MidwayUSA +22 %, Reload
-  Swiss +39 %; at 70 % of Pmax and above all within +-4 %); bullet construction, length source, barrel and fill explain little. Records
-  refitted; physical Ba refitted, RS20 and RS24 adopted (RS loads, pistol: 6.83 / 18.93 % -> 6.45 / 17.47 %, pressure bias +7.4 ->
-  +3.4 %; rifle unchanged 5.45 / 16.2 %). RS30 passed adopt_report but made both own chronograph RS30 loads 1.5 points slower: kept.
+  Sorted by the published pressure, every source looks overpredicted at low pressure (below 50 % of Pmax: Hodgdon +6 %, ADI +17 %, Lyman
+  and MidwayUSA +22 %, Reload Swiss +39 %), but that sorting selects the noise (see "Rifle burnExponent -0.10" below for the measure
+  within each table); bullet construction, length source, barrel and fill explain little. Records refitted; physical Ba refitted, RS20 and
+  RS24 adopted first (RS loads, pistol: 6.83 / 18.93 % -> 6.45 / 17.47 %, pressure bias +7.4 -> +3.4 %) and restored on 2026-12-16: the
+  refit only split the difference between start and maximum loads (RS20 maximum loads pressure +0.1 -> -6.9 %, velocity +1.9 -> -1.9 %;
+  RS24 +1.2 -> -4.8 %, +1.2 -> -2.8 %; start loads +18 -> +11 %), and maximum loads must not read low. RS30 passed adopt_report but made
+  both own chronograph RS30 loads 1.5 points slower: kept. No RS powder took new physical values in this step.
 
   **Rifle burnExponent -0.10** (2026-12-15, adopted). Start loads read too high against their own maximum load. Sorting the loads by the
   published pressure exaggerates this (a low published pressure is partly noise: below 50 % of Pmax the model looked +6 to +39 % high;
