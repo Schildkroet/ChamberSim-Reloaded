@@ -259,8 +259,10 @@
   exponent 0.79 -> 0.84, pressure exponent 2.00 -> 2.12 (published 2.15); pistol unchanged. Measured loads: RS60 and RS40 closer (own
   chronograph RS60 +2.2 / +3.5 -> -0.2 / +1.7 %), RS30 45-70 -7.4 -> -9.2 %, .458 SOCOM N120 v -4.7 -> -5.7 %, p +1.5 -> -1.5 %; bullet
   jump unchanged (8x57 N135: -3.5 % pressure at 1 mm). The Physical Model is further from the original program's runs (mean pressure
-  deviation 67 -> 73 %), a model difference. Caliber factors and bullet start values kept; a joint refit of the other rifle constants at
-  -0.10 was not done.
+  deviation 67 -> 73 %), a model difference. Caliber factors and bullet start values kept. A joint refit of the other 19 rifle constants
+  at -0.10 (2026-12-16, joint_fit.py as on 2026-11-18, within-table velocity weight 3) moved them little (impetus 1.070 -> 1.099, chambrage
+  0.15 -> 0.17, gas share 0.266 -> 0.278) and did not pay: held-out rifle 4.53 / 12.92 % -> 4.52 / 13.47 % (pressure bias +0.0 -> +2.2 %),
+  pistol 9.20 / 15.64 % -> 9.42 / 17.79 % (the forms of mixed-class powders), velocity exponent unchanged; not adopted.
 
 Method and numbers: `scripts/data/loaddata/README.md`, `analysis/calibrate_published.py`, `analysis/fit_physical_powders.py`,
 `analysis/fit_caliber_scales.py` (and the experiments that did not help in [ACCURACY.md](ACCURACY.md)).
