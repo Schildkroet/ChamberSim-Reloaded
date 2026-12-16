@@ -264,5 +264,21 @@
   0.15 -> 0.17, gas share 0.266 -> 0.278) and did not pay: held-out rifle 4.53 / 12.92 % -> 4.52 / 13.47 % (pressure bias +0.0 -> +2.2 %),
   pistol 9.20 / 15.64 % -> 9.42 / 17.79 % (the forms of mixed-class powders), velocity exponent unchanged; not adopted.
 
+  **Bullet categories and lengths** (2026-12-16). Reload Swiss lists loads that differ only in the bullet with pressures up to 30 %
+  apart. Bullet construction categories (lead, coated, plated, jacketed, bonded, match, copper, tin core) fitted within each table
+  (source, powder, cartridge) explained almost nothing: within-table pressure rms rifle 7.75 -> 7.67 %, pistol 8.66 -> 8.51 %. The
+  differences came from the input: lead-free bullets estimated with lead-core density (Fox, Hasler, Sax, Styria, Sologne; table
+  maker names not matching the records), 320 Reload Swiss rows whose bullet type had been lost, and about 3,660 rows of other tables
+  that kept a short estimate after the bullet's record had been added (mostly Barnes, 20 % short). With the record lengths the Reload
+  Swiss same-weight, same-charge rifle pairs went from correlation -0.31 to +0.08 between simulated and published pressure differences,
+  and monolithic copper read +3 % high at 350 bar start pressure: copper is now 300 bar (rifle copper loads 12.31 -> 11.91 % pressure
+  rms), CNC-turned lead-free bullets with driving bands keep 250 bar (350: +10 % high). Polycase copper-polymer bullets got their own
+  length estimate (pressure bias -21.5 -> +3.3 %). Extra bullet friction for coated and polymer pistol bullets costs velocity much
+  faster than it adds pressure and was not taken. The powders refitted on the corrected lengths (`refit.sh`): 11 passed the
+  per-powder rule, 8 of them made maximum loads read low (RS20, RS24, Accurate No. 2, Blue Dot, Clays, IMR 4227, Power Pro 300-MP)
+  or a measured proof-house load worse (N110); Supreme 780, IMR 4007 SSC and Norma 203-B adopted (Ba +0.5 to +0.9 %). All clean
+  loads against the state before: rifle 4.76 / 12.22 % -> 4.74 / 12.22 % (pressure bias -0.51 -> -0.22 %, maximum loads -0.39 ->
+  -0.12 %), pistol 8.71 / 15.23 % unchanged, measured loads unchanged.
+
 Method and numbers: `scripts/data/loaddata/README.md`, `analysis/calibrate_published.py`, `analysis/fit_physical_powders.py`,
 `analysis/fit_caliber_scales.py` (and the experiments that did not help in [ACCURACY.md](ACCURACY.md)).

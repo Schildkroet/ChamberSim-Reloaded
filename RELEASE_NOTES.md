@@ -18,6 +18,10 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
   tables. Overall rifle accuracy is about the same (velocity 4.7 %, pressure 12.2 % rms on all published loads); pistol and revolver
   loads are unchanged.
 
+- **Copper bullets start at 300 bar.** Monolithic copper bullets (Barnes TSX/TTSX/LRX, Hornady CX/GMX, ...) now start at 300 bar
+  instead of 350, which brings their pressure 3 % down to about right; CNC-turned lead-free bullets with driving bands (Fox, Hasler,
+  Sax, Styria Arms AERO, GPA) keep 250 bar. Loads with these bullets give somewhat lower pressures than before.
+
 ### Fixed
 
 - **Reload Swiss bulk densities.** All 14 RS powders take the bulk density of Reload Swiss's data sheets. RS14 had a
