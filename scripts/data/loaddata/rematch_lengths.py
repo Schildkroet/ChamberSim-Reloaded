@@ -69,7 +69,7 @@ def main() -> int:
                     continue
                 est, kind = length_in(float(r["bullet_gr"]), float(r["bullet_dia_mm"]) / IN, r["bullet"])
                 old_kind = r["len_source"].split(":", 1)[1]
-                if kind != old_kind and ("copper" in kind or "copper" in old_kind):  # other classes depend on text the column lacks
+                if kind != old_kind and any(c in k for c in ("copper", "composite") for k in (kind, old_kind)):  # other classes depend on text the column lacks
                     if args.list and (r["bullet"], r["bullet_gr"]) not in total:
                         total[(r["bullet"], r["bullet_gr"])] = 1
                         print(f"  {path.name}: {r['bullet']} {r['bullet_gr']} gr: {r['bullet_len_mm']} -> {est * IN:.2f} mm "

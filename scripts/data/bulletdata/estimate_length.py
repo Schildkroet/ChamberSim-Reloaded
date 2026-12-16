@@ -11,6 +11,7 @@ The bullets of Berger, Nosler and Speer with published lengths (469) show that t
     lead (coated handgun bullets), by shape       RN 8.5, SWC 8.1, flat / truncated cone 9.0, hollow point 8.4, wadcutter 8.7   (4-8 %)
     hollow-point copper (TSX, E-Tip, ...)        6.65             -   (photos; 38 validated rifle records (gValid) 6.6)
     handgun copper (Barnes TAC-XP, XPB)          6.85             8 %  (the 9 validated handgun records, 2026-11-16)
+    copper-polymer composite (Polycase ARX)      5.3              -   (from its weight equivalence, checked on published loads 2026-12-16)
 
 with d in inch. The lead densities are measured: 63 H&N bullets (bullets_hn_photos.csv), the single standing bullet of the product photos of hn-sport.de with the
 camera elevation (10 deg, as seen) and a scale factor (1.0256) fixed by a caliper measurement of one bullet (TC .458 300 gr HS: 20.0 mm) and the same
@@ -28,6 +29,9 @@ GRAIN_PER_G = 15.4324
 # (name, regex on the text of the line and style, density a, density b); the first match wins
 CLASSES = [
     # solid copper before lead ("lead-free"); not a bare "copper", which is also copper-plated lead (Berry's)
+    # copper-polymer composite (Polycase ARX / RNP): its 74 gr 9 mm bullet takes the place of a 115 gr jacketed one, 0.64 x the jacketed
+    # density; 82 Hodgdon loads (2026-12-16): velocity bias -8.7 -> -3.2 %, pressure -21.5 -> +3.3 % (4.5: -0.3 / +18.5, 6.0: -4.9 / -5.0)
+    ("composite", r"\b(plycs|polycase|arx|inceptor)\b|copper[- ]polymer", 5.3, 0.0),
     ("copper handgun", r"\b(tac-?xp|xpb)\b|\bx[- ]?pistol", 6.85, 0.0),  # Barnes "X Pistole" = XPB (German listings)
     ("copper", r"\b(tsx|ttsx|lrx|cx|gmx|e-?tip|tac-?tx|vor-?tx|monoflex|naturalis|xd|xtreme defen[cs]e|raptor|maxi)\b|lehigh|cutting edge"
                r"|monolithic|all-copper|lead-?free|bleifrei|\b(ecx|fox|classic hunter|hasler|ariete|k[jd]g|gpa|sologne|aero)\b", 6.65, 0.0),
