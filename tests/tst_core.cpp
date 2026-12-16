@@ -1013,6 +1013,19 @@ void CoreTest::physicalModel()
     const auto pressureRise = [&](const csr::Calibration &c)
     { return csr::simulate(in, c).maxPressure_bar / csr::simulate(startLoad, c).maxPressure_bar; };
     QVERIFY(pressureRise(cal) > pressureRise(flatter));
+    // the low-pressure burn law: off by default; switched on, the powder burns relatively slower at low pressure, so the start load
+    // loses more pressure than the maximum load (a steeper rise); the handgun value acts on pistol and revolver cartridges only
+    QCOMPARE(cal.burnLowExponent, 0.0);
+    csr::Calibration lowBurn = cal;
+    lowBurn.burnLowExponent = 0.3;
+    lowBurn.burnLowPressure_bar = 1500.0;
+    QVERIFY(csr::simulate(in, lowBurn).ok());
+    QVERIFY(csr::simulate(in, lowBurn).maxPressure_bar < r.maxPressure_bar);
+    QVERIFY(pressureRise(lowBurn) > pressureRise(cal));
+    csr::Calibration lowBurnHandgun = cal;
+    lowBurnHandgun.burnLowExponentHandgun = 0.3;
+    QCOMPARE(csr::simulate(in, lowBurnHandgun).maxPressure_bar, r.maxPressure_bar);
+    QVERIFY(csr::simulate(handgunIn, lowBurnHandgun).maxPressure_bar < csr::simulate(handgunIn, cal).maxPressure_bar);
     bool listed = false;  // the handgun values can be set by name like every constant (csr_eval --set, the fits)
     for (const auto &p : csr::parameters(impetus)) listed = listed || std::string_view(p.name) == "impetusFactorHandgun";
     QVERIFY(listed);

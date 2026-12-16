@@ -72,6 +72,15 @@ constexpr double kStepSafety = 0.9, kStepShrink = 0.2, kStepGrowth = 5.0;  // st
     return pBar * (exponent == 0.0 ? 1.0 : std::pow(std::max(pBar, 1.0) / 1000.0, exponent));
 }
 
+// the physical model's pressure term: burnPressureTerm x the low-pressure factor (1 + (pLow / p)^2)^(-lowExponent / 2)
+[[nodiscard]] double burnPressureTerm(double pBar, double exponent, double lowExponent, double lowPressure_bar) noexcept
+{
+    const double term = burnPressureTerm(pBar, exponent);
+    if (lowExponent == 0.0 || lowPressure_bar <= 0.0) return term;
+    const double r = lowPressure_bar / std::max(pBar, 1.0);
+    return term * std::pow(1.0 + r * r, -0.5 * lowExponent);
+}
+
 // Burning surface of a grain over z, relative to the start, x amplitude. Ball: (1 - z)^(2/3). Cylinder (single perforation,
 // burning on all faces): tabulated.
 struct GrainFormFunction
@@ -438,6 +447,7 @@ struct PhysicalModel
 {
     double A, D, mBullet, mc, V0, x0, solid, covolume, theta, eChem, ePrimer, mPrimerGas, startP, jump, bearing;
     double engraveForce, slideForce, extraForce, heatCoeff, heatVelocity, gasR, chamberSurface, burnBa, burnExponent, ignitionTime;
+    double burnLowExponent, burnLowPressure;
     double gasMassShare, chambrage, primerTime, wallTemperature;  // chambrage: c = 1 - (A / Ac)^2, 0 without
     double neckLength, neckStress, engravingLength;
     bool burnAtBreech;
@@ -532,7 +542,7 @@ struct PhysicalModel
             if (y[1] <= 0.0 && a < 0.0) a = 0.0;  // the bullet waits until the gas overcomes the resistance
             if (burnAtBreech) pBurn = std::max(p + breechExcess(y[0], y[1], a), 0.0);
         }
-        const double term = burnPressureTerm(pBurn / kBar, burnExponent);
+        const double term = burnPressureTerm(pBurn / kBar, burnExponent, burnLowExponent, burnLowPressure);
         const double lit = ignitionTime > 0.0 ? 1.0 - std::exp(-y[5] / ignitionTime) : 1.0;
         const double dz = y[2] >= 1.0 ? 0.0 : burnBa * term * phi(y[2]) * lit;
         return {{y[1], a, dz, heatRate(y, p), force * std::max(y[1], 0.0), 1.0}, p, a, force};
@@ -660,6 +670,8 @@ SimResult simulatePhysical(const SimInput &in, const Calibration &calibration, i
     const auto &pb = in.physicalBurn;
     m.burnBa = burnCoefficient(in, cal, pb);
     m.burnExponent = cal.burnExponent;
+    m.burnLowExponent = cal.burnLowExponent;
+    m.burnLowPressure = cal.burnLowPressure_bar;
     m.ignitionTime = cal.ignitionTime_ms * 1e-3;
     if (in.bulkDensity_kgm3 > 0.0)
     {
@@ -1170,6 +1182,8 @@ constexpr std::array kHandgunConstants{
     HandgunConstant{&Calibration::primerTime_ms, &Calibration::primerTimeHandgun_ms, "primerTimeHandgun_ms"},
     HandgunConstant{&Calibration::ignitionTime_ms, &Calibration::ignitionTimeHandgun_ms, "ignitionTimeHandgun_ms"},
     HandgunConstant{&Calibration::bulletInertiaFactor, &Calibration::bulletInertiaFactorHandgun, "bulletInertiaFactorHandgun"},
+    HandgunConstant{&Calibration::burnLowExponent, &Calibration::burnLowExponentHandgun, "burnLowExponentHandgun"},
+    HandgunConstant{&Calibration::burnLowPressure_bar, &Calibration::burnLowPressureHandgun_bar, "burnLowPressureHandgun_bar"},
 };
 std::vector<NamedParameter> parametersOf(Calibration &cal);  // all but the handgun values
 }  // namespace
@@ -1215,6 +1229,8 @@ std::vector<NamedParameter> parametersOf(Calibration &cal)
             {"burnSlopeA0", &cal.burnSlopeA0},
             {"burnSlopeOffset", &cal.burnSlopeOffset},
             {"burnExponent", &cal.burnExponent},
+            {"burnLowExponent", &cal.burnLowExponent},
+            {"burnLowPressure_bar", &cal.burnLowPressure_bar},
             {"burnZ0Factor", &cal.burnZ0Factor},
             {"initialGasFactor", &cal.initialGasFactor},
             {"handgunStartFraction", &cal.handgunStartFraction},

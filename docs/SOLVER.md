@@ -280,5 +280,16 @@
   loads against the state before: rifle 4.76 / 12.22 % -> 4.74 / 12.22 % (pressure bias -0.51 -> -0.22 %, maximum loads -0.39 ->
   -0.12 %), pistol 8.71 / 15.23 % unchanged, measured loads unchanged.
 
+  **Low-pressure burn law** (2026-12-16, option, off). The burn law times `(1 + (burnLowPressure_bar / p)^2)^(-burnLowExponent / 2)`
+  (`...Handgun` for pistols): an extra pressure exponent below a transition pressure, so the powder burns relatively slower at low
+  pressure. The idea: Reload Swiss start loads read high (max - start pressure error -5.6 % rifle, -19 % pistol). Grid burnLowExponent
+  0.15 / 0.3 / 0.6 x transition 700 / 1500 / 3000 bar, Ba refitted each time (scan_physical.py, held-out cartridges): every setting
+  is worse, the more the stronger. Rifle 4.46 / 12.54 % -> 4.51 / 12.74 % (0.15, 700 bar), 4.78 / 13.49 % (0.3, 1500 bar); pistol
+  11.72 / 18.35 % -> 11.70 / 18.90 % and 11.83 / 21.14 %. It closes the Reload Swiss gap (rifle -5.6 -> -1.5 %) but widens Hodgdon's
+  (+4.2 -> +6.3 %) and Lovex's (+7.6 -> +9.9 %), and even Reload Swiss's held-out pressure gets worse (16.05 -> 16.94 %); the
+  measured loads too (.458 SOCOM Beschussamt -1.6 -> -10.1 %, DEVA 223 Rem. +2.3 -> +5.2 %). The publishers' own start-to-maximum
+  pressure rise differs more than any burn law can follow (rifle charge exponent: Hodgdon 1.9, ADI 2.25, Lyman 2.35, Reload Swiss
+  2.7; model 2.1). The pistol model's rise is too flat for most publishers (max - start -6 to -28 %; Hodgdon 0), a burn law does not fix it.
+
 Method and numbers: `scripts/data/loaddata/README.md`, `analysis/calibrate_published.py`, `analysis/fit_physical_powders.py`,
 `analysis/fit_caliber_scales.py` (and the experiments that did not help in [ACCURACY.md](ACCURACY.md)).

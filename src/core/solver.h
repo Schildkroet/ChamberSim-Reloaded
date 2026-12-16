@@ -220,6 +220,8 @@ struct Calibration
     double primerTimeHandgun_ms{kSameAsRifle};
     double ignitionTimeHandgun_ms{kSameAsRifle};
     double bulletInertiaFactorHandgun{kSameAsRifle};
+    double burnLowExponentHandgun{kSameAsRifle};
+    double burnLowPressureHandgun_bar{kSameAsRifle};
 
     // ---- burn law dz/dt = Ba * p[bar] * (p / 1000 bar)^burnExponent * phi(z) ----
     //   phase 1 (z < z1):   phi = burnIntercept + (burnSlopeA0 * a0 + burnSlopeOffset) * z
@@ -230,6 +232,10 @@ struct Calibration
     double burnSlopeA0{0.380336};
     double burnSlopeOffset{-0.237782};
     double burnExponent{-0.00120751};
+    // Physical model: the burn law x (1 + (burnLowPressure_bar / p)^2)^(-burnLowExponent / 2), an extra pressure exponent burnLowExponent
+    // below the transition pressure (powders burn relatively slower at low pressure); 0 = off.
+    double burnLowExponent{0.0};
+    double burnLowPressure_bar{1000.0};
     // ---- start of the shot ----
     double initialGasFactor{0.536312};  // weight of the initial-gas energy offset (1 = reproduces ps exactly)
     double handgunStartFraction{0.0};   // handguns: start pressure >= this x permitted pressure (0: the load's own)
