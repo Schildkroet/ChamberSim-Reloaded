@@ -22,6 +22,12 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
   instead of 350, which brings their pressure 3 % down to about right; CNC-turned lead-free bullets with driving bands (Fox, Hasler,
   Sax, Styria Arms AERO, GPA) keep 250 bar. Loads with these bullets give somewhat lower pressures than before.
 
+- **Physical Model: Accurate and Ramshot rifle powders.** Hodgdon's tables give start-load pressures for these powders that are
+  only the maximum load's pressure scaled with the charge, not measurements; the fits no longer use them. Refitted on the rest:
+  Accurate 2015, 2200, 2460, 3100, 4350, 8700, LT-32 and Ramshot Big Game. Their maximum loads came out 2-5 % high in pressure and
+  now within 2 %, velocity is closer (e.g. Accurate 3100 5.3 -> 4.0 % rms). Loads with these powders give somewhat lower pressures
+  than before.
+
 ### Fixed
 
 - **Reload Swiss bulk densities.** All 14 RS powders take the bulk density of Reload Swiss's data sheets. RS14 had a

@@ -242,6 +242,14 @@ powder numbers. R906 (1 load) is not written.
   Unique, ...) with 7-20 %: the model is made for rifle pressures; they are written as well (decision 2026-10-08), with a low `Qlty` and the
   "use with more caution" note.
 - The burn rates order as Hodgdon's own burn rate chart (H4198 > H322 > H335 > H4895 > Varget > H4350 > H4831 > H1000 > Retumbo, ...).
+- Scaled start pressures (2026-12-16, `scaled_start_pressures`): Hodgdon's tables (web and RLDC) give the start loads of Accurate and
+  Ramshot powders the maximum load's pressure scaled with the charge (start->max exponent 1.00 in 1,450 of 1,600 rifle and 690 of 700
+  pistol pairs; measured tables 2.2-2.5 for the same powders). Without them, the same powder rises alike in every publisher's tables
+  (publisher explains 0.3 % of the exponent's variance, the powder 8 %). Cleared 1,477 rifle and 679 pistol start pressures. Ba-only
+  refit: pressure better, velocity worse (no powder adopted); form refit (`--fit form`): adopted Accurate 2015, 2200, 2460, 3100, 4350,
+  8700, LT-32, Ramshot Big Game (their max loads +3.6 -> -1.5 % in Hodgdon's data, velocity -1.7 -> -0.3 %); rejected Accurate No. 5
+  and No. 7 (Midway ladders fit, Hodgdon's max loads -2 -> -10 % and +0.6 -> -13 %). Rifle 4.72 / 12.04 -> 4.69 / 11.98 %, pistol
+  8.33 / 15.18 % unchanged; measured loads unchanged.
 
 Not used: Norma (norma-ammunition.com, one page per cartridge with minimum and maximum charge and velocity): no test barrel and no
 pressures are published, and with an assumed barrel the fitted Ba values did not follow the manufacturer's burn rate chart. Norma's
