@@ -404,7 +404,7 @@
 <context>
     <name>LoadView</name>
     <message>
-        <location filename="../src/app/loadview.cpp" line="+683"/>
+        <location filename="../src/app/loadview.cpp" line="+690"/>
         <source>Gun</source>
         <translation type="unfinished"></translation>
     </message>
@@ -460,24 +460,24 @@
     </message>
     <message>
         <location line="-1032"/>
-        <location line="+1128"/>
+        <location line="+1130"/>
         <source>Maximum pressure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1120"/>
-        <location line="+1121"/>
+        <location line="-1122"/>
+        <location line="+1123"/>
         <source>Muzzle pressure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1129"/>
-        <location line="+1130"/>
+        <location line="-1131"/>
+        <location line="+1132"/>
         <source>Muzzle velocity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1129"/>
+        <location line="-1131"/>
         <source>Projectile energy</source>
         <translation type="unfinished"></translation>
     </message>
@@ -538,7 +538,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-217"/>
+        <source>%1 (C!)</source>
+        <translation>%1 (C!)</translation>
+    </message>
+    <message>
+        <location line="+217"/>
         <source>Optimal barrel time (OBT)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -799,12 +804,12 @@ Burn rate %2, form function a0 %3, z1 %4, z2 %5. They replace the scaled burn ra
     </message>
     <message>
         <location line="+10"/>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>%1 ms</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-13"/>
+        <location line="-15"/>
         <source>not burnt out</source>
         <translation type="unfinished"></translation>
     </message>
@@ -819,7 +824,12 @@ Burn rate %2, form function a0 %3, z1 %4, z2 %5. They replace the scaled burn ra
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+3"/>
+        <source>Charge as a share of the powder space (case volume left by the bullet) at the powder&apos;s bulk density. (C!) marks a compressed load: more than 100 %.</source>
+        <translation>Charge as a share of the powder space (case volume left by the bullet) at the powder&apos;s bulk density. (C!) marks a compressed load: more than 100 %.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>–, %1</source>
         <translation type="unfinished"></translation>
     </message>

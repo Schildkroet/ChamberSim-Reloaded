@@ -90,6 +90,13 @@ QString num(double v, int decimals)
     return QLocale().toString(v, 'f', decimals);
 }
 
+// The load ratio in percent; a charge above 100 % of the bulk volume of the powder space is a compressed load.
+QString loadRatioText(double ratio)
+{
+    const QString text = QStringLiteral("%1 %").arg(num(100.0 * ratio, 1));
+    return ratio > 1.0 ? QCoreApplication::translate("LoadView", "%1 (C!)").arg(text) : text;
+}
+
 // "value symbol" in the user's unit for the quantity.
 QString shown(double base, csr::units::Quantity q, int decimals = -1)
 {
@@ -1101,7 +1108,7 @@ void LoadView::updateLadderUi()
             }
             cell(2, shown(s.result.muzzleVelocity_ms, Quantity::Velocity));
             cell(3, shown(s.result.muzzleEnergy_J, Quantity::Energy));
-            cell(4, QStringLiteral("%1 %").arg(num(100.0 * s.result.loadRatio, 1)));
+            cell(4, loadRatioText(s.result.loadRatio));
         }
         else
         {
@@ -1397,7 +1404,9 @@ void LoadView::showResult()
     put(8, r.muzzleRpm > 0 ? tr("%1 k/min").arg(num(r.muzzleRpm / 1000.0, 1)) : noValueText());
     put(9, r.recoilEnergy_J > 0 ? shown(r.recoilEnergy_J, Quantity::Energy) : tr("– (gun weight 0)"));
     put(10, QStringLiteral("%1, %2").arg(num(r.ipscFactor, 0), num(r.mipFactor, 0)));
-    put(11, QStringLiteral("%1 %").arg(num(100.0 * r.loadRatio, 1)));
+    put(11, loadRatioText(r.loadRatio));
+    m_values[11]->setToolTip(tr("Charge as a share of the powder space (case volume left by the bullet) at the powder's bulk density. "
+                                "(C!) marks a compressed load: more than 100 %."));
     put(12, QStringLiteral("%1 %").arg(num(100.0 * r.burntFraction, 1)));
     put(13, QStringLiteral("%1 %").arg(num(100.0 * r.efficiency, 1)));
     // the physical model computes both; the original's model has no heat loss and its friction is only an estimate

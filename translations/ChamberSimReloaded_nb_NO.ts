@@ -404,30 +404,30 @@
 <context>
     <name>LoadView</name>
     <message>
-        <location filename="../src/app/loadview.cpp" line="+299"/>
-        <location line="+1128"/>
+        <location filename="../src/app/loadview.cpp" line="+306"/>
+        <location line="+1130"/>
         <source>Maximum pressure</source>
         <translation>Maksimaltrykk</translation>
     </message>
     <message>
-        <location line="-1120"/>
-        <location line="+1121"/>
+        <location line="-1122"/>
+        <location line="+1123"/>
         <source>Muzzle pressure</source>
         <translation>Munningstrykk</translation>
     </message>
     <message>
-        <location line="-1128"/>
+        <location line="-1130"/>
         <source>Projectile energy</source>
         <translation>Kulens energi</translation>
     </message>
     <message>
         <location line="-1"/>
-        <location line="+1130"/>
+        <location line="+1132"/>
         <source>Muzzle velocity</source>
         <translation>Utgangshastighet</translation>
     </message>
     <message>
-        <location line="-1129"/>
+        <location line="-1131"/>
         <source>Barrel time (BT)</source>
         <translation>Tid i løpet (BT)</translation>
     </message>
@@ -641,7 +641,12 @@
         <translation>Sett også løpslengde, setedybde og kruttmengde til standardverdiene for det nye kaliberet</translation>
     </message>
     <message>
-        <location line="-486"/>
+        <location line="-703"/>
+        <source>%1 (C!)</source>
+        <translation>%1 (C!)</translation>
+    </message>
+    <message>
+        <location line="+217"/>
         <source>Bullet lead time (BLT)</source>
         <translation>Kulens forløpstid (BLT)</translation>
     </message>
@@ -803,12 +808,12 @@ Brennhastighet %2, formfunksjon a0 %3, z1 %4, z2 %5. De erstatter den fysiske mo
     </message>
     <message>
         <location line="+10"/>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <location line="-13"/>
+        <location line="-15"/>
         <source>not burnt out</source>
         <translation>ikke utbrent</translation>
     </message>
@@ -823,7 +828,12 @@ Brennhastighet %2, formfunksjon a0 %3, z1 %4, z2 %5. De erstatter den fysiske mo
         <translation>– (våpenvekt 0)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+3"/>
+        <source>Charge as a share of the powder space (case volume left by the bullet) at the powder&apos;s bulk density. (C!) marks a compressed load: more than 100 %.</source>
+        <translation>Ladning som andel av kruttrommet (hylsevolumet kulen lar stå igjen) ved kruttets skjemdensitet. (C!) markerer en komprimert ladning: over 100 %.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>–, %1</source>
         <translation>–, %1</translation>
     </message>

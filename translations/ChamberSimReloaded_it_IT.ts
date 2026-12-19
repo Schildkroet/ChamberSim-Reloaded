@@ -404,30 +404,30 @@
 <context>
     <name>LoadView</name>
     <message>
-        <location filename="../src/app/loadview.cpp" line="+299"/>
-        <location line="+1128"/>
+        <location filename="../src/app/loadview.cpp" line="+306"/>
+        <location line="+1130"/>
         <source>Maximum pressure</source>
         <translation>Pressione massima</translation>
     </message>
     <message>
-        <location line="-1120"/>
-        <location line="+1121"/>
+        <location line="-1122"/>
+        <location line="+1123"/>
         <source>Muzzle pressure</source>
         <translation>Pressione alla volata</translation>
     </message>
     <message>
-        <location line="-1128"/>
+        <location line="-1130"/>
         <source>Projectile energy</source>
         <translation>Energia del proiettile</translation>
     </message>
     <message>
         <location line="-1"/>
-        <location line="+1130"/>
+        <location line="+1132"/>
         <source>Muzzle velocity</source>
         <translation>Velocità alla volata</translation>
     </message>
     <message>
-        <location line="-1129"/>
+        <location line="-1131"/>
         <source>Barrel time (BT)</source>
         <translation>Tempo di canna (BT)</translation>
     </message>
@@ -641,7 +641,12 @@
         <translation>Imposta anche lunghezza della canna, profondità di inserimento e carica ai valori predefiniti del nuovo calibro</translation>
     </message>
     <message>
-        <location line="-486"/>
+        <location line="-703"/>
+        <source>%1 (C!)</source>
+        <translation>%1 (C!)</translation>
+    </message>
+    <message>
+        <location line="+217"/>
         <source>Bullet lead time (BLT)</source>
         <translation>Tempo di anticipo del proiettile (BLT)</translation>
     </message>
@@ -803,12 +808,12 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
     </message>
     <message>
         <location line="+10"/>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <location line="-13"/>
+        <location line="-15"/>
         <source>not burnt out</source>
         <translation>combustione incompleta</translation>
     </message>
@@ -823,7 +828,12 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
         <translation>– (peso dell&apos;arma 0)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+3"/>
+        <source>Charge as a share of the powder space (case volume left by the bullet) at the powder&apos;s bulk density. (C!) marks a compressed load: more than 100 %.</source>
+        <translation>Carica come quota dello spazio per la polvere (volume del bossolo lasciato dalla palla) alla densità apparente della polvere. (C!) indica una carica compressa: oltre il 100 %.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>–, %1</source>
         <translation>–, %1</translation>
     </message>

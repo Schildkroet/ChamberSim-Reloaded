@@ -394,6 +394,16 @@ void GuiTest::grtFilesCanUseGrtOriginal()
     QVERIFY2(view.load(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"), &error), qPrintable(error));
     QVERIFY(view.isGrtFile());
     const double physical = view.result().maxPressure_bar;
+    {  // the load ratio is shown with (C!) exactly when the load is compressed
+        const double ratio = view.result().loadRatio;
+        QVERIFY(ratio > 0.0);
+        bool shownRatio = false;
+        for (const QLabel *l : view.findChildren<QLabel *>())
+            if (l->text().endsWith(u" %"_s) || l->text().endsWith(u"(C!)"_s))
+                shownRatio |=
+                    l->text().contains(QLocale().toString(100.0 * ratio, 'f', 1)) && l->text().contains(u"(C!)"_s) == (ratio > 1.0);
+        QVERIFY(shownRatio);
+    }
     prefs.setProfile(csr::CalibrationProfile::Original, false);
     const double original = view.result().maxPressure_bar;
     const double originalVelocity = view.result().muzzleVelocity_ms;

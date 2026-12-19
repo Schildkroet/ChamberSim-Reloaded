@@ -404,30 +404,30 @@
 <context>
     <name>LoadView</name>
     <message>
-        <location filename="../src/app/loadview.cpp" line="+299"/>
-        <location line="+1128"/>
+        <location filename="../src/app/loadview.cpp" line="+306"/>
+        <location line="+1130"/>
         <source>Maximum pressure</source>
         <translation>Presión máxima</translation>
     </message>
     <message>
-        <location line="-1120"/>
-        <location line="+1121"/>
+        <location line="-1122"/>
+        <location line="+1123"/>
         <source>Muzzle pressure</source>
         <translation>Presión en boca</translation>
     </message>
     <message>
-        <location line="-1128"/>
+        <location line="-1130"/>
         <source>Projectile energy</source>
         <translation>Energía del proyectil</translation>
     </message>
     <message>
         <location line="-1"/>
-        <location line="+1130"/>
+        <location line="+1132"/>
         <source>Muzzle velocity</source>
         <translation>Velocidad en boca</translation>
     </message>
     <message>
-        <location line="-1129"/>
+        <location line="-1131"/>
         <source>Barrel time (BT)</source>
         <translation>Tiempo en el cañón (BT)</translation>
     </message>
@@ -641,7 +641,12 @@
         <translation>Poner también la longitud del cañón, la profundidad de asentamiento y la carga en los valores por defecto del nuevo calibre</translation>
     </message>
     <message>
-        <location line="-486"/>
+        <location line="-703"/>
+        <source>%1 (C!)</source>
+        <translation>%1 (C!)</translation>
+    </message>
+    <message>
+        <location line="+217"/>
         <source>Bullet lead time (BLT)</source>
         <translation>Tiempo de avance del proyectil (BLT)</translation>
     </message>
@@ -803,12 +808,12 @@ Velocidad de combustión %2, función de forma a0 %3, z1 %4, z2 %5. Sustituyen l
     </message>
     <message>
         <location line="+10"/>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <location line="-13"/>
+        <location line="-15"/>
         <source>not burnt out</source>
         <translation>no quemada del todo</translation>
     </message>
@@ -823,7 +828,12 @@ Velocidad de combustión %2, función de forma a0 %3, z1 %4, z2 %5. Sustituyen l
         <translation>– (peso del arma 0)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+3"/>
+        <source>Charge as a share of the powder space (case volume left by the bullet) at the powder&apos;s bulk density. (C!) marks a compressed load: more than 100 %.</source>
+        <translation>Carga como proporción del espacio para la pólvora (volumen de la vaina que deja la bala) a la densidad aparente de la pólvora. (C!) indica una carga comprimida: más del 100 %.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>–, %1</source>
         <translation>–, %1</translation>
     </message>
