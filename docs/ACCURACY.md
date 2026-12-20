@@ -184,7 +184,7 @@ burnExponent was raised from -0.155 to -0.10 and Ba refitted. Held-out cartridge
 | Other | 1 | 57.5 % | 57.5 % | 5.9 % | 5.9 % | 76.6 % |
 | **All runs** | 501 | 73.4 % | 338.9 % | 10.0 % | 52.6 % | 47.5 % |
 
-_Absolute deviations against 502 runs of the original program; updated 2026-12-16 with `tools/update_accuracy.py`. "Curve shape" is the rms relative pressure error along the barrel (where the pressure is above 5 % of its maximum). The charge-too-high rule matches the original for all tested loads._
+_Absolute deviations against 502 runs of the original program; updated 2026-12-20 with `tools/update_accuracy.py`. "Curve shape" is the rms relative pressure error along the barrel (where the pressure is above 5 % of its maximum). The charge-too-high rule matches the original for all tested loads._
 <!-- accuracy:end -->
 
 Unusual loads, other powders and other cartridges than the ones tested can deviate more. The known weak spot is

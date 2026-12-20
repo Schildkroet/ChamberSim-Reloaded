@@ -891,6 +891,25 @@ void CoreTest::physicalModel()
     QVERIFY(qAbs(r.points.back().x_mm - in.barrelLength_mm) < 1e-6);  // the last point is the muzzle
     QVERIFY(r.heatLoss_J > 0.0 && r.muzzleFrictionEnergy_J > 0.0);
     QVERIFY(r.muzzleEnergy_J + r.heatLoss_J + r.muzzleFrictionEnergy_J < r.propellantEnergy_J);
+    // the pressure rise before the bullet moves is sampled at negative times, in time order
+    QVERIFY(r.restPhase.size() > 1);
+    QVERIFY(r.restPhase.front().t_ms < 0.0 && r.restPhase.back().t_ms <= 0.0);
+    QVERIFY(std::ranges::is_sorted(r.restPhase, {}, &csr::RestPoint::t_ms));
+    QVERIFY(r.indexPmax < r.points.size() && r.maxPressure_bar >= std::ranges::max_element(r.points, {}, &csr::SimPoint::p_bar)->p_bar);
+    QVERIFY(r.indexEnergy95 < r.points.size() && r.indexEnergy95 > r.indexPmax);
+    // the summary markers distinguish "met at the first point" (0) from "never" (points.size())
+    csr::SimInput never = in;
+    never.z1 = 2.0;
+    never.z2 = 3.0;
+    const csr::SimResult noMarker = csr::simulate(never, cal);
+    QVERIFY(noMarker.ok());
+    QCOMPARE(noMarker.indexZ1, noMarker.points.size());
+    QCOMPARE(noMarker.indexZ2, noMarker.points.size());
+    never.z1 = 0.0;
+    never.z2 = 0.8;
+    const csr::SimResult firstPoint = csr::simulate(never, cal);
+    QVERIFY(firstPoint.ok());
+    QCOMPARE(firstPoint.indexZ1, std::size_t{0});
 
     const auto rel = [](double a, double b) { return qAbs(a / b - 1.0); };
     // the friction energy is the work of the reported friction force over the bore, without the engraving and the air work
@@ -989,6 +1008,12 @@ void CoreTest::physicalModel()
                 (in.bulletLength_mm - in.bulletDiameter_mm - (in.tailType == 2 ? in.tailLength_mm : 0.0)) * 1e-3) < 1e-12);
     csr::SimInput handgunIn = in;  // pistol and revolver cartridges have their own sliding stress
     handgunIn.handgun = true;
+    // a handgun's start pressure (0.3 x pMax) is above 10 % of the peak: that crossing is in the rest phase (negative time)
+    const csr::SimResult handgun = csr::simulate(handgunIn, cal);
+    QVERIFY(handgun.ok());
+    QVERIFY(handgun.restPhase.size() > 1 && handgun.restPhase.front().t_ms < 0.0);
+    QVERIFY(handgun.points.front().p_bar >= 0.1 * handgun.maxPressure_bar);
+    QVERIFY(handgun.pmax10Time_ms < 0.0);
     csr::Calibration slide = cal;
     slide.slideStressHandgun_MPa = 2.0 * cal.slideStressHandgun_MPa;
     QVERIFY(csr::simulate(handgunIn, slide).muzzleVelocity_ms < csr::simulate(handgunIn, cal).muzzleVelocity_ms);
@@ -1648,8 +1673,21 @@ void CoreTest::bulletBaseTypesChangeTheChamberVolume()
     const double cylinder = M_PI * R * R * h * 1e-3;
     QVERIFY(std::abs(hollow - (flat + cone)) < 1e-6);
     QVERIFY(std::abs(boat - (flat + cylinder - cone)) < 1e-6);
+    // seated only part of the tail: the frustum inside the case counts, not the full cone
+    const double partial = 0.4 * h;
+    const double casevol = lf->caliber.number(u"casevol");
+    lf->projectile.set(u"gdepth", partial);
+    const double flatP = effective(0), hollowP = effective(1), boatP = effective(2);
+    const double rb = r + (R - r) * partial / h;  // boat tail: B at the base, widening to A at h
+    const double boatPart = M_PI * partial / 3.0 * (r * r + r * rb + rb * rb) * 1e-3;
+    const double rh = R + (r - R) * partial / h;  // hollow base: A at the opening, narrowing to B at h
+    const double cavityPart = M_PI * partial / 3.0 * (R * R + R * rh + rh * rh) * 1e-3;
+    QVERIFY(std::abs(flatP - (casevol - M_PI / 4 * dBul * dBul * partial * 1e-3)) < 1e-6);
+    QVERIFY(std::abs(boatP - (casevol - boatPart)) < 1e-6);
+    QVERIFY(std::abs(hollowP - (flatP + cavityPart)) < 1e-6);
     QVERIFY(boat > flat && hollow > flat);
-    // the order of A and B does not matter
+    // with the whole tail inside the case the order of A and B does not matter
+    lf->projectile.set(u"gdepth", depth);
     const QString a = lf->projectile.text(u"gTailDiaA"), b = lf->projectile.text(u"gTailDiaB");
     lf->projectile.set(u"gTailDiaA", b);
     lf->projectile.set(u"gTailDiaB", a);

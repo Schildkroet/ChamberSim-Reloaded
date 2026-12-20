@@ -84,7 +84,7 @@ struct SimInput
     double heatQex_kJkg{};
     double kappa{1.22};  // ratio of specific heats k
     double a0{};
-    double a1{};
+    double a1{};  // GRT's second progressivity coefficient: read and validated, but the form function uses a0 only (all references: 0)
     double z1{};
     double z2{};
     double covolumeEta{1.0};

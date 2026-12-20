@@ -73,13 +73,13 @@ struct SimResult
     double bulletLeadTime_ms{};      // BLT: muzzle time minus that (the original's BulletLeadTime10Pmax)
     double burntFraction{};          // z at the muzzle
     double efficiency{};             // muzzle energy / total chemical energy of the charge
-    std::size_t indexPmax{};
-    std::size_t indexBurnout{};  // first point with z == 1, or last point if not burnt out
+    std::size_t indexPmax{};         // grid point closest to the peak pressure
+    std::size_t indexBurnout{};      // first point with z == 1, or last point if not burnt out
     bool burnoutInBarrel{};
     double burnoutPressure_bar{};
-    std::size_t indexZ1{};  // first point with z >= z1 (progressive -> degressive), 0 if never
+    std::size_t indexZ1{};  // first point with z >= z1 (progressive -> degressive), points.size() if never
     std::size_t indexZ2{};
-    std::size_t indexEnergy95{};  // first point where the bullet has 95 % of its muzzle energy
+    std::size_t indexEnergy95{};  // first point where the bullet has 95 % of its muzzle energy, points.size() if never
 
     double effectiveCaseVolume_cm3{};  // case volume minus the part of the bullet inside the case
     double loadRatio{};                // charge / (bulk density * effective case volume)

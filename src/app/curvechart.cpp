@@ -539,10 +539,12 @@ void CurveChart::rebuild()
     // markers
     const bool ok = m_result.ok() && !pts.empty();
     const auto at = [&](std::size_t i) { return xOf(pts[std::min(i, pts.size() - 1)]); };
-    placeMarker(m_markers[0], ok && m_result.indexZ1 > 0, ok ? at(m_result.indexZ1) : 0.0, pTop, {});
+    const auto has = [&](std::size_t i) { return ok && i < pts.size(); };
+    placeMarker(m_markers[0], has(m_result.indexZ1), has(m_result.indexZ1) ? at(m_result.indexZ1) : 0.0, pTop, {});
     placeMarker(m_markers[1], ok, ok ? at(m_result.indexPmax) : 0.0, pTop, {});
-    placeMarker(m_markers[2], ok && m_result.indexZ2 > 0, ok ? at(m_result.indexZ2) : 0.0, pTop, {});
-    placeMarker(m_markers[3], ok && m_result.indexEnergy95 > 0, ok ? at(m_result.indexEnergy95) : 0.0, pTop, {});
-    placeMarker(m_markers[4], ok && m_result.burnoutInBarrel, ok ? at(m_result.indexBurnout) : 0.0, pTop, {});
+    placeMarker(m_markers[2], has(m_result.indexZ2), has(m_result.indexZ2) ? at(m_result.indexZ2) : 0.0, pTop, {});
+    placeMarker(m_markers[3], has(m_result.indexEnergy95), has(m_result.indexEnergy95) ? at(m_result.indexEnergy95) : 0.0, pTop, {});
+    placeMarker(m_markers[4], has(m_result.indexBurnout) && m_result.burnoutInBarrel,
+                has(m_result.indexBurnout) ? at(m_result.indexBurnout) : 0.0, pTop, {});
     updateMarkerLabels();
 }

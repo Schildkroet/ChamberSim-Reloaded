@@ -250,14 +250,20 @@ double bulletIntrusion_m3(const SimInput &in)
     const double h = in.tailLength_mm * 1e-3;
     const double areaBullet = n::pi / 4.0 * D * D;
     double inside = areaBullet * depth;
-    if ((in.tailType == 1 || in.tailType == 2) && h > 0.0 && depth >= h)
+    if ((in.tailType == 1 || in.tailType == 2) && h > 0.0 && depth > 0.0)
     {
-        // the tail is a frustum between the diameters A and B
+        // the tail is a frustum between the diameters A and B; only the part inside the case counts
         const double R = (in.tailDiameterA_mm > 0.0 ? in.tailDiameterA_mm * 1e-3 : D) / 2.0;
         const double r = in.tailDiameterB_mm * 1e-3 / 2.0;
-        const double cone = n::pi * h / 3.0 * (R * R + R * r + r * r);
-        if (in.tailType == 2) inside -= areaBullet * h - cone;  // boat tail: the cone is missing from the cylinder
-        else inside -= cone;                                    // hollow base: the cavity adds combustion volume
+        const double s = std::min(depth, h);
+        const bool boat = in.tailType == 2;
+        // boat tail: B at the bullet base, A where the taper starts; hollow base: A at the opening, B at its end
+        const double base = boat ? r : R;
+        const double tip = boat ? R : r;
+        const double at = base + (tip - base) * s / h;
+        const double frustum = n::pi * s / 3.0 * (base * base + base * at + at * at);
+        if (boat) inside -= areaBullet * s - frustum;  // the tapered part is missing from the cylinder
+        else inside -= frustum;                        // hollow base: the cavity adds combustion volume
     }
     return inside;
 }
@@ -343,13 +349,22 @@ const Calibration &effectiveCalibration(const SimInput &in, const Calibration &c
     return in.shotshell && (&cal == &g_active || cal.model == SolverModel::Physical) ? original : cal;
 }
 
-// Summary values and derived quantities of a finished curve (both models); sets the status to Ok.
-void summarize(SimResult &res, const SimInput &in, const Calibration &cal, double freeVolume_cm3)
+// Summary values and derived quantities of a finished curve (both models); sets the status to Ok. `peakPressure_bar` / `peakX_mm` is the
+// peak of the integration steps when that lies above the output grid (physical model).
+void summarize(SimResult &res, const SimInput &in, const Calibration &cal, double freeVolume_cm3, double peakPressure_bar = 0.0,
+               double peakX_mm = -1.0)
 {
     const auto &pts = res.points;
     const auto pmax = std::ranges::max_element(pts, {}, &SimPoint::p_bar);
     res.indexPmax = static_cast<std::size_t>(pmax - pts.begin());
-    res.maxPressure_bar = pmax->p_bar;
+    res.maxPressure_bar = std::max(pmax->p_bar, peakPressure_bar);
+    if (peakPressure_bar > pmax->p_bar && peakX_mm >= 0.0)
+    {
+        // the integration peak lies between grid points: mark the grid point closest to it
+        const auto near = std::ranges::min_element(pts, [peakX_mm](const SimPoint &a, const SimPoint &b)
+                                                   { return std::abs(a.x_mm - peakX_mm) < std::abs(b.x_mm - peakX_mm); });
+        res.indexPmax = static_cast<std::size_t>(near - pts.begin());
+    }
     const SimPoint &last = pts.back();
     res.muzzlePressure_bar = last.p_bar;
     res.muzzleVelocity_ms = last.v_ms;
@@ -397,7 +412,7 @@ void summarize(SimResult &res, const SimInput &in, const Calibration &cal, doubl
     const auto firstAtLeast = [&](auto value, double limit)
     {
         const auto it = std::ranges::find_if(pts, [&](const SimPoint &q) { return value(q) >= limit; });
-        return it == pts.end() ? std::size_t{0} : static_cast<std::size_t>(it - pts.begin());
+        return it == pts.end() ? pts.size() : static_cast<std::size_t>(it - pts.begin());
     };
     const bool physicalBurn = cal.model == SolverModel::Physical && in.physicalBurn;
     res.indexZ1 = firstAtLeast([](const SimPoint &q) { return q.z; }, physicalBurn ? in.physicalBurn->z1 : in.z1);
@@ -632,7 +647,8 @@ SimResult simulatePhysical(const SimInput &in, const Calibration &calibration, i
     m.engravingLength = std::max(cal.engravingLength_mm * 1e-3, 0.0);
     m.primerTime = std::max(cal.primerTime_ms * 1e-3, 0.0);
     m.wallTemperature = in.temperature_C + kKelvinOffset;
-    // powder space: case minus the seated bullet (simulate()); the free run is not in V0, gasVolume() adds it as the bullet travels
+    // powder space: the capacity-scaled case minus the seated bullet's physical volume; capacityFactor calibrates the gross case volume,
+    // the bullet geometry is not scaled. The free run is not in V0, gasVolume() adds it as the bullet travels.
     const double space = freeVolume_cm3 * 1e-6;
     m.V0 = cal.capacityFactor * in.caseVolume_cm3 * 1e-6 - (in.caseVolume_cm3 * 1e-6 - space);
     m.solid = 1.0 / in.density_kgm3;
@@ -699,6 +715,9 @@ SimResult simulatePhysical(const SimInput &in, const Calibration &calibration, i
     // ---- the powder burns in the closed case until the pressure reaches the start pressure ----
     double h = kInitialStep_s;
     bool released = m.gasPressure(y) >= m.startP;
+    std::vector<RestPoint> preMotion;  // pressure rise while the bullet is still at rest (times from the start of ignition)
+    double closedTime = 0.0;
+    if (!released) preMotion.push_back({.t_ms = 0.0, .p_bar = m.gasPressure(y) / kBar});
     for (int guard = 0; !released; ++guard)
     {
         if (guard > 200000) return stuck();
@@ -711,13 +730,15 @@ SimResult simulatePhysical(const SimInput &in, const Calibration &calibration, i
         if (m.gasPressure(yn) >= m.startP)
         {
             // the moment the pressure reaches ps
-            (void)stepUntil(m, false, y, h, tol, yn, [&](const PhysState &s) { return m.gasPressure(s) >= m.startP; });
+            closedTime += stepUntil(m, false, y, h, tol, yn, [&](const PhysState &s) { return m.gasPressure(s) >= m.startP; });
             y = yn;
             released = true;
             break;
         }
         if (yn[2] >= 1.0) return stuck();  // everything burnt below the start pressure
+        closedTime += h;
         y = yn;
+        preMotion.push_back({.t_ms = closedTime * 1e3, .p_bar = m.gasPressure(y) / kBar});
         h *= grow(err);
     }
 
@@ -758,12 +779,17 @@ SimResult simulatePhysical(const SimInput &in, const Calibration &calibration, i
         h *= grow(err);
     }
 
+    const auto peak = std::ranges::max_element(samples, {}, &Sample::p);
+    const double peakPressure_bar = peak->p / kBar;
+    const double peakX_mm = peak->x * 1e3;
     // the curves and the barrel time begin when the bullet moves (the last sample at rest)
     std::size_t first = 0;
     while (first + 1 < samples.size() && samples[first + 1].v <= 0.0) ++first;
-    // the pressure rise before it, at negative times
+    // the pressure rise before it, at negative times (closed case, then any waiting at the start pressure)
+    const double boreStart = samples[first].t;
+    for (const RestPoint &q : preMotion) res.restPhase.push_back({.t_ms = q.t_ms - (closedTime + boreStart) * 1e3, .p_bar = q.p_bar});
     for (std::size_t i = 0; i <= first; ++i)
-        res.restPhase.push_back({.t_ms = (samples[i].t - samples[first].t) * 1e3, .p_bar = samples[i].p / kBar});
+        res.restPhase.push_back({.t_ms = (samples[i].t - boreStart) * 1e3, .p_bar = samples[i].p / kBar});
     if (first > 0)
     {
         samples.erase(samples.begin(), samples.begin() + static_cast<std::ptrdiff_t>(first));
@@ -790,9 +816,7 @@ SimResult simulatePhysical(const SimInput &in, const Calibration &calibration, i
                               .e_J = 0.5 * mp * v * v,
                               .t_ms = lerp(a.t, b.t) * 1e3});
     }
-    summarize(res, in, cal, freeVolume_cm3);
-    // the peak of the integration steps (the output grid may miss it)
-    res.maxPressure_bar = std::max(res.maxPressure_bar, std::ranges::max(samples, {}, &Sample::p).p / kBar);
+    summarize(res, in, cal, freeVolume_cm3, peakPressure_bar, peakX_mm);
     res.frictionForce_N = m.slideForce + m.extraForce;
     // work of that force only (y[4] includes engraving and air), from the end of the free run
     res.muzzleFrictionEnergy_J = res.frictionForce_N * std::max(0.0, y[0] - (m.x0 + m.jump));
@@ -882,7 +906,8 @@ SimResult simulate(const SimInput &in, const Calibration &calibration, int steps
                          in.vivacityBa > 0.0 && in.heatQex_kJkg > 0.0 && in.kappa > 1.0 && in.caseVolume_cm3 > 0.0 && xe > x0;
     if (!inputOk) return res;
 
-    // the original's limit: 1.2 x bulk density in the volume left by the bullet
+    // the original's limit: 1.2 x bulk density in the geometric volume left by the bullet (also the reported effective case volume and load
+    // ratio); the physical chamber volume in simulatePhysical scales the gross case capacity by capacityFactor instead
     const bool physical = cal.model == SolverModel::Physical && !in.shotshell;
     const double freeVolume_cm3 = in.caseVolume_cm3 - (physical ? bulletIntrusionPhysical_m3(in, cal) : bulletIntrusion_m3(in)) * 1e6;
     if (freeVolume_cm3 <= 0.0 || in.charge_g / freeVolume_cm3 > 1.2 * in.bulkDensity_kgm3 * 1e-3)
