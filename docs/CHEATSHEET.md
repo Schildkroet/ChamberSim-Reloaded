@@ -97,7 +97,7 @@ build/release/csr_dbeval --db tools/GordonsReloadingTool.plain.db jobs.csv   # t
 
 ```bash
 # one row per load and ladder step (units: g, mm, bar, m/s, J, ms); exit code 0 ok, 1 simulation failed, 2 usage/read error
-build/release/csr_sim [--profile original|published|physical] [--grt-original] [--charge g] \
+build/release/csr_sim [--profile original|published|physical] [--charge g] \
     [--ladder-count n --ladder-step g] [--format table|csv|json] [--out file] [--steps n] a.csrload b.grtload ...
 build/release/csr_sim --format json load.csrload                  # for scripts
 build/release/csr_sim --curve 'curves/{name}.csv' *.csrload       # p/v/e/z along the barrel (focused ladder step)

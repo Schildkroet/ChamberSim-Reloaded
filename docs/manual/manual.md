@@ -133,8 +133,8 @@ for scripts and batch jobs. It reads `.csrload` and `.grtload` files and
 prints one row per load and ladder step.
 
     csr_sim [options] load.csrload|load.grtload ...
-      --profile <m>         original | published | physical (default)
-      --grt-original        use the Original model for .grtload files
+      --profile <m>         original | published | physical (default;
+                            .grtload files: original, like the program)
       --charge <g>          override the charge of the load
       --ladder-count <n>    override the number of ladder steps
       --ladder-step <g>     override the charge difference of the ladder

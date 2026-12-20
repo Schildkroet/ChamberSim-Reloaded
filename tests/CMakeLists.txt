@@ -23,6 +23,9 @@ set_tests_properties(projectdata_stale_physical PROPERTIES PASS_REGULAR_EXPRESSI
 # headless simulation
 add_test(NAME sim_cli COMMAND csr_sim --format json "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/8x57is.grtload")
 set_tests_properties(sim_cli PROPERTIES PASS_REGULAR_EXPRESSION "muzzleVelocity_ms")
+# a .grtload file runs with the Original model by default, like the program, and says so
+add_test(NAME sim_cli_grt_model COMMAND csr_sim --format csv "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/8x57is.grtload")
+set_tests_properties(sim_cli_grt_model PROPERTIES PASS_REGULAR_EXPRESSION ",ok,original,")
 add_test(NAME sim_cli_missing_file COMMAND csr_sim "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/does-not-exist.grtload")
 set_tests_properties(sim_cli_missing_file PROPERTIES WILL_FAIL TRUE)
 

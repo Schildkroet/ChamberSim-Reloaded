@@ -19,7 +19,7 @@
 
 // Headless simulation for scripts and batch jobs.
 //
-//   csr_sim [--profile name] [--grt-original] [--charge g] [--ladder-count n --ladder-step g]
+//   csr_sim [--profile name] [--charge g] [--ladder-count n --ladder-step g]
 //           [--format table|csv|json] [--out file] [--curve file] [--steps n] load.csrload|load.grtload ...
 //
 // One result row per load and ladder step (index 0 = highest charge). Units are the base units of the
@@ -63,6 +63,8 @@ struct Row
     int step{};
     double charge_g{};
     csr::SimResult r;
+    QString model;
+    double permitted_bar{};  // 0 = unknown
 };
 
 // column name and value of one result row, in output order
@@ -75,6 +77,7 @@ std::vector<Column> columns(const Row &row)
         {u"file"_s, row.file},
         {u"step"_s, row.step},
         {u"status"_s, statusName(r.status)},
+        {u"model"_s, row.model},
         {u"charge_g"_s, row.charge_g},
         {u"maxPressure_bar"_s, r.maxPressure_bar},
         {u"muzzlePressure_bar"_s, r.muzzlePressure_bar},
@@ -88,6 +91,8 @@ std::vector<Column> columns(const Row &row)
         {u"efficiency"_s, r.efficiency},
         {u"burnoutInBarrel"_s, r.burnoutInBarrel},
         {u"loadRatio"_s, r.loadRatio},
+        {u"permittedPressure_bar"_s, row.permitted_bar},
+        {u"overMaximum"_s, row.permitted_bar > 0.0 && r.maxPressure_bar > row.permitted_bar},
     };
 }
 
@@ -167,8 +172,10 @@ int main(int argc, char *argv[])
     cli.addHelpOption();
     cli.addPositionalArgument(u"load"_s, u"load file(s): .csrload or .grtload"_s, u"load..."_s);
     cli.addOptions({
-        {u"profile"_s, u"model: original, published or physical (default)"_s, u"name"_s, u"physical"_s},
-        {u"grt-original"_s, u"use the Original model for .grtload files (like the setting in the program)"_s},
+        {u"profile"_s, u"model: original, published or physical; default: physical, but Original for .grtload files like the program"_s,
+         u"name"_s},
+        {u"grt-original"_s,
+         u"kept for old scripts: .grtload files use the Original model by default, like the program (--profile overrides)"_s},
         {u"charge"_s, u"override the charge of the load (g)"_s, u"g"_s},
         {u"ladder-count"_s, u"override the number of ladder steps"_s, u"n"_s},
         {u"ladder-step"_s, u"override the charge difference of the ladder (g)"_s, u"g"_s},
@@ -193,7 +200,7 @@ int main(int argc, char *argv[])
         err << "unknown format: " << format << "\n";
         return 2;
     }
-    const QString profile = cli.value(u"profile"_s);
+    const QString profile = cli.isSet(u"profile"_s) ? cli.value(u"profile"_s) : u"physical"_s;
     if (profile != u"original"_s && profile != u"published"_s && profile != u"physical"_s)
     {
         err << "unknown profile: " << profile << "\n";
@@ -237,14 +244,17 @@ int main(int argc, char *argv[])
         if (cli.isSet(u"ladder-step"_s)) in.ladderStep_g = cli.value(u"ladder-step"_s).toDouble();
 
         const bool grt = csr::formatForPath(path) == csr::FileFormat::Original;
-        const csr::Calibration cal =
-            csr::calibrationFor(grt && cli.isSet(u"grt-original"_s) ? csr::CalibrationProfile::Original : profileOf(profile));
+        const csr::CalibrationProfile used = grt && !cli.isSet(u"profile"_s) ? csr::CalibrationProfile::Original : profileOf(profile);
+        const csr::Calibration cal = csr::calibrationFor(used);
+        const QString modelName = used == csr::CalibrationProfile::Original    ? u"original"_s
+                                  : used == csr::CalibrationProfile::Published ? u"published"_s
+                                                                               : u"physical"_s;
         const auto ladder = csr::simulateLadder(in, cal, steps);
 
         const QString name = QFileInfo(path).completeBaseName();
         for (std::size_t i = 0; i < ladder.size(); ++i)
         {
-            rows.push_back({name, static_cast<int>(i), ladder[i].charge_g, ladder[i].result});
+            rows.push_back({name, static_cast<int>(i), ladder[i].charge_g, ladder[i].result, modelName, in.maxPressure_bar});
             failed |= !ladder[i].result.ok();
         }
         if (cli.isSet(u"curve"_s) && !ladder.empty())
