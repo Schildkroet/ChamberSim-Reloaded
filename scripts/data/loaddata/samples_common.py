@@ -53,6 +53,18 @@ MAKER_ALIASES = {"fox bullets": "fox", "sologne": "gpa", "campro": "cam pro", "s
                  "steinbock": "steinbockprecision", "alsa pro": "alsa"}
 
 
+def rs_powder(name: str) -> str:
+    """The Reload Swiss powder designation ("RS12" ... "RS80"), compact and upper case."""
+    m = re.fullmatch(r"\s*RS\s*-?\s*0*(\d{1,2})\s*", name or "", re.I)
+    return f"RS{int(m[1]):02d}" if m else (name or "").strip().upper()
+
+
+def text_or_empty(value) -> str:
+    """A table cell as text; the tables' "n.a." and empty cells are empty."""
+    text = str(value or "").strip()
+    return "" if text.lower() in ("n.a.", "n.a", "-", "–", "—") else text
+
+
 def material(maker: str, name: str) -> str:
     """Construction class of a bullet for matching: copper, turned (lead-free with bands), brass, lead or jacketed (start_pressure.py, without the handgun class)."""
     return start_class(maker, name, handgun=False)[1]

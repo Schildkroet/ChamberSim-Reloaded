@@ -47,6 +47,7 @@
 #include <QCoreApplication>
 #include <QFile>
 #include <QMap>
+#include <QSet>
 #include <QTemporaryDir>
 #include <QTextStream>
 
@@ -208,6 +209,16 @@ int main(int argc, char *argv[])
     }
     for (auto it = shotPowders.cbegin(); it != shotPowders.cend(); ++it)
         if (!powders.contains(it.key())) powders.insert(it.key(), it.value());  // shotshell-only powders stay usable in any row
+    // a row may name the powder by its product alone ("RS30") when that is unique among the project's powders
+    QMap<QString, QString> productKeys;
+    QSet<QString> ambiguous;
+    for (auto it = powders.cbegin(); it != powders.cend(); ++it)
+    {
+        const QString product = it.key().section(u' ', 1).toLower();
+        if (productKeys.contains(product)) ambiguous.insert(product);
+        else productKeys.insert(product, it.key());
+    }
+    for (const QString &product : ambiguous) productKeys.remove(product);
 
     const int steps = cli.value(u"steps"_s).toInt();
     const auto rows = readCsv(cli.positionalArguments().front());
@@ -271,7 +282,8 @@ int main(int argc, char *argv[])
             continue;
         }
         const auto cal0 = calibers.constFind(row.value(u"caliber"_s));
-        const QString key = row.value(u"powder"_s).toLower();
+        QString key = row.value(u"powder"_s).toLower();
+        if (!powders.contains(key) && productKeys.contains(key)) key = productKeys.value(key);
         if (cal0 == calibers.constEnd() || !powders.contains(key)) continue;
         QVariantMap powder = powders.value(key);
         if (ba.contains(key)) powder.insert(u"Ba"_s, ba.value(key));
@@ -286,7 +298,12 @@ int main(int argc, char *argv[])
         // pistol and revolver cartridges (C.I.P. table IV): another initial gas pressure (GRT: about 150 bar, rifles 250)
         if (cli.isSet(u"ps-handgun"_s) && cal0->value(u"cippdf"_s).toString().contains(u"/tab-iv/"_s))
             bullet.insert(u"gpressure"_s, cli.value(u"ps-handgun"_s).toDouble());
-        if (row.value(u"tail_type"_s).toInt() == 2)
+        // optional tail dimensions of the bullet record (gtaildiaA, gtaildiaB, gtailh); without them the former estimate
+        const bool hasTail =
+            !row.value(u"gtaildiaA"_s).isEmpty() || !row.value(u"gtaildiaB"_s).isEmpty() || !row.value(u"gtailh"_s).isEmpty();
+        for (const QString &key : {u"gtaildiaA"_s, u"gtaildiaB"_s, u"gtailh"_s})
+            if (!row.value(key).isEmpty()) bullet.insert(key, row.value(key).toDouble());
+        if (row.value(u"tail_type"_s).toInt() == 2 && !hasTail)
         {
             bullet.insert(u"gtaildiaA"_s, row.value(u"bullet_dia_mm"_s).toDouble());
             bullet.insert(u"gtaildiaB"_s, 0.88 * row.value(u"bullet_dia_mm"_s).toDouble());

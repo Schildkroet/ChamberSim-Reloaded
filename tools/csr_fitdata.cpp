@@ -38,6 +38,7 @@
 #include "database.h"
 #include "loadbuilder.h"
 #include "powderfit.h"
+#include "primer.h"
 #include "projectdata.h"
 #include "simconfig.h"
 #include "solver.h"
@@ -193,7 +194,13 @@ int main(int argc, char *argv[])
                            {u"glen"_s, row.value(u"bullet_len_mm"_s).toDouble()},
                            {u"gmass"_s, row.value(u"bullet_gr"_s).toDouble()},
                            {u"gtailtype"_s, row.value(u"tail_type"_s).toInt()}};
-        if (row.value(u"tail_type"_s).toInt() == 2)
+        if (!row.value(u"gpressure"_s).isEmpty()) bullet.insert(u"gpressure"_s, row.value(u"gpressure"_s).toDouble());
+        if (!row.value(u"gmaterial"_s).isEmpty()) bullet.insert(u"gmaterial"_s, row.value(u"gmaterial"_s));
+        const bool hasTail =
+            !row.value(u"gtaildiaA"_s).isEmpty() || !row.value(u"gtaildiaB"_s).isEmpty() || !row.value(u"gtailh"_s).isEmpty();
+        for (const QString &key : {u"gtaildiaA"_s, u"gtaildiaB"_s, u"gtailh"_s})
+            if (!row.value(key).isEmpty()) bullet.insert(key, row.value(key).toDouble());
+        if (row.value(u"tail_type"_s).toInt() == 2 && !hasTail)
         {
             bullet.insert(u"gtaildiaA"_s, row.value(u"bullet_dia_mm"_s).toDouble());
             bullet.insert(u"gtaildiaB"_s, 0.88 * row.value(u"bullet_dia_mm"_s).toDouble());
@@ -209,10 +216,17 @@ int main(int argc, char *argv[])
             ++skipped;
             continue;
         }
-        const csr::LoadFile lf = csr::buildLoad(*cal, bullet, powder, p, calColumns);
+        csr::LoadFile lf = csr::buildLoad(*cal, bullet, powder, p, calColumns);
+        if (const QString primer = row.value(u"primer_type"_s); csr::isPrimerCode(primer))
+        {
+            lf.caliber.set(u"primer"_s, primer);
+            csr::updateStartPressure(lf);
+        }
+        csr::SimInput input = csr::SimInput::fromLoad(lf);
+        if (!row.value(u"gfriction"_s).isEmpty()) input.extraFriction_bar = row.value(u"gfriction"_s).toDouble();
         Item item{.caliber = row.value(u"caliber"_s), .kind = row.value(u"kind"_s), .bullet = row.value(u"bullet"_s)};
         item.sample = {.source = item.caliber + u' ' + item.kind,
-                       .input = csr::SimInput::fromLoad(lf),
+                       .input = input,
                        .charge_g = p.charge_g,
                        .shots = 1,
                        .velocity_ms = row.value(u"velocity_ms"_s).toDouble()};

@@ -81,7 +81,9 @@ held = set(sorted({r["caliber"] for r in rows})[3::4])
 count = {}
 for r in rows: count[r["powder"]] = count.get(r["powder"], 0) + 1
 rows = [r for r in rows if count[r["powder"]] >= args.min_samples]
-tmp = tempfile.mkdtemp(); header = [h for h in rows[0].keys() if h != "_src"] + ["gpressure", "gfriction"]
+tmp = tempfile.mkdtemp(); header = [h for h in rows[0].keys() if h != "_src"]
+for h in ("gpressure", "gfriction"):
+    if h not in header: header.append(h)
 by = {}
 for i, r in enumerate(rows): by.setdefault(r["powder"], []).append(i)
 
@@ -91,7 +93,12 @@ def simulate(exe, extra, columns):
     def one(name):
         path = os.path.join(tmp, f"{os.getpid()}_{abs(hash((exe, name)))}.csv"); idx = by[name]
         with open(path, "w", newline="") as f:
-            w = csv.DictWriter(f, header, extrasaction="ignore"); w.writeheader(); w.writerows(dict(rows[i], gpressure=columns[i][0], gfriction=columns[i][1]) for i in idx)
+            w = csv.DictWriter(f, header, extrasaction="ignore"); w.writeheader()
+            for i in idx:
+                startvals = {}
+                for k, val in (("gpressure", columns[i][0]), ("gfriction", columns[i][1])):
+                    if val or k not in rows[i]: startvals[k] = val
+                w.writerow({**rows[i], **startvals})
         out = subprocess.run([exe, path, "--profile", args.profile] + extra, capture_output=True, text=True).stdout
         for l in out.splitlines():
             a = l.split(",")

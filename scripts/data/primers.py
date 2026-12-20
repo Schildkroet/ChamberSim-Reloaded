@@ -31,13 +31,13 @@ WORDS = [  # size words: "Large Rifle Magnum", "SR Match", "small pistol"
 
 def product(text: str) -> str | None:
     """The type of a named product ("CCI 450", "Fed. 215M", "GM210M", "WLR", "REM 9 1/2"), else None."""
-    t = text.upper().replace(".", " ").replace("#", " ")
+    t = text.upper().replace(".", " ").replace("#", " ").replace("-", "")
     t = re.sub(r"(\d)\s+(1/2|½)", r"\1\2", t)  # "9 1/2" -> "91/2"
-    m = re.match(r"\s*(GM)(\d+M?)\b", t)  # Federal Gold Medal: GM210M
-    if m: return PRODUCTS["FED"].get(m[2])
+    m = re.match(r"\s*(?:(?:FED|FEDERAL)\s+)?GM\s*(\d+M?)\b", t)  # Federal Gold Medal: GM210M, Fed GM215M
+    if m: return PRODUCTS["FED"].get(m[1])
     m = re.match(r"\s*(W[SL][PR]M?)\b", t)  # Winchester WLR, WSPM
     if m: return PRODUCTS["WIN"].get(m[1])
-    m = re.match(r"\s*([A-Z]+)\s*-?\s*([0-9A-Z½/]+(?:\s*M\b)?)", t)
+    m = re.match(r"\s*([A-Z]+)\s*([0-9A-Z½/]+(?:\s*M\b)?)", t)
     if not m or m[1] not in MAKER: return None
     code = m[2].replace(" ", "")
     return PRODUCTS[MAKER[m[1]]].get(code)
@@ -45,12 +45,14 @@ def product(text: str) -> str | None:
 
 def classify(text: str) -> str | None:
     """Primer type of a load table's primer text, else None. A named product wins over size words; a "Mag" anywhere in the text makes it the
-    magnum type ("WIN LR Magnum", and "REM 7 1/2, SR Magnum" as Hodgdon labels it)."""
+    magnum type ("WIN LR Magnum", and "REM 7 1/2, SR Magnum" as Hodgdon labels it). "LR-M", "LR M" and "LR Magnum" are large rifle magnum."""
     if not text: return None
-    for part in re.split(r"[,;()]", text):
+    t = text.upper().replace("–", "-").replace("—", "-")
+    t = re.sub(r"\b(SP|LP|SR|LR)\s*-?\s*M\b", r"\1M", t)
+    t = re.sub(r"\b(SP|LP|SR|LR)\s+MAG(?:NUM)?\b", r"\1M", t)
+    for part in re.split(r"[,;()]", t):
         if (p := product(part)):
-            return p + "M" if p in ("SP", "LP", "SR", "LR") and re.search(r"\bMAG(NUM)?\b", text.upper()) else p
-    t = text.upper()
+            return p + "M" if p in ("SP", "LP", "SR", "LR") and re.search(r"\bMAG(NUM)?\b", t) else p
     for pat, code in WORDS:
         m = re.search(pat, t)
         if m: return code or m[1]

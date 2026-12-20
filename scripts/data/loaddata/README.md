@@ -96,6 +96,18 @@ Both publish measured pressures with every load, so `csr_fitdata --use-pressure`
   from the guide), added to `rs_samples.csv` (4,040 samples). Records refitted; physical Ba refitted on the RS powders only (`refit.sh` with
   `P.txt` cut down to the RS powders and `Q.txt` empty: an empty group is skipped); RS20 and RS24 were adopted, then
   restored (2026-12-16: their maximum loads read 5-7 % low in pressure).
+- 2026-12-17: the RS extractors now preserve provenance (`fill_pct`, `e5_J`, `case_maker`, `primer`, `primer_type`, `source`,
+  `source_ref`, `page`, `extracted`) and normalise powder names. `rs_merge.py` merges the web page (`rs_extract.py`, 2178 samples)
+  and the 2025 guide (`rs_pdf_extract.py`, 3165 samples) into 3700 rows while keeping start/max pairs. `rs_subset.py` builds the
+  strict validated subset: only cartridges with a calibrated record, a unique validated lead-core jacketed bullet (`gValid`, no
+  construction flag), database bullet length, valid primer/geometry/units, no contradictory duplicates and no model-based
+  outlier removal. Result: 526 clean rows (487 rifle, 39 pistol) and 3174 removed rows with reasons; only RS50-RS80 have >= 40
+  loads (RS12-RS40 are insufficient). `rs_validate.py` checks the subset and reports per-powder, per-primer and held-out
+  metrics. Candidate record fits (`published_fit.py`), physical fits (`fit_physical_powders.py`, both fitted form and fixed
+  form) and the RS refit of `primers.json` were compared with the shipped values on held-out cartridges: the physical
+  candidates adopted 0 of 7 powders, the record candidates were mixed with no consistent improvement, and the primer refit
+  worsened held-out pressure, so no RS record, physical or primer values were adopted. `rs_clean.csv`, `rs_removed.csv`,
+  `rs_summary.txt`, `rs_manifest.json` and `rs_validation.txt` are local outputs under `sources/loads/`.
 - `barnes_pdf_extract.py dir` reads the load data PDFs of barnesbullets.com/load-data (download them first, one per cartridge; `pip install pymupdf
   opencv-python-headless`): per cartridge case, primer, barrel and twist, per bullet weight, type and cartridge length, per powder the starting and
   the maximum load with velocity (no pressures; two layouts, the older one with a picture of each bullet). The picture's silhouette gives the bullet
