@@ -733,7 +733,7 @@ bool MainWindow::exportRecord(const QString &path)
     if (!record) return false;
     const auto schema = m_db.schema(table);
     // the file gets the schema's columns without id and geloescht (toJson): check the record as it is written, not the database row
-    QVariantMap content = *record;
+    QVariantMap content = csr::projectdata::asWritten(*record, schema);
     for (const QString &column : {QStringLiteral("id"), QStringLiteral("geloescht"), QStringLiteral("source")}) content.remove(column);
     if (const QStringList problems = csr::projectdata::check(table, content, schema); !problems.isEmpty() && path.isEmpty())
     {

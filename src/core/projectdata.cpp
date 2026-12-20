@@ -178,6 +178,13 @@ Loaded load(const QString &dataDir, Table t, const Schema &schema)
     return out;
 }
 
+QVariantMap asWritten(QVariantMap record, const Schema &schema)
+{
+    for (const auto &[column, type] : schema)
+        if (isBoolean(type) && record.contains(column)) record[column] = record.value(column).toBool();
+    return record;
+}
+
 QByteArray toJson(const QVariantMap &record, const Schema &schema)
 {
     // JSON text of one value ("..." with escapes, or a number)

@@ -52,6 +52,9 @@ struct Loaded
 // The problems of one record: unknown columns, non-numbers, no name, implausible model values.
 [[nodiscard]] QStringList check(Table t, const QVariantMap &record, const Schema &schema);
 
+// A database row as it is written to the file: the BOOLEAN columns (0 / 1 in the database) as true / false.
+[[nodiscard]] QVariantMap asWritten(QVariantMap record, const Schema &schema);
+
 // A record as the JSON file to contribute: the columns in schema order without the id and the deleted flag.
 [[nodiscard]] QByteArray toJson(const QVariantMap &record, const Schema &schema);
 

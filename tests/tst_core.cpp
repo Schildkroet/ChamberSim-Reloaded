@@ -2012,6 +2012,12 @@ void CoreTest::projectRecordsArePartOfTheDatabase()
     QVERIFY(capra);
     QCOMPARE(db.record(csr::Table::Caliber, *capra)->value(u"ciprevdate"_s).toString(), QString());
     QCOMPARE(db.record(csr::Table::Caliber, *capra)->value(u"cipdate"_s).toString(), QString());
+    const auto bulletSchema = db.schema(csr::Table::Projectile);
+    const QVariantMap bullet{{u"mname"_s, u"Acme"_s}, {u"pname"_s, u"B"_s}, {u"gValid"_s, 1}, {u"glen"_s, 20.0}, {u"gdia"_s, 7.82}};
+    QVERIFY(!csr::projectdata::check(csr::Table::Projectile, csr::projectdata::asWritten(bullet, bulletSchema), bulletSchema)
+                 .join(u' ')
+                 .contains(u"gValid"_s));
+    QVERIFY(csr::projectdata::check(csr::Table::Projectile, bullet, bulletSchema).join(u' ').contains(u"gValid"_s));
 
     // an exported record is a valid project file again (round trip), with a readable name
     const auto schema = db.schema(csr::Table::Propellant);
