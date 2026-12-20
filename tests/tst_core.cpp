@@ -2007,6 +2007,11 @@ void CoreTest::projectRecordsArePartOfTheDatabase()
     QVERIFY(!db.remove(csr::Table::Propellant, csr::Database::kProjectIdBase));
     QCOMPARE(*db.insert(csr::Table::Propellant, *rec), csr::Database::kOwnIdBase);
     QCOMPARE(db.count(csr::Table::Propellant), 2);
+    // a caliber without CIP dates keeps them empty (no "today"); own bullets export without a false warning (0 / 1 as true / false)
+    const auto capra = db.insert(csr::Table::Caliber, {{u"cipname"_s, u"No dates"_s}});
+    QVERIFY(capra);
+    QCOMPARE(db.record(csr::Table::Caliber, *capra)->value(u"ciprevdate"_s).toString(), QString());
+    QCOMPARE(db.record(csr::Table::Caliber, *capra)->value(u"cipdate"_s).toString(), QString());
 
     // an exported record is a valid project file again (round trip), with a readable name
     const auto schema = db.schema(csr::Table::Propellant);

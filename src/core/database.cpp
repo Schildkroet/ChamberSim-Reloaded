@@ -182,6 +182,7 @@ QVariant notNull(const QVariant &v)
 QVariant emptyValue(const QString &column, const QString &type)
 {
     if (column == u"geloescht") return 0;
+    if (column == u"cipdate" || column == u"ciprevdate") return u""_s;  // a missing CIP date stays empty, it is no creation date
     if (type == u"DATE") return QDate::currentDate().toString(Qt::ISODate);
     if (type == u"TEXT") return u""_s;  // not a null string: that would be NULL
     return 0;
