@@ -904,7 +904,19 @@ SimResult simulate(const SimInput &in, const Calibration &calibration, int steps
     const bool inputOk = std::ranges::all_of(all, [](double v) { return std::isfinite(v); }) && burnOk && steps > 1 &&
                          in.boreArea_mm2 > 0.0 && in.bulletMass_g > 0.0 && in.charge_g > 0.0 && in.density_kgm3 > 0.0 &&
                          in.vivacityBa > 0.0 && in.heatQex_kJkg > 0.0 && in.kappa > 1.0 && in.caseVolume_cm3 > 0.0 && xe > x0;
-    if (!inputOk) return res;
+    if (!inputOk)
+    {
+        const auto bad = [](double v) { return !std::isfinite(v) || v <= 0.0; };
+        res.invalidField = bad(in.caseVolume_cm3)                              ? InvalidField::CaseVolume
+                           : bad(in.charge_g)                                  ? InvalidField::Charge
+                           : bad(in.bulletMass_g)                              ? InvalidField::BulletMass
+                           : bad(in.boreArea_mm2) || bad(in.bulletDiameter_mm) ? InvalidField::BulletDiameter
+                           : !std::isfinite(in.barrelLength_mm) || !(xe > x0)  ? InvalidField::BarrelLength
+                           : bad(in.density_kgm3) || bad(in.vivacityBa) || bad(in.heatQex_kJkg) || !(in.kappa > 1.0)
+                               ? InvalidField::Propellant
+                               : InvalidField::Other;
+        return res;
+    }
 
     // the original's limit: 1.2 x bulk density in the geometric volume left by the bullet (also the reported effective case volume and load
     // ratio); the physical chamber volume in simulatePhysical scales the gross case capacity by capacityFactor instead

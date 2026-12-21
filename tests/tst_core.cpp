@@ -105,6 +105,7 @@ private slots:
     void measurementIgnoredSeriesAndConditions();
     void simInputFromLoad();
     void chargeTooHighIsRejected();
+    void invalidInputNamesTheField();
     void temperatureCoefficients();
     void fastPowdersAndCovolume();
     void solverMatchesMomentumRule();
@@ -1536,6 +1537,36 @@ void CoreTest::fastPowdersAndCovolume()
     csr::SimInput eta = csr::SimInput::fromLoad(*lf);
     eta.covolumeEta = 1.2;
     QCOMPARE(csr::simulate(eta).maxPressure_bar, csr::simulate(csr::SimInput::fromLoad(*lf)).maxPressure_bar);
+}
+
+// "Invalid input" says which input is wrong; a JSON file that is not a reference run says so, not "no error occurred".
+void CoreTest::invalidInputNamesTheField()
+{
+    auto lf = csr::LoadFile::read(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"));
+    QVERIFY(lf);
+    const csr::SimInput good = csr::SimInput::fromLoad(*lf);
+    QCOMPARE(csr::simulate(good).invalidField, csr::InvalidField::None);
+    csr::SimInput in = good;
+    in.barrelLength_mm = 0.0;
+    csr::SimResult r = csr::simulate(in);
+    QCOMPARE(r.status, csr::SimStatus::InvalidInput);
+    QCOMPARE(r.invalidField, csr::InvalidField::BarrelLength);
+    in = good;
+    in.charge_g = 0.0;
+    QCOMPARE(csr::simulate(in).invalidField, csr::InvalidField::Charge);
+    in = good;
+    in.caseVolume_cm3 = 0.0;
+    QCOMPARE(csr::simulate(in).invalidField, csr::InvalidField::CaseVolume);
+
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    QFile f(dir.filePath(u"array.json"_s));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write("[1, 2]");
+    f.close();
+    QString error;
+    QVERIFY(!csr::readReferenceRun(f.fileName(), &error));
+    QVERIFY(error.contains(u"reference run"_s));
 }
 
 void CoreTest::chargeTooHighIsRejected()

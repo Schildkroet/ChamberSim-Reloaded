@@ -55,10 +55,24 @@ struct RestPoint
     double p_bar{};
 };
 
+// The input a SimStatus::InvalidInput run found wrong (the first one; Other: no single box to name).
+enum class InvalidField
+{
+    None,
+    CaseVolume,
+    Charge,
+    BulletMass,
+    BulletDiameter,
+    BarrelLength,
+    Propellant,
+    Other,
+};
+
 // Curves and summary values of one simulation. Only meaningful when ok().
 struct SimResult
 {
     SimStatus status{SimStatus::InvalidInput};
+    InvalidField invalidField{InvalidField::None};  // set with InvalidInput
     std::vector<SimPoint> points;
     std::vector<RestPoint> restPhase;  // physical model: pressure rise before the bullet moves
 

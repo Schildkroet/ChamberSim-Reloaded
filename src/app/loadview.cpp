@@ -1316,6 +1316,21 @@ bool LoadView::overpressureShown() const
     return !m_overpressure->isHidden();
 }
 
+// The "Invalid input" message names the box (as on screen) when the solver found one.
+QString LoadView::invalidInputText(csr::InvalidField field)
+{
+    using F = csr::InvalidField;
+    const QString box = field == F::CaseVolume       ? tr("Case volume")
+                        : field == F::Charge         ? tr("Propellant charge")
+                        : field == F::BulletMass     ? tr("Bullet weight")
+                        : field == F::BulletDiameter ? tr("Bullet diameter")
+                        : field == F::BarrelLength   ? tr("Barrel length")
+                        : field == F::Propellant     ? tr("Propellant values")
+                                                     : QString();
+    if (box.isEmpty()) return tr("<b>Invalid input:</b> the simulation cannot run with these values.");
+    return tr("<b>Invalid input:</b> the simulation cannot run with this value: %1.").arg(box);
+}
+
 void LoadView::showResult()
 {
     m_heading->setText(headingHtml());
@@ -1335,7 +1350,7 @@ void LoadView::showResult()
                           : m_result.status == csr::SimStatus::BulletStuck
                               ? tr("<b>Bullet stuck:</b> the gas cannot push the bullet out of the barrel (too little or too slow "
                                    "powder for this bullet and barrel).")
-                              : tr("<b>Invalid input:</b> the simulation cannot run with these values."));
+                              : invalidInputText(m_result.invalidField));
         clearAll();
         return;
     }

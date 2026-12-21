@@ -159,6 +159,7 @@ private:
     // "Maker Name" of the propellant.
     [[nodiscard]] QString propellantName() const;
     [[nodiscard]] QString headingHtml() const;
+    [[nodiscard]] static QString invalidInputText(csr::InvalidField field);
     // Shows the measurement series of the file's appendix (`series`: the one to select).
     void loadMeasurement(int series = 0);
     void storeMeasurement();

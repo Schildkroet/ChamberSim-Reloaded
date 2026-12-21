@@ -19,6 +19,7 @@
 
 #include "reference.h"
 
+#include <QCoreApplication>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -49,10 +50,18 @@ std::optional<ReferenceRun> readReferenceRun(const QString &jsonPath, QString *e
     const QJsonDocument doc = QJsonDocument::fromJson(f.readAll(), &pe);
     if (!doc.isObject())
     {
-        if (error) *error = pe.errorString();
+        if (error)
+            *error = pe.error != QJsonParseError::NoError
+                         ? pe.errorString()
+                         : QCoreApplication::translate("csr::reference", "not a reference run (a JSON object with \"points\" is expected)");
         return std::nullopt;
     }
     const QJsonObject o = doc.object();
+    if (!o.contains(u"points"_s))
+    {
+        if (error) *error = QCoreApplication::translate("csr::reference", "not a reference run (it has no \"points\")");
+        return std::nullopt;
+    }
     ReferenceRun run;
     run.job = o[u"job"_s].toString();
     run.stale = o[u"stale"_s].toBool(false);
