@@ -796,6 +796,12 @@ bool LoadView::applyRecord(Component component, int id, bool resetDependent)
     return true;
 }
 
+double LoadView::bulletFilterDiameter(const csr::LoadFile &file)
+{
+    const double dz = file.caliber.number(u"Dz");
+    return dz > 0.0 ? dz : file.caliberFile.number(u"G1");  // calibers without a groove diameter: the bullet diameter
+}
+
 void LoadView::chooseRecord(Component component)
 {
     if (!m_db || !m_db->isOpen()) return;
@@ -807,7 +813,7 @@ void LoadView::chooseRecord(Component component)
         break;
     case Component::Projectile:
     {
-        const double dz = m_file.caliber.number(u"Dz");
+        const double dz = bulletFilterDiameter(m_file);
         if (dz > 0.0) dlg.setRestriction(QStringLiteral("ABS(gdia - %1) < 0.25").arg(dz), tr("Show only bullets that fit the caliber"));
         dlg.setResetOption(tr("Set default seating depth (maximum cartridge length)"), false);
         break;

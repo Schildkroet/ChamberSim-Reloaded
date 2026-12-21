@@ -135,6 +135,7 @@ private slots:
     void rowFilterRestrictsTheTable();
     void newLoadDialogBuildsARunnableLoad();
     void newLoadDialogFiltersBulletsOfCaliberWithoutGrooveDiameter();
+    void bulletPickerFilterFallsBackToBulletDiameter();
     void newLoadDialogNeedsAllThreeRecords();
     void codedFieldsShowReadableText();
     void shotshellPartsAreChoices();
@@ -497,6 +498,18 @@ void GuiTest::newLoadDialogFiltersBulletsOfCaliberWithoutGrooveDiameter()
     NewLoadDialog dlg(m_db);
     QVERIFY(!dlg.select(*cal, bullet8, pro));  // the 8 mm bullet is not in the list
     QVERIFY(m_db.remove(csr::Table::Caliber, *cal));
+}
+
+void GuiTest::bulletPickerFilterFallsBackToBulletDiameter()
+{
+    csr::LoadFile lf;
+    lf.caliber.set(u"Dz"_s, 5.69);
+    lf.caliberFile.set(u"G1"_s, 6.17);
+    QCOMPARE(LoadView::bulletFilterDiameter(lf), 5.69);
+    lf.caliber.set(u"Dz"_s, 0.0);
+    QCOMPARE(LoadView::bulletFilterDiameter(lf), 6.17);
+    lf.caliberFile = {};
+    QCOMPARE(LoadView::bulletFilterDiameter(lf), 0.0);
 }
 
 void GuiTest::newLoadDialogBuildsARunnableLoad()

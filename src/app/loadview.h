@@ -59,6 +59,9 @@ class LoadView : public QWidget
 public:
     explicit LoadView(QWidget *parent = nullptr);
 
+    // Diameter the bullet picker narrows its list to (groove diameter Dz, else G1 of the caliber record); 0 = no restriction.
+    [[nodiscard]] static double bulletFilterDiameter(const csr::LoadFile &file);
+
     [[nodiscard]] bool load(const QString &path, QString *error = nullptr);
     // Shows a freshly built load that has no file yet (it counts as modified until saved).
     void setNewLoad(csr::LoadFile file);
