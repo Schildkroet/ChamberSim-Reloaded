@@ -128,8 +128,8 @@
         <translation>Ingen kammerdata</translation>
     </message>
     <message>
-        <location line="+96"/>
-        <location line="+43"/>
+        <location line="+97"/>
+        <location line="+44"/>
         <source>Chamber length %1</source>
         <translation>Kammerlengde %1</translation>
     </message>
@@ -320,7 +320,17 @@
         <translation>Pmaks tillatt</translation>
     </message>
     <message>
-        <location line="+194"/>
+        <location line="+66"/>
+        <source>Above 85 % of the maximum pressure</source>
+        <translation>Over 85 % av maksimaltrykket</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>75–85 % of the maximum pressure</source>
+        <translation>75–85 % av maksimaltrykket</translation>
+    </message>
+    <message>
+        <location line="+127"/>
         <source>Time: %1 ms</source>
         <translation>Tid: %1 ms</translation>
     </message>
@@ -405,29 +415,29 @@
     <name>LoadView</name>
     <message>
         <location filename="../src/app/loadview.cpp" line="+306"/>
-        <location line="+1130"/>
+        <location line="+1173"/>
         <source>Maximum pressure</source>
         <translation>Maksimaltrykk</translation>
     </message>
     <message>
-        <location line="-1122"/>
-        <location line="+1123"/>
+        <location line="-1165"/>
+        <location line="+1166"/>
         <source>Muzzle pressure</source>
         <translation>Munningstrykk</translation>
     </message>
     <message>
-        <location line="-1130"/>
+        <location line="-1173"/>
         <source>Projectile energy</source>
         <translation>Kulens energi</translation>
     </message>
     <message>
         <location line="-1"/>
-        <location line="+1132"/>
+        <location line="+1175"/>
         <source>Muzzle velocity</source>
         <translation>Utgangshastighet</translation>
     </message>
     <message>
-        <location line="-1131"/>
+        <location line="-1174"/>
         <source>Barrel time (BT)</source>
         <translation>Tid i løpet (BT)</translation>
     </message>
@@ -479,13 +489,13 @@
     </message>
     <message>
         <location line="+96"/>
-        <location line="+78"/>
+        <location line="+84"/>
         <location line="+807"/>
         <source>Charge</source>
         <translation>Kruttmengde</translation>
     </message>
     <message>
-        <location line="-885"/>
+        <location line="-891"/>
         <source>Max. pressure</source>
         <translation>Maks. trykk</translation>
     </message>
@@ -500,7 +510,7 @@
         <translation>Energi</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+18"/>
         <source>Time axis</source>
         <translation>Tidsakse</translation>
     </message>
@@ -515,41 +525,41 @@
         <translation>Ladestige: klikk på en kruttmengde for å velge kurven</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+31"/>
         <source>Cartridge &amp;&amp; gun</source>
         <translation>Patron &amp;&amp; våpen</translation>
     </message>
     <message>
-        <location line="-147"/>
-        <location line="+147"/>
+        <location line="-153"/>
+        <location line="+153"/>
         <location line="+229"/>
         <location line="+606"/>
         <source>Projectile</source>
         <translation>Prosjektil</translation>
     </message>
     <message>
-        <location line="-981"/>
-        <location line="+146"/>
+        <location line="-987"/>
+        <location line="+152"/>
         <location line="+230"/>
         <location line="+606"/>
         <source>Propellant</source>
         <translation>Krutt</translation>
     </message>
     <message>
-        <location line="-1046"/>
-        <location line="+211"/>
+        <location line="-1052"/>
+        <location line="+217"/>
         <source>Select Caliber</source>
         <translation>Velg kaliber</translation>
     </message>
     <message>
-        <location line="-211"/>
-        <location line="+211"/>
+        <location line="-217"/>
+        <location line="+217"/>
         <source>Select Projectile</source>
         <translation>Velg prosjektil</translation>
     </message>
     <message>
-        <location line="-211"/>
-        <location line="+211"/>
+        <location line="-217"/>
+        <location line="+217"/>
         <source>Select Propellant</source>
         <translation>Velg krutt</translation>
     </message>
@@ -612,11 +622,12 @@
     </message>
     <message>
         <location line="+493"/>
+        <location line="+46"/>
         <source>Case volume</source>
         <translation>Hylsevolum</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-45"/>
         <source>L3/CL</source>
         <translation>L3/HL</translation>
     </message>
@@ -641,7 +652,7 @@
         <translation>Sett også løpslengde, setedybde og kruttmengde til standardverdiene for det nye kaliberet</translation>
     </message>
     <message>
-        <location line="-703"/>
+        <location line="-709"/>
         <source>%1 (C!)</source>
         <translation>%1 (C!)</translation>
     </message>
@@ -661,7 +672,7 @@
         <translation>Løp</translation>
     </message>
     <message>
-        <location line="+491"/>
+        <location line="+497"/>
         <source>Show only bullets that fit the caliber</source>
         <translation>Vis bare kuler som passer til kaliberet</translation>
     </message>
@@ -762,7 +773,37 @@ Brennhastighet %2, formfunksjon a0 %3, z1 %4, z2 %5. De erstatter den fysiske mo
         <translation>Hylsevolum med kule</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+42"/>
+        <source>Propellant charge</source>
+        <translation>Kruttmengde</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bullet weight</source>
+        <translation>Kulevekt</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bullet diameter</source>
+        <translation>Kulediameter</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Barrel length</source>
+        <translation>Løpslengde</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Propellant values</source>
+        <translation>Kruttverdier</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>&lt;b&gt;Invalid input:&lt;/b&gt; the simulation cannot run with this value: %1.</source>
+        <translation>&lt;b&gt;Ugyldig inndata:&lt;/b&gt; simuleringen kan ikke kjøres med denne verdien: %1.</translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>&lt;b&gt;Charge too high:&lt;/b&gt; the propellant charge does not fit into the case behind the bullet.</source>
         <translation>&lt;b&gt;For høy kruttmengde:&lt;/b&gt; kruttet får ikke plass i hylsen bak kulen.</translation>
     </message>
@@ -772,12 +813,12 @@ Brennhastighet %2, formfunksjon a0 %3, z1 %4, z2 %5. De erstatter den fysiske mo
         <translation>&lt;b&gt;Kulen sitter fast:&lt;/b&gt; gassen kan ikke drive kulen ut av løpet (for lite eller for langsomt krutt for denne kulen og dette løpet).</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-21"/>
         <source>&lt;b&gt;Invalid input:&lt;/b&gt; the simulation cannot run with these values.</source>
         <translation>&lt;b&gt;Ugyldig inndata:&lt;/b&gt; simuleringen kan ikke kjøres med disse verdiene.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+29"/>
         <source>Model: %1</source>
         <translation>Modell: %1</translation>
     </message>
@@ -980,7 +1021,7 @@ Brennhastighet %2, formfunksjon a0 %3, z1 %4, z2 %5. De erstatter den fysiske mo
     <message>
         <location line="-70"/>
         <location line="+355"/>
-        <location line="+430"/>
+        <location line="+431"/>
         <source>Open load</source>
         <translation>Åpne ladning</translation>
     </message>
@@ -1004,7 +1045,7 @@ Brennhastighet %2, formfunksjon a0 %3, z1 %4, z2 %5. De erstatter den fysiske mo
         <translation>Ladninger (*.csrload *.grtload);;ChamberSim Reloaded-ladninger (*.csrload);;Originale GRT-ladninger (*.grtload);;Alle filer (*)</translation>
     </message>
     <message>
-        <location line="-715"/>
+        <location line="-716"/>
         <source>&amp;Save</source>
         <translation>&amp;Lagre</translation>
     </message>
@@ -1012,7 +1053,7 @@ Brennhastighet %2, formfunksjon a0 %3, z1 %4, z2 %5. De erstatter den fysiske mo
         <location line="-93"/>
         <location line="+666"/>
         <location line="+7"/>
-        <location line="+37"/>
+        <location line="+38"/>
         <location line="+3"/>
         <location line="+17"/>
         <location line="+6"/>
@@ -1020,18 +1061,18 @@ Brennhastighet %2, formfunksjon a0 %3, z1 %4, z2 %5. De erstatter den fysiske mo
         <translation>Importer kuler</translation>
     </message>
     <message>
-        <location line="-735"/>
+        <location line="-736"/>
         <source>Add the bullets of a manufacturer&apos;s bullet file (*.%1) to your own records</source>
         <translation>Legg til kulene fra en produsents kulefil (*.%1) i dine egne poster</translation>
     </message>
     <message>
         <location line="+16"/>
-        <location line="+799"/>
+        <location line="+800"/>
         <source>New load</source>
         <translation>Ny ladning</translation>
     </message>
     <message>
-        <location line="-797"/>
+        <location line="-798"/>
         <source>Create a load from a caliber, a projectile and a propellant (%1)</source>
         <translation>Lag en ladning av et kaliber, et prosjektil og et krutt (%1)</translation>
     </message>
@@ -1263,14 +1304,14 @@ Brennhastighet %2, formfunksjon a0 %3, z1 %4, z2 %5. De erstatter den fysiske mo
     </message>
     <message>
         <location line="+40"/>
-        <location line="+396"/>
+        <location line="+397"/>
         <source>Cannot read %1:
 %2</source>
         <translation>Kan ikke lese %1:
 %2</translation>
     </message>
     <message>
-        <location line="-379"/>
+        <location line="-380"/>
         <source>Cannot open the database %1:
 %2</source>
         <translation>Kan ikke åpne databasen %1:
@@ -1410,6 +1451,11 @@ Eksportere den likevel?</translation>
     </message>
     <message>
         <location line="+2"/>
+        <source>They are added as not validated: only the project&apos;s own checks mark a bullet validated.</source>
+        <translation>De legges til som ikke validert: bare prosjektets egne kontroller markerer en kule som validert.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Source: %1</source>
         <translation>Kilde: %1</translation>
     </message>
@@ -4381,6 +4427,19 @@ trykk Δ</translation>
         <location line="+1"/>
         <source>.50 BMG</source>
         <translation>.50 BMG</translation>
+    </message>
+</context>
+<context>
+    <name>csr::reference</name>
+    <message>
+        <location filename="../src/core/reference.cpp" line="+56"/>
+        <source>not a reference run (a JSON object with &quot;points&quot; is expected)</source>
+        <translation>ikke en referansekjøring (et JSON-objekt med &quot;points&quot; forventes)</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>not a reference run (it has no &quot;points&quot;)</source>
+        <translation>ikke en referansekjøring (den har ingen &quot;points&quot;)</translation>
     </message>
 </context>
 <context>

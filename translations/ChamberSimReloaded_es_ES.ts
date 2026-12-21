@@ -128,8 +128,8 @@
         <translation>Sin datos de la recámara</translation>
     </message>
     <message>
-        <location line="+96"/>
-        <location line="+43"/>
+        <location line="+97"/>
+        <location line="+44"/>
         <source>Chamber length %1</source>
         <translation>Longitud de la recámara %1</translation>
     </message>
@@ -320,7 +320,17 @@
         <translation>Pmáx admisible</translation>
     </message>
     <message>
-        <location line="+194"/>
+        <location line="+66"/>
+        <source>Above 85 % of the maximum pressure</source>
+        <translation>Por encima del 85 % de la presión máxima</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>75–85 % of the maximum pressure</source>
+        <translation>75–85 % de la presión máxima</translation>
+    </message>
+    <message>
+        <location line="+127"/>
         <source>Time: %1 ms</source>
         <translation>Tiempo: %1 ms</translation>
     </message>
@@ -405,29 +415,29 @@
     <name>LoadView</name>
     <message>
         <location filename="../src/app/loadview.cpp" line="+306"/>
-        <location line="+1130"/>
+        <location line="+1173"/>
         <source>Maximum pressure</source>
         <translation>Presión máxima</translation>
     </message>
     <message>
-        <location line="-1122"/>
-        <location line="+1123"/>
+        <location line="-1165"/>
+        <location line="+1166"/>
         <source>Muzzle pressure</source>
         <translation>Presión en boca</translation>
     </message>
     <message>
-        <location line="-1130"/>
+        <location line="-1173"/>
         <source>Projectile energy</source>
         <translation>Energía del proyectil</translation>
     </message>
     <message>
         <location line="-1"/>
-        <location line="+1132"/>
+        <location line="+1175"/>
         <source>Muzzle velocity</source>
         <translation>Velocidad en boca</translation>
     </message>
     <message>
-        <location line="-1131"/>
+        <location line="-1174"/>
         <source>Barrel time (BT)</source>
         <translation>Tiempo en el cañón (BT)</translation>
     </message>
@@ -479,13 +489,13 @@
     </message>
     <message>
         <location line="+96"/>
-        <location line="+78"/>
+        <location line="+84"/>
         <location line="+807"/>
         <source>Charge</source>
         <translation>Carga</translation>
     </message>
     <message>
-        <location line="-885"/>
+        <location line="-891"/>
         <source>Max. pressure</source>
         <translation>Presión máx.</translation>
     </message>
@@ -500,7 +510,7 @@
         <translation>Energía</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+18"/>
         <source>Time axis</source>
         <translation>Eje de tiempo</translation>
     </message>
@@ -515,41 +525,41 @@
         <translation>Escalera de cargas: haga clic en una carga para seleccionar su curva</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+31"/>
         <source>Cartridge &amp;&amp; gun</source>
         <translation>Cartucho &amp;&amp; arma</translation>
     </message>
     <message>
-        <location line="-147"/>
-        <location line="+147"/>
+        <location line="-153"/>
+        <location line="+153"/>
         <location line="+229"/>
         <location line="+606"/>
         <source>Projectile</source>
         <translation>Proyectil</translation>
     </message>
     <message>
-        <location line="-981"/>
-        <location line="+146"/>
+        <location line="-987"/>
+        <location line="+152"/>
         <location line="+230"/>
         <location line="+606"/>
         <source>Propellant</source>
         <translation>Pólvora</translation>
     </message>
     <message>
-        <location line="-1046"/>
-        <location line="+211"/>
+        <location line="-1052"/>
+        <location line="+217"/>
         <source>Select Caliber</source>
         <translation>Seleccionar calibre</translation>
     </message>
     <message>
-        <location line="-211"/>
-        <location line="+211"/>
+        <location line="-217"/>
+        <location line="+217"/>
         <source>Select Projectile</source>
         <translation>Seleccionar proyectil</translation>
     </message>
     <message>
-        <location line="-211"/>
-        <location line="+211"/>
+        <location line="-217"/>
+        <location line="+217"/>
         <source>Select Propellant</source>
         <translation>Seleccionar pólvora</translation>
     </message>
@@ -612,11 +622,12 @@
     </message>
     <message>
         <location line="+493"/>
+        <location line="+46"/>
         <source>Case volume</source>
         <translation>Volumen de la vaina</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-45"/>
         <source>L3/CL</source>
         <translation>L3/LV</translation>
     </message>
@@ -641,7 +652,7 @@
         <translation>Poner también la longitud del cañón, la profundidad de asentamiento y la carga en los valores por defecto del nuevo calibre</translation>
     </message>
     <message>
-        <location line="-703"/>
+        <location line="-709"/>
         <source>%1 (C!)</source>
         <translation>%1 (C!)</translation>
     </message>
@@ -661,7 +672,7 @@
         <translation>Cañón</translation>
     </message>
     <message>
-        <location line="+491"/>
+        <location line="+497"/>
         <source>Show only bullets that fit the caliber</source>
         <translation>Mostrar solo proyectiles que encajen con el calibre</translation>
     </message>
@@ -762,7 +773,37 @@ Velocidad de combustión %2, función de forma a0 %3, z1 %4, z2 %5. Sustituyen l
         <translation>Volumen de la vaina con proyectil</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+42"/>
+        <source>Propellant charge</source>
+        <translation>Carga de pólvora</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bullet weight</source>
+        <translation>Peso de la bala</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bullet diameter</source>
+        <translation>Diámetro de la bala</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Barrel length</source>
+        <translation>Longitud del cañón</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Propellant values</source>
+        <translation>Valores de la pólvora</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>&lt;b&gt;Invalid input:&lt;/b&gt; the simulation cannot run with this value: %1.</source>
+        <translation>&lt;b&gt;Entrada no válida:&lt;/b&gt; la simulación no puede ejecutarse con este valor: %1.</translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>&lt;b&gt;Charge too high:&lt;/b&gt; the propellant charge does not fit into the case behind the bullet.</source>
         <translation>&lt;b&gt;Carga demasiado alta:&lt;/b&gt; la carga de pólvora no cabe en la vaina detrás del proyectil.</translation>
     </message>
@@ -772,12 +813,12 @@ Velocidad de combustión %2, función de forma a0 %3, z1 %4, z2 %5. Sustituyen l
         <translation>&lt;b&gt;Proyectil atascado:&lt;/b&gt; el gas no puede empujar el proyectil fuera del cañón (pólvora insuficiente o demasiado lenta para este proyectil y cañón).</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-21"/>
         <source>&lt;b&gt;Invalid input:&lt;/b&gt; the simulation cannot run with these values.</source>
         <translation>&lt;b&gt;Entrada no válida:&lt;/b&gt; la simulación no puede calcular con estos valores.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+29"/>
         <source>Model: %1</source>
         <translation>Modelo: %1</translation>
     </message>
@@ -980,7 +1021,7 @@ Velocidad de combustión %2, función de forma a0 %3, z1 %4, z2 %5. Sustituyen l
     <message>
         <location line="-70"/>
         <location line="+355"/>
-        <location line="+430"/>
+        <location line="+431"/>
         <source>Open load</source>
         <translation>Abrir carga</translation>
     </message>
@@ -1004,7 +1045,7 @@ Velocidad de combustión %2, función de forma a0 %3, z1 %4, z2 %5. Sustituyen l
         <translation>Cargas (*.csrload *.grtload);;Cargas de ChamberSim Reloaded (*.csrload);;Cargas originales de GRT (*.grtload);;Todos los archivos (*)</translation>
     </message>
     <message>
-        <location line="-715"/>
+        <location line="-716"/>
         <source>&amp;Save</source>
         <translation>&amp;Guardar</translation>
     </message>
@@ -1012,7 +1053,7 @@ Velocidad de combustión %2, función de forma a0 %3, z1 %4, z2 %5. Sustituyen l
         <location line="-93"/>
         <location line="+666"/>
         <location line="+7"/>
-        <location line="+37"/>
+        <location line="+38"/>
         <location line="+3"/>
         <location line="+17"/>
         <location line="+6"/>
@@ -1020,18 +1061,18 @@ Velocidad de combustión %2, función de forma a0 %3, z1 %4, z2 %5. Sustituyen l
         <translation>Importar proyectiles</translation>
     </message>
     <message>
-        <location line="-735"/>
+        <location line="-736"/>
         <source>Add the bullets of a manufacturer&apos;s bullet file (*.%1) to your own records</source>
         <translation>Añadir los proyectiles del archivo de un fabricante (*.%1) a sus propios registros</translation>
     </message>
     <message>
         <location line="+16"/>
-        <location line="+799"/>
+        <location line="+800"/>
         <source>New load</source>
         <translation>Nueva carga</translation>
     </message>
     <message>
-        <location line="-797"/>
+        <location line="-798"/>
         <source>Create a load from a caliber, a projectile and a propellant (%1)</source>
         <translation>Crear una carga a partir de un calibre, un proyectil y una pólvora (%1)</translation>
     </message>
@@ -1263,14 +1304,14 @@ Velocidad de combustión %2, función de forma a0 %3, z1 %4, z2 %5. Sustituyen l
     </message>
     <message>
         <location line="+40"/>
-        <location line="+396"/>
+        <location line="+397"/>
         <source>Cannot read %1:
 %2</source>
         <translation>No se puede leer %1:
 %2</translation>
     </message>
     <message>
-        <location line="-379"/>
+        <location line="-380"/>
         <source>Cannot open the database %1:
 %2</source>
         <translation>No se puede abrir la base de datos %1:
@@ -1410,6 +1451,11 @@ Export it anyway?</source>
     </message>
     <message>
         <location line="+2"/>
+        <source>They are added as not validated: only the project&apos;s own checks mark a bullet validated.</source>
+        <translation>Se añaden como no validadas: solo las comprobaciones del proyecto marcan una bala como validada.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Source: %1</source>
         <translation>Fuente: %1</translation>
     </message>
@@ -4381,6 +4427,19 @@ presión Δ</translation>
         <location line="+1"/>
         <source>.50 BMG</source>
         <translation>.50 BMG</translation>
+    </message>
+</context>
+<context>
+    <name>csr::reference</name>
+    <message>
+        <location filename="../src/core/reference.cpp" line="+56"/>
+        <source>not a reference run (a JSON object with &quot;points&quot; is expected)</source>
+        <translation>no es un cálculo de referencia (se espera un objeto JSON con &quot;points&quot;)</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>not a reference run (it has no &quot;points&quot;)</source>
+        <translation>no es un cálculo de referencia (no tiene &quot;points&quot;)</translation>
     </message>
 </context>
 <context>

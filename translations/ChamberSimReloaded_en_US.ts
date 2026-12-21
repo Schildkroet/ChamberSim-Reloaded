@@ -128,8 +128,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+96"/>
-        <location line="+43"/>
+        <location line="+97"/>
+        <location line="+44"/>
         <source>Chamber length %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -320,7 +320,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+194"/>
+        <location line="+66"/>
+        <source>Above 85 % of the maximum pressure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>75–85 % of the maximum pressure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+127"/>
         <source>Time: %1 ms</source>
         <translation type="unfinished"></translation>
     </message>
@@ -404,41 +414,41 @@
 <context>
     <name>LoadView</name>
     <message>
-        <location filename="../src/app/loadview.cpp" line="+690"/>
+        <location filename="../src/app/loadview.cpp" line="+696"/>
         <source>Gun</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-375"/>
-        <location line="+147"/>
+        <location line="-381"/>
+        <location line="+153"/>
         <location line="+229"/>
         <location line="+606"/>
         <source>Projectile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-981"/>
-        <location line="+146"/>
+        <location line="-987"/>
+        <location line="+152"/>
         <location line="+230"/>
         <location line="+606"/>
         <source>Propellant</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1046"/>
-        <location line="+211"/>
+        <location line="-1052"/>
+        <location line="+217"/>
         <source>Select Caliber</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-211"/>
-        <location line="+211"/>
+        <location line="-217"/>
+        <location line="+217"/>
         <source>Select Projectile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-211"/>
-        <location line="+211"/>
+        <location line="-217"/>
+        <location line="+217"/>
         <source>Select Propellant</source>
         <translation type="unfinished"></translation>
     </message>
@@ -454,30 +464,30 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+532"/>
+        <location line="+546"/>
         <source>&lt;b&gt;Invalid input:&lt;/b&gt; the simulation cannot run with these values.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1032"/>
-        <location line="+1130"/>
+        <location line="-1052"/>
+        <location line="+1173"/>
         <source>Maximum pressure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1122"/>
-        <location line="+1123"/>
+        <location line="-1165"/>
+        <location line="+1166"/>
         <source>Muzzle pressure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1131"/>
-        <location line="+1132"/>
+        <location line="-1174"/>
+        <location line="+1175"/>
         <source>Muzzle velocity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1131"/>
+        <location line="-1174"/>
         <source>Projectile energy</source>
         <translation type="unfinished"></translation>
     </message>
@@ -554,13 +564,13 @@
     </message>
     <message>
         <location line="+99"/>
-        <location line="+78"/>
+        <location line="+84"/>
         <location line="+807"/>
         <source>Charge</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-885"/>
+        <location line="-891"/>
         <source>Max. pressure</source>
         <translation type="unfinished"></translation>
     </message>
@@ -575,7 +585,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+18"/>
         <source>Time axis</source>
         <translation type="unfinished"></translation>
     </message>
@@ -590,7 +600,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+31"/>
         <source>Cartridge &amp;&amp; gun</source>
         <translation type="unfinished"></translation>
     </message>
@@ -734,11 +744,12 @@ Burn rate %2, form function a0 %3, z1 %4, z2 %5. They replace the scaled burn ra
     </message>
     <message>
         <location line="+121"/>
+        <location line="+46"/>
         <source>Case volume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-45"/>
         <source>L3/CL</source>
         <translation type="unfinished"></translation>
     </message>
@@ -763,7 +774,37 @@ Burn rate %2, form function a0 %3, z1 %4, z2 %5. They replace the scaled burn ra
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+42"/>
+        <source>Propellant charge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bullet weight</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bullet diameter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Barrel length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Propellant values</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>&lt;b&gt;Invalid input:&lt;/b&gt; the simulation cannot run with this value: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>&lt;b&gt;Charge too high:&lt;/b&gt; the propellant charge does not fit into the case behind the bullet.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -971,12 +1012,12 @@ Burn rate %2, form function a0 %3, z1 %4, z2 %5. They replace the scaled burn ra
     <message>
         <location line="-70"/>
         <location line="+355"/>
-        <location line="+430"/>
+        <location line="+431"/>
         <source>Open load</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-714"/>
+        <location line="-715"/>
         <source>&amp;Save</source>
         <translation type="unfinished"></translation>
     </message>
@@ -984,7 +1025,7 @@ Burn rate %2, form function a0 %3, z1 %4, z2 %5. They replace the scaled burn ra
         <location line="-93"/>
         <location line="+666"/>
         <location line="+7"/>
-        <location line="+37"/>
+        <location line="+38"/>
         <location line="+3"/>
         <location line="+17"/>
         <location line="+6"/>
@@ -992,18 +1033,18 @@ Burn rate %2, form function a0 %3, z1 %4, z2 %5. They replace the scaled burn ra
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-735"/>
+        <location line="-736"/>
         <source>Add the bullets of a manufacturer&apos;s bullet file (*.%1) to your own records</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+16"/>
-        <location line="+799"/>
+        <location line="+800"/>
         <source>New load</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-797"/>
+        <location line="-798"/>
         <source>Create a load from a caliber, a projectile and a propellant (%1)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1251,6 +1292,11 @@ Load files that use it keep their values.</source>
     </message>
     <message>
         <location line="+2"/>
+        <source>They are added as not validated: only the project&apos;s own checks mark a bullet validated.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Source: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1299,7 +1345,7 @@ Load files that use it keep their values.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-728"/>
+        <location line="-729"/>
         <source>Overlay &amp;reference result…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1375,12 +1421,12 @@ Load files that use it keep their values.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+804"/>
+        <location line="+805"/>
         <source>Loads (*.csrload *.grtload);;ChamberSim Reloaded loads (*.csrload);;Original GRT loads (*.grtload);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-547"/>
+        <location line="-548"/>
         <source>&amp;Help</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1391,13 +1437,13 @@ Load files that use it keep their values.</source>
     </message>
     <message>
         <location line="+112"/>
-        <location line="+396"/>
+        <location line="+397"/>
         <source>Cannot read %1:
 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-244"/>
+        <location line="-245"/>
         <source>Only your own records can be changed: make a copy</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1427,7 +1473,7 @@ Export it anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+77"/>
         <source>A bullet could not be stored, none were imported:
 %1</source>
         <translation type="unfinished"></translation>
@@ -4354,6 +4400,19 @@ pressure Δ</source>
     <message>
         <location line="+1"/>
         <source>.50 BMG</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>csr::reference</name>
+    <message>
+        <location filename="../src/core/reference.cpp" line="+56"/>
+        <source>not a reference run (a JSON object with &quot;points&quot; is expected)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>not a reference run (it has no &quot;points&quot;)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
