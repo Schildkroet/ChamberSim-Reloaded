@@ -40,12 +40,14 @@ class PhotoView;
 class PropertyPanel;
 class QComboBox;
 class QPushButton;
+class QScrollArea;
 class QTabBar;
 class ReportView;
 class QTableWidget;
 class ChargeView;
 class QTabWidget;
 class QFormLayout;
+class QBoxLayout;
 class QLabel;
 class VivacityChart;
 
@@ -122,7 +124,11 @@ signals:
     void modifiedChanged(bool modified);
     void undoStateChanged();
 
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
 private:
+    void arrangeResults();
     enum SectionId
     {
         Caliber,
@@ -218,6 +224,9 @@ private:
     std::array<QLabel *, 16> m_values{};  // the results: 4 cards, then 4 + 3 + 5 rows in three groups
     QLabel *m_comparison;
     VivacityChart *m_vivacity;
+    QBoxLayout *m_resultsTop{};  // the results next to the burn-rate chart, or above it when the room is too narrow
+    QLayout *m_resultsInfo{};
+    QScrollArea *m_resultsScroll{};
     CurveChart *m_chart;
     QComboBox *m_xAxis;
     QTabBar *m_ladderTabs;

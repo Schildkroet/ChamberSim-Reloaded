@@ -22,6 +22,7 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDateEdit>
+#include <QScrollArea>
 #include <QScrollBar>
 #include <QTextBrowser>
 #include <QSplitter>
@@ -83,6 +84,7 @@
 #include "database.h"
 #include "loadbuilder.h"
 #include "loadview.h"
+#include "vivacitychart.h"
 #include "physicalpowders.h"
 #include "recorddialog.h"
 #include "measurement.h"
@@ -194,6 +196,7 @@ private slots:
     void overpressureIsWarnedAbout();
     void fitToMeasurementsChangesThePowder();
     void measurementChargeNameFollowsTheCharge();
+    void burnRateChartStaysInsideTheResults();
     void originalDatabaseIsChosenInTheSettings();
     void burnRateTableSortsAndFilters();
     void unitConverterConvertsAllUnits();
@@ -2420,6 +2423,32 @@ void GuiTest::measurementSeriesAreEditedAndSaved()
 }
 
 // The Ignore check box keeps the shot but takes it out of the statistics; the remark column edits the shot's name.
+// The burn-rate chart moves below the results when there is no room beside them, so it is never cut off at the right edge.
+void GuiTest::burnRateChartStaysInsideTheResults()
+{
+    LoadView view;
+    QVERIFY(view.load(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload")));
+    view.showResultTab(0);
+    view.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&view));
+    auto *chart = view.findChild<VivacityChart *>();
+    QVERIFY(chart);
+    for (const int width : {1500, 1000, 800})
+    {
+        view.resize(width, 900);
+        QTest::qWait(300);
+        QWidget *area = chart->parentWidget();
+        while (area && !qobject_cast<QScrollArea *>(area->parentWidget())) area = area->parentWidget();
+        QVERIFY(area);
+        // either beside the results and inside the visible width, or below them at the left edge
+        const int left = chart->mapTo(area, QPoint(0, 0)).x();
+        const int right = left + chart->width();
+        const int visible = static_cast<QScrollArea *>(area->parentWidget())->viewport()->width();
+        QVERIFY2(right <= visible || left < 20,
+                 qPrintable(u"width %1: chart from %2 to %3, visible %4"_s.arg(width).arg(left).arg(right).arg(visible)));
+    }
+}
+
 // A charge named after its amount ("44.00 grain") is renamed when the amount changes; a name the user typed stays.
 void GuiTest::measurementChargeNameFollowsTheCharge()
 {

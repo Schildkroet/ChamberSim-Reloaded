@@ -425,6 +425,8 @@ LoadView::LoadView(QWidget *parent)
     auto *top = new QHBoxLayout;
     top->addLayout(infoCol, 1);
     top->addWidget(m_vivacity);
+    m_resultsTop = top;
+    m_resultsInfo = infoCol;
 
     m_xAxis->addItem(tr("Time axis"), static_cast<int>(CurveChart::XAxis::Time));
     m_xAxis->addItem(tr("Position axis"), static_cast<int>(CurveChart::XAxis::Position));
@@ -445,6 +447,10 @@ LoadView::LoadView(QWidget *parent)
     infoScroll->setWidgetResizable(true);
     infoScroll->setFrameShape(QFrame::NoFrame);
     infoScroll->setWidget(info);
+    // the burn-rate chart moves below the results when there is no room beside them
+    m_resultsScroll = infoScroll;
+    infoScroll->viewport()->installEventFilter(this);
+    info->installEventFilter(this);
     auto *chartArea = new QWidget;
     auto *cl = new QVBoxLayout(chartArea);
     cl->setContentsMargins(0, 0, 0, 0);
@@ -1314,6 +1320,28 @@ QString LoadView::headingHtml() const
 bool LoadView::overpressureShown() const
 {
     return !m_overpressure->isHidden();
+}
+
+bool LoadView::eventFilter(QObject *watched, QEvent *event)
+{
+    // re-checked when the visible width, the first display or the content (fonts, texts) changes
+    const QEvent::Type type = event->type();
+    if (m_resultsScroll && (type == QEvent::Resize || type == QEvent::Show || type == QEvent::LayoutRequest) &&
+        (watched == m_resultsScroll->viewport() || watched == m_resultsScroll->widget()))
+        QMetaObject::invokeMethod(this, &LoadView::arrangeResults, Qt::QueuedConnection);  // not inside the layout's own request
+    return QWidget::eventFilter(watched, event);
+}
+
+// The burn-rate chart sits beside the results when the visible width allows it, otherwise below them (never cut off).
+void LoadView::arrangeResults()
+{
+    if (!m_resultsScroll) return;
+    const int needed = m_resultsInfo->minimumSize().width() + m_resultsTop->spacing() +
+                       std::max(m_vivacity->minimumWidth(), m_vivacity->minimumSizeHint().width()) + 24;
+    const auto direction = m_resultsScroll->viewport()->width() >= needed ? QBoxLayout::LeftToRight : QBoxLayout::TopToBottom;
+    if (m_resultsTop->direction() == direction) return;
+    m_resultsTop->setDirection(direction);
+    m_resultsTop->invalidate();
 }
 
 // The "Invalid input" message names the box (as on screen) when the solver found one.

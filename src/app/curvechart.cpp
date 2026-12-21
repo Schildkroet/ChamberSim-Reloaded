@@ -160,9 +160,9 @@ CurveChart::CurveChart(QWidget *parent)
         m_markers.push_back(m);
     }
     connect(chart, &QChart::plotAreaChanged, this, [this] { updateMarkerLabels(); });
-    // decoration series stay out of the legend
-    for (QAbstractSeries *s : {static_cast<QAbstractSeries *>(m_bandRed), static_cast<QAbstractSeries *>(m_bandBlue)})
-        for (QLegendMarker *lm : chart->legend()->markers(s)) lm->setVisible(false);
+    // the warning bands are in the legend (while the maximum pressure is known, see update); the marker lines are not
+    m_bandRed->setName(tr("Above 85 % of the maximum pressure"));
+    m_bandBlue->setName(tr("75–85 % of the maximum pressure"));
     for (const Marker &m : m_markers)
         for (QLegendMarker *lm : chart->legend()->markers(m.line)) lm->setVisible(false);
 
@@ -535,6 +535,8 @@ void CurveChart::rebuild()
     hline(m_blueHi, 0.85 * permitted, bands);
     hline(m_permittedLine, permitted, bands);
     for (QLegendMarker *lm : chart()->legend()->markers(m_permittedLine)) lm->setVisible(bands);
+    for (QAreaSeries *b : {m_bandRed, m_bandBlue})
+        for (QLegendMarker *lm : chart()->legend()->markers(b)) lm->setVisible(bands);
 
     // markers
     const bool ok = m_result.ok() && !pts.empty();
