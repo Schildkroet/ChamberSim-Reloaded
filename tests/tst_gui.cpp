@@ -134,6 +134,7 @@ private slots:
     void tableBrowserFiltersAndSelects();
     void rowFilterRestrictsTheTable();
     void newLoadDialogBuildsARunnableLoad();
+    void newLoadDialogFiltersBulletsOfCaliberWithoutGrooveDiameter();
     void newLoadDialogNeedsAllThreeRecords();
     void codedFieldsShowReadableText();
     void shotshellPartsAreChoices();
@@ -476,6 +477,26 @@ void GuiTest::rowFilterRestrictsTheTable()
     QVERIFY(!b.selectId(4542));  // no longer listed
     b.setRowFilter({});
     QVERIFY(b.selectId(4542));
+}
+
+// A caliber record without a groove diameter (c_Z; 58 project records have none, e.g. .22 Nosler): the bullet list is narrowed by
+// its bullet diameter G1 instead, so an 8 mm bullet is not listed for a 5.7 mm caliber
+void GuiTest::newLoadDialogFiltersBulletsOfCaliberWithoutGrooveDiameter()
+{
+    const int base = idOf(m_db, csr::Table::Caliber, u"cipname = '8 x 57 IS'"_s);
+    const int bullet8 = idOf(m_db, csr::Table::Projectile, u"mname = 'Sellier-Bellot' AND pname = 'FMJ-BT 2910'"_s);
+    const int pro = idOf(m_db, csr::Table::Propellant, u"mname = 'Vihtavuori' AND pname = 'N150' AND lotid = '2021-11-13'"_s);
+    QVERIFY(base > 0 && bullet8 > 0 && pro > 0);
+    QVariantMap rec = *m_db.record(csr::Table::Caliber, base);
+    rec.insert(u"cipname"_s, u"Test 5.7 without c_Z"_s);
+    rec.insert(u"c_Z"_s, 0.0);
+    rec.insert(u"G1"_s, 5.69);
+    const auto cal = m_db.insert(csr::Table::Caliber, rec);
+    QVERIFY(cal.has_value());
+
+    NewLoadDialog dlg(m_db);
+    QVERIFY(!dlg.select(*cal, bullet8, pro));  // the 8 mm bullet is not in the list
+    QVERIFY(m_db.remove(csr::Table::Caliber, *cal));
 }
 
 void GuiTest::newLoadDialogBuildsARunnableLoad()

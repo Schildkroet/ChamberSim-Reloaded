@@ -201,7 +201,9 @@ void NewLoadDialog::onSelectionChanged()
     // narrow the bullet list to the caliber's groove diameter
     if (m_caliber && m_matchDiameter->isChecked())
     {
-        const double z = m_caliber->value(QStringLiteral("c_Z")).toDouble();
+        // groove diameter; records without one (58 of them) give the bullet diameter G1 instead
+        double z = m_caliber->value(QStringLiteral("c_Z")).toDouble();
+        if (z <= 0) z = m_caliber->value(QStringLiteral("G1")).toDouble();
         m_browsers[1]->setRowFilter(z > 0 ? QStringLiteral("ABS(gdia - %1) < 0.25").arg(z) : QString());
     }
     else
