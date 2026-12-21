@@ -193,6 +193,7 @@ private slots:
     void newLoadDialogKeepsEditsOfTheSecondStep();
     void overpressureIsWarnedAbout();
     void fitToMeasurementsChangesThePowder();
+    void measurementChargeNameFollowsTheCharge();
     void originalDatabaseIsChosenInTheSettings();
     void burnRateTableSortsAndFilters();
     void unitConverterConvertsAllUnits();
@@ -2419,6 +2420,26 @@ void GuiTest::measurementSeriesAreEditedAndSaved()
 }
 
 // The Ignore check box keeps the shot but takes it out of the statistics; the remark column edits the shot's name.
+// A charge named after its amount ("44.00 grain") is renamed when the amount changes; a name the user typed stays.
+void GuiTest::measurementChargeNameFollowsTheCharge()
+{
+    UnitPreferences::instance().setSystem(csr::units::System::Metric);
+    LoadView view;
+    QVERIFY(view.load(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload")));
+    MeasurementView *m = view.measurements();
+    m->addCharge();
+    m->addCharge();
+    auto *charges = m->findChild<QTableWidget *>(u"charges"_s);
+    QVERIFY(charges);
+    charges->item(1, 0)->setText(u"my name"_s);
+    const QString before = charges->item(0, 0)->text();
+    charges->item(0, 1)->setText(u"2.5"_s);
+    QVERIFY(charges->item(0, 0)->text() != before);
+    QVERIFY(charges->item(0, 0)->text().startsWith(u"2.5"_s));
+    charges->item(1, 1)->setText(u"2.6"_s);
+    QCOMPARE(charges->item(1, 0)->text(), u"my name"_s);
+}
+
 void GuiTest::measurementShotsAreIgnoredAndRemarked()
 {
     UnitPreferences::instance().setSystem(csr::units::System::Metric);

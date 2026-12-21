@@ -274,7 +274,8 @@ void ChamberView::paintEvent(QPaintEvent *)
         const QRectF legend(all.left(), drawArea.bottom() + 8, all.width(), legendHeight);
         p.drawText(legend.topLeft() + QPointF(0, QFontMetricsF(bold).ascent()), u"A"_s);
         p.setFont(f);
-        p.drawText(QRectF(legend.left() + 14, legend.top(), legend.width() - 14, legend.height()), Qt::AlignLeft | Qt::AlignTop,
+        const double gap = QFontMetricsF(bold).horizontalAdvance(u'A') + 6.0;  // the letter's own width, not a fixed 14 px
+        p.drawText(QRectF(legend.left() + gap, legend.top(), legend.width() - gap, legend.height()), Qt::AlignLeft | Qt::AlignTop,
                    tr("Chamber length %1").arg(csr::units::format(m_dims.value(u"c_L3"_s), u) + u' ' + QString::fromUtf8(u.symbol)));
     }
 }
@@ -316,10 +317,11 @@ void ChamberView::drawTable(QPainter &p, const QRectF &area) const
         p.setFont(bold);
         p.drawText(QPointF(area.left(), y + fm.ascent()), u"A"_s);
         p.setFont(f);
+        const double gap = QFontMetricsF(bold).horizontalAdvance(u'A') + 6.0;
         p.drawText(
-            QRectF(area.left() + 14, y, area.width() - 14, lineH), Qt::AlignLeft | Qt::AlignVCenter,
+            QRectF(area.left() + gap, y, area.width() - gap, lineH), Qt::AlignLeft | Qt::AlignVCenter,
             fm.elidedText(tr("Chamber length %1").arg(csr::units::format(m_dims.value(u"c_L3"_s), u) + u' ' + QString::fromUtf8(u.symbol)),
-                          Qt::ElideRight, static_cast<int>(area.width() - 14)));
+                          Qt::ElideRight, static_cast<int>(area.width() - gap)));
         y += lineH + 4;
         p.setPen(palette().color(QPalette::PlaceholderText));
         p.drawLine(QPointF(area.left(), y), QPointF(area.right(), y));

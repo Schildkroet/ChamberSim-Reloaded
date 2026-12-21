@@ -765,7 +765,18 @@ void MeasurementView::onChargeChanged(int row, int column)
     else if (column == Charge)
     {
         const auto g = csr::units::parseToBase(text, unitOf(Quantity::BulletMass));
-        if (g && *g > 0.0) c.setCharge_g(*g);
+        if (g && *g > 0.0)
+        {
+            // a name still made from the old charge ("44.00 grain") follows the new one; a name the user typed stays
+            const bool automatic = c.name == chargeName(c.charge_g());
+            c.setCharge_g(*g);
+            if (automatic)
+            {
+                c.name = chargeName(c.charge_g());
+                const QSignalBlocker block(m_charges);
+                m_charges->item(row, Name)->setText(c.name);
+            }
+        }
     }
     else
     {

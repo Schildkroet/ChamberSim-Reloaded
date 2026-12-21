@@ -1,6 +1,6 @@
 ![logo](images/logo.png)
 
-# ChamberSim - Reloded
+# ChamberSim - Reloaded
 **Interior ballistics for handloaders**
 
 > [!WARNING]

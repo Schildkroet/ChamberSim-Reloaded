@@ -805,6 +805,7 @@ int MainWindow::importBullets(const QString &path)
     QString text = tr("%n bullet(s) can be added", nullptr, static_cast<int>(fresh.size()));
     if (!bullets.manufacturer.isEmpty()) text += tr(" (manufacturer: %1)").arg(bullets.manufacturer);
     text += u'.';
+    if (!fresh.empty()) text += u"\n"_s + tr("They are added as not validated: only the project's own checks mark a bullet validated.");
     if (!bullets.source.isEmpty()) text += u"\n"_s + tr("Source: %1").arg(bullets.source);
     if (known > 0) text += u"\n"_s + tr("%n bullet(s) are already in the database and are left out.", nullptr, known);
     if (!bullets.errors.isEmpty())
