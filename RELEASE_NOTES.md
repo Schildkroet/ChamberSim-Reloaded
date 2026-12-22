@@ -7,6 +7,9 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
 
 ### Added and changed
 
+- **Powder search** (*Tools > Powder search…*). Simulates the current load with every powder of the database and lists the largest charge
+  of each that stays within your maximum pressure and load ratio, or that gives the muzzle velocity you want. The powder you pick goes
+  into the load with its charge.
 - **More chronograph files.** *Import chronograph file…* also reads Athlon Rangecraft (`.xlsx`), Caldwell, ProChrono and FX Connect
   (CSV) files, and velocity and peak pressure from PressureTrace II (`.ptc`) and GRTrace (`.grtrace`) files. A GRTrace file also
   brings its powder charges.

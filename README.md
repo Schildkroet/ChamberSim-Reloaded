@@ -45,6 +45,8 @@ your own responsibility.
 - ⏱️ Measurements tab: chronograph velocity and pressure per charge with statistics (mean, SD, ES), compared with the
   simulation in a table and a chart over the charge; several measurement series per load; import of Garmin Xero,
   MagnetoSpeed, Labradar, Athlon Rangecraft, Caldwell, ProChrono, FX Chronograph, PressureTrace II and GRTrace files; stored in the load file like the original does
+- 🔎 **Powder search**: the largest charge of every powder in the database that keeps the load within a pressure, velocity and load
+  ratio you choose
 - 🎛️ **Fit to measurements**: changes the powder's model values (Ba, a0, z1, z2) until the simulation agrees with
   your chronograph (and pressure) data, and saves the result as your own propellant
 - 📷 Photos of the powder (overview and detail, with a scale bar) from the database; you can add your own photos to

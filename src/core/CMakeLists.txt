@@ -42,6 +42,8 @@ add_library(csrcore STATIC
     projectdata.cpp
     burnfactors.h
     burnfactors.cpp
+    powdersearch.h
+    powdersearch.cpp
     powderfit.h
     powderfit.cpp
     fieldnames.h

@@ -223,18 +223,18 @@
 <context>
     <name>ChronographImportDialog</name>
     <message>
-        <location filename="../src/app/chronographimportdialog.cpp" line="+71"/>
+        <location filename="../src/app/chronographimportdialog.cpp" line="+74"/>
         <source>Import chronograph file</source>
         <translation>Importera kronograffil</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+30"/>
+        <location line="+3"/>
+        <location line="+32"/>
         <source>Import</source>
         <translation>Importera</translation>
     </message>
     <message>
-        <location line="-30"/>
+        <location line="-32"/>
         <source>Series</source>
         <translation>Serie</translation>
     </message>
@@ -244,7 +244,7 @@
         <translation>Skott</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+0"/>
         <source>Velocity [%1]</source>
         <translation>Hastighet [%1]</translation>
     </message>
@@ -259,12 +259,22 @@
         <translation>Krutmängd [%1]</translation>
     </message>
     <message>
+        <location line="+0"/>
+        <source>Pressure [%1]</source>
+        <translation>Tryck [%1]</translation>
+    </message>
+    <message>
         <location line="+1"/>
-        <source>The powder charge of this series (the file does not contain it)</source>
-        <translation>Krutmängden för den här serien (filen innehåller den inte)</translation>
+        <source>The powder charge of this series (most files do not contain it)</source>
+        <translation>Krutmängden för den här serien (de flesta filer innehåller den inte)</translation>
+    </message>
+    <message>
+        <location line="+43"/>
+        <source>The file does not name the velocity unit. It is:</source>
+        <translation>Filen anger inte hastighetens enhet. Den är:</translation>
     </message>
     <message numerus="yes">
-        <location line="+23"/>
+        <location line="-17"/>
         <source>%1 file with %n series. Every ticked series becomes a charge with its shots.</source>
         <translation>
             <numerusform>%1-fil med %n serie. Varje markerad serie blir en krutmängd med sina skott.</numerusform>
@@ -427,30 +437,30 @@
 <context>
     <name>LoadView</name>
     <message>
-        <location filename="../src/app/loadview.cpp" line="+285"/>
-        <location line="+1179"/>
+        <location filename="../src/app/loadview.cpp" line="+288"/>
+        <location line="+1233"/>
         <source>Maximum pressure</source>
         <translation>Maxtryck</translation>
     </message>
     <message>
-        <location line="-1172"/>
-        <location line="+1173"/>
+        <location line="-1226"/>
+        <location line="+1227"/>
         <source>Muzzle pressure</source>
         <translation>Mynningstryck</translation>
     </message>
     <message>
-        <location line="-1180"/>
+        <location line="-1234"/>
         <source>Projectile energy</source>
         <translation>Kulans energi</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+1181"/>
+        <location line="+1235"/>
         <source>Muzzle velocity</source>
         <translation>Utgångshastighet</translation>
     </message>
     <message>
-        <location line="-1181"/>
+        <location line="-1235"/>
         <source>Barrel time (BT)</source>
         <translation>Tid i pipan (BT)</translation>
     </message>
@@ -481,12 +491,12 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+96"/>
+        <location line="+101"/>
         <source>Load ratio</source>
         <translation>Fyllnadsgrad</translation>
     </message>
     <message>
-        <location line="-96"/>
+        <location line="-101"/>
         <source>Burnt propellant</source>
         <translation>Förbränt krut</translation>
     </message>
@@ -501,14 +511,14 @@
         <translation>Värme-/friktionsförlust</translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+101"/>
         <location line="+84"/>
-        <location line="+814"/>
+        <location line="+862"/>
         <source>Charge</source>
         <translation>Krutmängd</translation>
     </message>
     <message>
-        <location line="-898"/>
+        <location line="-946"/>
         <source>Max. pressure</source>
         <translation>Max. tryck</translation>
     </message>
@@ -543,47 +553,47 @@
         <translation>Patron &amp;&amp; vapen</translation>
     </message>
     <message>
-        <location line="-153"/>
-        <location line="+153"/>
-        <location line="+230"/>
-        <location line="+612"/>
+        <location line="-158"/>
+        <location line="+158"/>
+        <location line="+232"/>
+        <location line="+658"/>
         <source>Projectile</source>
         <translation>Projektil</translation>
     </message>
     <message>
-        <location line="-994"/>
-        <location line="+152"/>
-        <location line="+231"/>
-        <location line="+612"/>
+        <location line="-1047"/>
+        <location line="+157"/>
+        <location line="+233"/>
+        <location line="+658"/>
         <source>Propellant</source>
         <translation>Krut</translation>
     </message>
     <message>
-        <location line="-1053"/>
-        <location line="+211"/>
+        <location line="-1108"/>
+        <location line="+218"/>
         <source>Select Caliber</source>
         <translation>Välj kaliber</translation>
     </message>
     <message>
-        <location line="-211"/>
-        <location line="+211"/>
+        <location line="-218"/>
+        <location line="+218"/>
         <source>Select Projectile</source>
         <translation>Välj projektil</translation>
     </message>
     <message>
-        <location line="-211"/>
-        <location line="+211"/>
+        <location line="-218"/>
+        <location line="+218"/>
         <source>Select Propellant</source>
         <translation>Välj krut</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location line="+250"/>
+        <location line="+252"/>
         <source>No database available</source>
         <translation>Ingen databas tillgänglig</translation>
     </message>
     <message>
-        <location line="-228"/>
+        <location line="-230"/>
         <source>Cartridge</source>
         <translation>Patron</translation>
     </message>
@@ -604,17 +614,17 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+700"/>
+        <location line="+748"/>
         <source>Measurements</source>
         <translation>Mätningar</translation>
     </message>
     <message>
-        <location line="-699"/>
+        <location line="-747"/>
         <source>Report</source>
         <translation>Rapport</translation>
     </message>
     <message>
-        <location line="+176"/>
+        <location line="+178"/>
         <source>Caliber / cartridge</source>
         <translation>Kaliber / patron</translation>
     </message>
@@ -634,7 +644,7 @@
         <translation>Återställ sättdjupet (maximal patronlängd)</translation>
     </message>
     <message>
-        <location line="+493"/>
+        <location line="+539"/>
         <location line="+46"/>
         <source>Case volume</source>
         <translation>Hylsvolym</translation>
@@ -660,17 +670,17 @@
         <translation>Projektillängd</translation>
     </message>
     <message>
-        <location line="-503"/>
+        <location line="-549"/>
         <source>Also set barrel length, seating depth and charge to the defaults of the new caliber</source>
         <translation>Sätt även pipans längd, sättdjup och krutmängd till den nya kaliberns standardvärden</translation>
     </message>
     <message>
-        <location line="-693"/>
+        <location line="-702"/>
         <source>%1 (C!)</source>
         <translation>%1 (C!)</translation>
     </message>
     <message>
-        <location line="+194"/>
+        <location line="+196"/>
         <source>Bullet lead time (BLT)</source>
         <translation>Kulans förledstid (BLT)</translation>
     </message>
@@ -685,7 +695,7 @@
         <translation>Pipa</translation>
     </message>
     <message>
-        <location line="+504"/>
+        <location line="+511"/>
         <source>Show only bullets that fit the caliber</source>
         <translation>Visa bara kulor som passar kalibern</translation>
     </message>
@@ -701,16 +711,17 @@
     </message>
     <message>
         <location line="+0"/>
+        <location line="+156"/>
         <source>The record could not be read from the database.</source>
         <translation>Posten kunde inte läsas från databasen.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-151"/>
         <source>Edit value</source>
         <translation>Ändra värde</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+115"/>
         <location line="+18"/>
         <source>Fit to measurements</source>
         <translation>Anpassa till mätningarna</translation>
@@ -726,12 +737,34 @@
         <translation> (anpassad)</translation>
     </message>
     <message>
-        <location line="+56"/>
+        <location line="+19"/>
+        <location line="+6"/>
+        <location line="+9"/>
+        <source>Powder search</source>
+        <translation>Krutsökning</translation>
+    </message>
+    <message>
+        <location line="-15"/>
+        <source>The powder search is not available for shotshells.</source>
+        <translation>Krutsökningen finns inte för hagelpatroner.</translation>
+    </message>
+    <message>
+        <location line="+67"/>
         <source>&lt;b&gt;Powder values differ from the database.&lt;/b&gt; The load uses its own values of %1. &lt;a href=&quot;powder&quot;&gt;Use the database values…&lt;/a&gt;</source>
         <translation>&lt;b&gt;Krutvärdena skiljer sig från databasen.&lt;/b&gt; Laddningen använder egna värden för %1. &lt;a href=&quot;powder&quot;&gt;Använd databasens värden…&lt;/a&gt;</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+12"/>
+        <source>&lt;b&gt;Gas leakage is not simulated.&lt;/b&gt; This load has openings in the barrel (gas leakage), which this program ignores: the results differ from Gordon&apos;s Reloading Tool. The data stays in the file.</source>
+        <translation>&lt;b&gt;Gasläckage simuleras inte.&lt;/b&gt; Den här laddningen har öppningar i pipan (gasläckage) som programmet bortser från: resultaten skiljer sig från Gordon&apos;s Reloading Tool. Uppgifterna finns kvar i filen.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>&lt;b&gt;Custom ladder steps are not used.&lt;/b&gt; This load has its own charge difference for each ladder step; this program uses the same charge step for all of them, so the charges can differ from Gordon&apos;s Reloading Tool. The custom steps stay in the file until you change the charge step.</source>
+        <translation>&lt;b&gt;Egna steg i laddningsstegen används inte.&lt;/b&gt; Den här laddningen har en egen skillnad i krutmängd för varje steg; programmet använder samma för alla, så krutmängderna kan skilja sig från Gordon&apos;s Reloading Tool. De egna stegen finns kvar i filen tills du ändrar skillnaden i krutmängd.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
         <location line="+6"/>
         <source>Powder values</source>
         <translation>Krutvärden</translation>
@@ -806,7 +839,7 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
         <translation>&lt;b&gt;Ogiltig inmatning:&lt;/b&gt; simuleringen kan inte köras med det här värdet: %1.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>&lt;b&gt;Charge too high:&lt;/b&gt; the propellant charge does not fit into the case behind the bullet.</source>
         <translation>&lt;b&gt;För hög krutmängd:&lt;/b&gt; krutet får inte plats i hylsan bakom kulan.</translation>
     </message>
@@ -816,12 +849,12 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
         <translation>&lt;b&gt;Kulan fastnar:&lt;/b&gt; gasen kan inte driva ut kulan ur pipan (för lite eller för långsamt krut för den här kulan och pipan).</translation>
     </message>
     <message>
-        <location line="-21"/>
+        <location line="-22"/>
         <source>&lt;b&gt;Invalid input:&lt;/b&gt; the simulation cannot run with these values.</source>
         <translation>&lt;b&gt;Ogiltig inmatning:&lt;/b&gt; simuleringen kan inte köras med dessa värden.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Model: %1</source>
         <translation>Modell: %1</translation>
     </message>
@@ -938,12 +971,12 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
     <name>MainWindow</name>
     <message>
         <location filename="../src/app/mainwindow.ui" line="+14"/>
-        <location filename="../src/app/mainwindow.cpp" line="+418"/>
+        <location filename="../src/app/mainwindow.cpp" line="+429"/>
         <source>ChamberSim Reloaded</source>
         <translation>ChamberSim Reloaded</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="-329"/>
+        <location filename="../src/app/mainwindow.cpp" line="-337"/>
         <source>Calibers</source>
         <translation>Kalibrar</translation>
     </message>
@@ -999,7 +1032,7 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
     </message>
     <message>
         <location line="+41"/>
-        <location line="+339"/>
+        <location line="+400"/>
         <location line="+179"/>
         <location line="+14"/>
         <location line="+26"/>
@@ -1007,7 +1040,7 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
         <translation>Databas</translation>
     </message>
     <message>
-        <location line="-519"/>
+        <location line="-577"/>
         <source>&amp;File</source>
         <translation>&amp;Arkiv</translation>
     </message>
@@ -1022,9 +1055,9 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
         <translation>Ö&amp;ppna laddning…</translation>
     </message>
     <message>
-        <location line="-70"/>
-        <location line="+345"/>
-        <location line="+433"/>
+        <location line="-73"/>
+        <location line="+353"/>
+        <location line="+486"/>
         <source>Open load</source>
         <translation>Öppna laddning</translation>
     </message>
@@ -1048,13 +1081,13 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
         <translation>Laddningar (*.csrload *.grtload);;ChamberSim Reloaded-laddningar (*.csrload);;Original-GRT-laddningar (*.grtload);;Alla filer (*)</translation>
     </message>
     <message>
-        <location line="-708"/>
+        <location line="-766"/>
         <source>&amp;Save</source>
         <translation>&amp;Spara</translation>
     </message>
     <message>
-        <location line="-93"/>
-        <location line="+658"/>
+        <location line="-96"/>
+        <location line="+719"/>
         <location line="+7"/>
         <location line="+38"/>
         <location line="+3"/>
@@ -1064,18 +1097,18 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
         <translation>Importera kulor</translation>
     </message>
     <message>
-        <location line="-728"/>
+        <location line="-789"/>
         <source>Add the bullets of a manufacturer&apos;s bullet file (*.%1) to your own records</source>
         <translation>Lägg till kulorna från en tillverkares kulfil (*.%1) i dina egna poster</translation>
     </message>
     <message>
         <location line="+16"/>
-        <location line="+792"/>
+        <location line="+853"/>
         <source>New load</source>
         <translation>Ny laddning</translation>
     </message>
     <message>
-        <location line="-790"/>
+        <location line="-851"/>
         <source>Create a load from a caliber, a projectile and a propellant (%1)</source>
         <translation>Skapa en laddning av en kaliber, en projektil och ett krut (%1)</translation>
     </message>
@@ -1085,7 +1118,7 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
         <translation>Öppna en laddningsfil (%1)</translation>
     </message>
     <message>
-        <location line="+69"/>
+        <location line="+72"/>
         <source>Save &amp;as…</source>
         <translation>Spara so&amp;m…</translation>
     </message>
@@ -1110,12 +1143,12 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
         <translation>Exportera rapport som P&amp;DF…</translation>
     </message>
     <message>
-        <location line="+509"/>
+        <location line="+567"/>
         <source>Cannot write %1</source>
         <translation>Kan inte skriva %1</translation>
     </message>
     <message>
-        <location line="-502"/>
+        <location line="-560"/>
         <source>Overlay &amp;reference result…</source>
         <translation>Lägg över &amp;referensresultat…</translation>
     </message>
@@ -1151,18 +1184,18 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
     </message>
     <message>
         <location line="+1"/>
-        <location line="+159"/>
+        <location line="+164"/>
         <source>&amp;Undo</source>
         <translation>&amp;Ångra</translation>
     </message>
     <message>
-        <location line="-153"/>
-        <location line="+158"/>
+        <location line="-158"/>
+        <location line="+163"/>
         <source>&amp;Redo</source>
         <translation>&amp;Gör om</translation>
     </message>
     <message>
-        <location line="-150"/>
+        <location line="-155"/>
         <source>&amp;View</source>
         <translation>&amp;Visa</translation>
     </message>
@@ -1244,6 +1277,11 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
     </message>
     <message>
         <location line="+7"/>
+        <source>&amp;Powder search…</source>
+        <translation>&amp;Krutsökning…</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>&amp;Unit converter…</source>
         <translation>&amp;Enhetsomvandlare…</translation>
     </message>
@@ -1295,7 +1333,7 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
     </message>
     <message>
         <location line="+42"/>
-        <location line="+399"/>
+        <location line="+452"/>
         <source>Cannot read %1:
 %2</source>
         <translation>Kan inte läsa %1:
@@ -1682,13 +1720,13 @@ Exportera den ändå?</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+574"/>
+        <location line="+576"/>
         <location line="+12"/>
         <source>Import chronograph file</source>
         <translation>Importera kronograffil</translation>
     </message>
     <message>
-        <location line="-585"/>
+        <location line="-587"/>
         <source>Fit to measurements</source>
         <translation>Anpassa till mätningarna</translation>
     </message>
@@ -1776,11 +1814,11 @@ Exportera den ändå?</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>Read the shots of a Garmin Xero (FIT, CSV or Excel), MagnetoSpeed or Labradar file (Labradar: the &quot;Report.csv&quot; of a series)</source>
-        <translation>Läser skotten från en Garmin Xero- (FIT, CSV eller Excel), MagnetoSpeed- eller Labradar-fil (Labradar: ”Report.csv” för en serie)</translation>
+        <source>Read the shots of a file from a Garmin Xero (FIT, CSV or Excel), MagnetoSpeed, Labradar (the &quot;Report.csv&quot; of a series), Athlon Rangecraft (Excel), Caldwell, ProChrono or FX Chronograph (CSV), PressureTrace II (.ptc) or GRTrace (.grtrace)</source>
+        <translation>Läser skotten från en fil från Garmin Xero (FIT, CSV eller Excel), MagnetoSpeed, Labradar (”Report.csv” för en serie), Athlon Rangecraft (Excel), Caldwell, ProChrono eller FX Chronograph (CSV), PressureTrace II (.ptc) eller GRTrace (.grtrace)</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+17"/>
         <source>Note (rifle, chronograph, conditions, …)</source>
         <translation>Anteckning (vapen, kronograf, förhållanden, …)</translation>
     </message>
@@ -1962,9 +2000,9 @@ Exportera den ändå?</translation>
         <translation>&lt;b&gt;Skott&lt;/b&gt; – välj en krutmängd</translation>
     </message>
     <message>
-        <location line="+153"/>
-        <source>Chronograph files (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX);;All files (*)</source>
-        <translation>Kronograffiler (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX);;Alla filer (*)</translation>
+        <location line="+154"/>
+        <source>Chronograph and pressure files (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX *.ptc *.PTC *.grtrace);;All files (*)</source>
+        <translation>Kronograf- och tryckfiler (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX *.ptc *.PTC *.grtrace);;Alla filer (*)</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -2291,6 +2329,165 @@ tryck Δ</translation>
     </message>
 </context>
 <context>
+    <name>PowderSearchDialog</name>
+    <message>
+        <location filename="../src/app/powdersearchdialog.cpp" line="+124"/>
+        <source>Muzzle velocity:</source>
+        <translation>Utgångshastighet:</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Only powders with a similar burn rate:</source>
+        <translation>Endast krut med liknande förbränning:</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+187"/>
+        <source>Search</source>
+        <translation>Sök</translation>
+    </message>
+    <message>
+        <location line="-186"/>
+        <source>Use in this load</source>
+        <translation>Använd i den här laddningen</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Powder search</source>
+        <translation>Krutsökning</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>At most the permitted pressure of the cartridge, %1 %2</source>
+        <translation>Högst patronens tillåtna tryck, %1 %2</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Lists the charge that gives this velocity; powders that cannot reach it are left out</source>
+        <translation>Visar den krutmängd som ger denna hastighet; krut som inte kan nå den utelämnas</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Compares the combined burn factor (Brp) with the one of the load&apos;s powder</source>
+        <translation>Jämför den kombinerade förbränningsfaktorn (Brp) med den för laddningens krut</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Maximum pressure:</source>
+        <translation>Maxtryck:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Load ratio from:</source>
+        <translation>Fyllnadsgrad från:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>to:</source>
+        <translation>till:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Burnt at the muzzle, at least:</source>
+        <translation>Förbränt vid mynningen, minst:</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Powder</source>
+        <translation>Krut</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Charge</source>
+        <translation>Krutmängd</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Load ratio [%]</source>
+        <translation>Fyllnadsgrad [%]</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+124"/>
+        <source>Pressure</source>
+        <translation>Tryck</translation>
+    </message>
+    <message>
+        <location line="-124"/>
+        <location line="+125"/>
+        <source>Velocity</source>
+        <translation>Hastighet</translation>
+    </message>
+    <message>
+        <location line="-124"/>
+        <source>Energy</source>
+        <translation>Energi</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Burnt [%]</source>
+        <translation>Förbränt [%]</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Barrel time</source>
+        <translation>Tid i pipan</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Burn rate [%]</source>
+        <translation>Förbränning [%]</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Quality</source>
+        <translation>Kvalitet</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Limited by</source>
+        <translation>Begränsas av</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Difference of the combined burn factor (Brp) from the load&apos;s powder</source>
+        <translation>Den kombinerade förbränningsfaktorns (Brp) skillnad mot laddningens krut</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Why the charge is not larger</source>
+        <translation>Varför krutmängden inte är större</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>The charges are simulated, not tested loads, and the powder values of some powders are rough. Compare every charge with published load data and start well below it. Powders marked with * have no values of their own for the Physical Model and are less accurate.</source>
+        <translation>Krutmängderna är simulerade, inte provade laddningar, och värdena för vissa krut är ungefärliga. Jämför varje krutmängd med publicerade laddningsdata och börja klart under den. Krut märkta med * saknar egna värden för den Fysikaliska modellen och är mindre noggranna.</translation>
+    </message>
+    <message>
+        <location line="+100"/>
+        <source>Lot %1</source>
+        <translation>Parti %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Load ratio</source>
+        <translation>Fyllnadsgrad</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Stop</source>
+        <translation>Stopp</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>%n powders meet the limits</source>
+        <translation>
+            <numerusform>%n krut uppfyller gränserna</numerusform>
+            <numerusform>%n krut uppfyller gränserna</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>PropertyPanel</name>
     <message>
         <location filename="../src/app/propertypanel.cpp" line="+73"/>
@@ -2353,7 +2550,7 @@ tryck Δ</translation>
         <translation>inte angivet</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+42"/>
         <source>type %1</source>
         <translation>typ %1</translation>
     </message>
@@ -3162,8 +3359,8 @@ tryck Δ</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>&lt;h3&gt;Features&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Load development ladder; reports with print preview and PDF export&lt;/li&gt;&lt;li&gt;Measurements: chronograph data (import of Garmin Xero, MagnetoSpeed and Labradar files) compared with the simulation; the powder&apos;s model values can be fitted to your measurements&lt;/li&gt;&lt;li&gt;Built-in database of calibers, projectiles and propellants, your own records, and optionally the database of the original program&lt;/li&gt;&lt;li&gt;Cartridge and chamber drawings with the C.I.P. dimensions&lt;/li&gt;&lt;li&gt;Metric, imperial or the original&apos;s units; light and dark theme; several languages&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h3&gt;Funktioner&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Laddningsstege; rapporter med förhandsgranskning och PDF-export&lt;/li&gt;&lt;li&gt;Mätningar: kronografdata (import av filer från Garmin Xero, MagnetoSpeed och Labradar) jämförda med simuleringen; krutets modellvärden kan anpassas till dina mätningar&lt;/li&gt;&lt;li&gt;Inbyggd databas med kalibrar, projektiler och krut, dina egna poster och vid behov originalprogrammets databas&lt;/li&gt;&lt;li&gt;Ritningar av patron och patronläge med C.I.P.-måtten&lt;/li&gt;&lt;li&gt;Metriska, brittiska eller originalets enheter; ljust och mörkt tema; flera språk&lt;/li&gt;&lt;/ul&gt;</translation>
+        <source>&lt;h3&gt;Features&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Load development ladder; reports with print preview and PDF export&lt;/li&gt;&lt;li&gt;Measurements: chronograph data (import of Garmin Xero, MagnetoSpeed, Labradar and other files) compared with the simulation; the powder&apos;s model values can be fitted to your measurements&lt;/li&gt;&lt;li&gt;Built-in database of calibers, projectiles and propellants, your own records, and optionally the database of the original program&lt;/li&gt;&lt;li&gt;Cartridge and chamber drawings with the C.I.P. dimensions&lt;/li&gt;&lt;li&gt;Metric, imperial or the original&apos;s units; light and dark theme; several languages&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation>&lt;h3&gt;Funktioner&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Laddningsstege; rapporter med förhandsgranskning och PDF-export&lt;/li&gt;&lt;li&gt;Mätningar: kronografdata (import av filer från Garmin Xero, MagnetoSpeed, Labradar och andra) jämförda med simuleringen; krutets modellvärden kan anpassas till dina mätningar&lt;/li&gt;&lt;li&gt;Inbyggd databas med kalibrar, projektiler och krut, dina egna poster och vid behov originalprogrammets databas&lt;/li&gt;&lt;li&gt;Ritningar av patron och patronläge med C.I.P.-måtten&lt;/li&gt;&lt;li&gt;Metriska, brittiska eller originalets enheter; ljust och mörkt tema; flera språk&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -3224,39 +3421,50 @@ tryck Δ</translation>
 <context>
     <name>csr</name>
     <message>
-        <location filename="../src/core/chronograph.cpp" line="+92"/>
+        <location filename="../src/core/chronograph.cpp" line="+112"/>
+        <location line="+560"/>
         <source>Series %1</source>
         <translation>Serie %1</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="-572"/>
+        <location line="+27"/>
         <location line="+98"/>
         <location line="+120"/>
-        <location line="+73"/>
-        <location line="+192"/>
+        <location line="+80"/>
+        <location line="+218"/>
         <source>The file contains no shots.</source>
         <translation>Filen innehåller inga skott.</translation>
     </message>
     <message>
-        <location line="-415"/>
+        <location line="-551"/>
+        <source>Not a file of a chronograph or pressure system this program knows.</source>
+        <translation>Inte en fil från en kronograf eller ett tryckmätningssystem som programmet känner till.</translation>
+    </message>
+    <message>
+        <location line="+103"/>
         <source>The file has no V0 column.</source>
         <translation>Filen har ingen V0-kolumn.</translation>
     </message>
     <message>
         <location line="+21"/>
-        <location line="+197"/>
+        <location line="+204"/>
         <source>The velocity unit of the file is unknown.</source>
         <translation>Filens hastighetsenhet är okänd.</translation>
     </message>
     <message>
-        <location line="-185"/>
+        <location line="-192"/>
         <location line="+124"/>
-        <location line="+69"/>
+        <location line="+76"/>
+        <location line="+267"/>
+        <location line="+53"/>
+        <location line="+18"/>
+        <location line="+44"/>
         <source>Series</source>
         <translation>Serie</translation>
     </message>
     <message>
-        <location line="-140"/>
+        <location line="-529"/>
         <source>The FIT file is truncated.</source>
         <translation>FIT-filen är avkortad.</translation>
     </message>
@@ -3275,17 +3483,11 @@ tryck Δ</translation>
         <source>This FIT file is not a shot session of a chronograph.</source>
         <translation>Den här FIT-filen är ingen skottsession från en kronograf.</translation>
     </message>
-    <message>
-        <location line="+235"/>
-        <location line="+62"/>
-        <source>Not a Garmin Xero, MagnetoSpeed or Labradar file.</source>
-        <translation>Inte en Garmin Xero-, MagnetoSpeed- eller Labradar-fil.</translation>
-    </message>
 </context>
 <context>
     <name>csr::LoadFile</name>
     <message>
-        <location filename="../src/core/loadfile.cpp" line="+225"/>
+        <location filename="../src/core/loadfile.cpp" line="+276"/>
         <source>Not a ChamberSim Reloaded or GRT load file</source>
         <translation>Inte en laddningsfil från ChamberSim Reloaded eller GRT</translation>
     </message>
@@ -4447,7 +4649,7 @@ tryck Δ</translation>
 <context>
     <name>csr::units</name>
     <message>
-        <location filename="../src/core/units.cpp" line="+175"/>
+        <location filename="../src/core/units.cpp" line="+173"/>
         <source>Metric (mm, g, bar, m/s)</source>
         <translation>Metriskt (mm, g, bar, m/s)</translation>
     </message>

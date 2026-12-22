@@ -34,6 +34,7 @@
 #include "measurementchart.h"
 #include "measurementview.h"
 #include "powderfitdialog.h"
+#include "powdersearchdialog.h"
 #include "buttonstyle.h"
 #include "laddercells.h"
 #include "propertypanel.h"
@@ -953,6 +954,36 @@ void LoadView::fitPowder()
     rebuildPanels();
     recompute();
     setModified(true);
+}
+
+void LoadView::searchPowders()
+{
+    if (!m_db || !m_db->isOpen()) return;
+    if (m_input.shotshell)
+    {
+        QMessageBox::information(this, tr("Powder search"), tr("The powder search is not available for shotshells."));
+        return;
+    }
+    PowderSearchDialog dialog(*m_db, m_file, m_result, calibration(), this);
+    if (dialog.exec() != QDialog::Accepted) return;
+    if (const auto choice = dialog.choice(); choice && !usePropellant(choice->id, choice->charge_g))
+        QMessageBox::warning(this, tr("Powder search"), tr("The record could not be read from the database."));
+}
+
+bool LoadView::usePropellant(int id, double charge_g)
+{
+    if (!m_db || !m_db->isOpen()) return false;
+    const auto rec = m_db->record(csr::Table::Propellant, id);
+    if (!rec) return false;
+    LOG_Info() << "Powder and charge replaced in" << title();
+    pushUndo(tr("Powder search"));
+    csr::applyPropellant(m_file, *rec);
+    m_file.propellant.set(u"mc", charge_g);
+    csr::removeCustomLadderSteps(m_file);  // they are charges of the previous powder
+    rebuildPanels();
+    recompute();
+    setModified(true);
+    return true;
 }
 
 // The database record of the load's powder (same maker and name; with the Physical Model only the project's records) closest to the

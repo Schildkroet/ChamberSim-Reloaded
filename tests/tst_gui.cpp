@@ -96,6 +96,9 @@
 #include "projectdata.h"
 #include "measurementview.h"
 #include "powderfitdialog.h"
+#include "powdersearchdialog.h"
+#include "simconfig.h"
+
 #include "propertypanel.h"
 #include "recentfiles.h"
 #include "searchfilter.h"
@@ -214,6 +217,7 @@ private slots:
     void burnRateChartStaysInsideTheResults();
     void originalDatabaseIsChosenInTheSettings();
     void burnRateTableSortsAndFilters();
+    void powderSearchListsAndAppliesPowders();
     void unitConverterConvertsAllUnits();
     void solverCalibrationIsChosenInTheSettings();
     void grtFilesCanUseGrtOriginal();
@@ -287,6 +291,67 @@ void GuiTest::unitConverterConvertsAllUnits()
     // text that is no number clears the values
     dialog.setInput(u"abc"_s);
     QVERIFY(dialog.valueAt(0).isEmpty());
+}
+
+// The search lists the powders within the limits; the chosen one replaces powder and charge in one step.
+void GuiTest::powderSearchListsAndAppliesPowders()
+{
+    // the project's records with their Physical Model values, as the program has them built in
+    csr::Database::setProjectDataLocation(QStringLiteral(CSR_SOURCE_DIR "/data"));
+    csr::setPhysicalBurnFile(QStringLiteral(CSR_SOURCE_DIR "/data/physical/propellants.json"));
+    const auto restore = qScopeGuard(
+        []
+        {
+            csr::Database::setProjectDataLocation(u":/data"_s);
+            csr::setPhysicalBurnFile(u":/data/physical/propellants.json"_s);
+        });
+    QTemporaryDir dir;
+    csr::Database db;
+    QVERIFY(db.open({}, dir.filePath(u"own.db"_s)));
+    LoadView view;
+    view.setDatabase(&db);
+    QVERIFY(view.load(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload")));
+    const auto lf = csr::LoadFile::read(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"));
+    QVERIFY(lf);
+    PowderSearchDialog dialog(db, *lf, view.result(), csr::calibrationFor(csr::CalibrationProfile::Physical));
+    QVERIFY(!dialog.choice());
+    csr::powdersearch::Target target = dialog.target();
+    QVERIFY(target.maxPressure_bar > 0.0);
+    target.maxPressure_bar = 1e6;  // the permitted pressure is the upper end
+    dialog.setTarget(target);
+    const double permitted = csr::SimInput::fromLoad(*lf).maxPressure_bar;
+    QVERIFY(permitted > 0.0);
+    QVERIFY(dialog.target().maxPressure_bar <= permitted + 1.0);
+
+    auto *similar = dialog.findChild<QCheckBox *>(u"similarBurnRate"_s);  // within 20 %: a fraction of the powders
+    QVERIFY(similar);
+    similar->setChecked(true);
+    dialog.start();
+    QVERIFY(dialog.isRunning());
+    QTRY_VERIFY_WITH_TIMEOUT(!dialog.isRunning(), 60000);
+    QVERIFY(dialog.resultCount() > 5);
+    dialog.selectResult(0);
+    if (const QString shots = qEnvironmentVariable("CSR_SHOT_DIR"); !shots.isEmpty()) dialog.grab().save(shots + u"/powdersearch.png"_s);
+    // a powder without Physical Model values is marked with *, most have them
+    const QAbstractItemModel *shown = dialog.findChild<QTableView *>()->model();
+    int marked = 0;
+    for (int row = 0; row < shown->rowCount(); ++row) marked += shown->index(row, 0).data().toString().endsWith(u'*');
+    QVERIFY(marked < shown->rowCount() / 2);
+    const auto choice = dialog.choice();
+    QVERIFY(choice && choice->id > 0 && choice->charge_g > 0.0);
+
+    // stopping keeps what was found
+    dialog.start();
+    dialog.stop();
+    QVERIFY(!dialog.isRunning());
+
+    const double before = view.focusCharge_g();
+    QVERIFY(view.usePropellant(choice->id, choice->charge_g));
+    QCOMPARE_LT(std::abs(view.focusCharge_g() - choice->charge_g), 1e-6);
+    QVERIFY(view.isModified());
+    view.undo();  // powder and charge together
+    QCOMPARE(view.focusCharge_g(), before);
+    QVERIFY(!view.canUndo());
 }
 
 void GuiTest::burnRateTableSortsAndFilters()

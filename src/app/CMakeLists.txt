@@ -43,6 +43,8 @@ add_library(csrui STATIC
     powderfitdialog.cpp
     solverprefs.h
     solverprefs.cpp
+    powdersearchdialog.h
+    powdersearchdialog.cpp
     burnratedialog.h
     burnratedialog.cpp
     unitconverterdialog.h

@@ -351,6 +351,11 @@ void MainWindow::createActions()
                                             BurnRateDialog dialog(m_db, this);
                                             dialog.exec();
                                         });
+    m_loadActions.push_back(tools->addAction(tr("&Powder search…"), this,
+                                             [this]
+                                             {
+                                                 if (LoadView *view = currentLoad()) view->searchPowders();
+                                             }));
     tools->addAction(tr("&Unit converter…"), this,
                      [this]
                      {

@@ -223,18 +223,18 @@
 <context>
     <name>ChronographImportDialog</name>
     <message>
-        <location filename="../src/app/chronographimportdialog.cpp" line="+71"/>
+        <location filename="../src/app/chronographimportdialog.cpp" line="+74"/>
         <source>Import chronograph file</source>
         <translation>Importa file del cronografo</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+30"/>
+        <location line="+3"/>
+        <location line="+32"/>
         <source>Import</source>
         <translation>Importa</translation>
     </message>
     <message>
-        <location line="-30"/>
+        <location line="-32"/>
         <source>Series</source>
         <translation>Serie</translation>
     </message>
@@ -244,7 +244,7 @@
         <translation>Colpi</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+0"/>
         <source>Velocity [%1]</source>
         <translation>Velocità [%1]</translation>
     </message>
@@ -259,12 +259,22 @@
         <translation>Carica [%1]</translation>
     </message>
     <message>
+        <location line="+0"/>
+        <source>Pressure [%1]</source>
+        <translation>Pressione [%1]</translation>
+    </message>
+    <message>
         <location line="+1"/>
-        <source>The powder charge of this series (the file does not contain it)</source>
-        <translation>La carica di polvere di questa serie (il file non la contiene)</translation>
+        <source>The powder charge of this series (most files do not contain it)</source>
+        <translation>La carica di polvere di questa serie (la maggior parte dei file non la contiene)</translation>
+    </message>
+    <message>
+        <location line="+43"/>
+        <source>The file does not name the velocity unit. It is:</source>
+        <translation>Il file non indica l’unità della velocità. È:</translation>
     </message>
     <message numerus="yes">
-        <location line="+23"/>
+        <location line="-17"/>
         <source>%1 file with %n series. Every ticked series becomes a charge with its shots.</source>
         <translation>
             <numerusform>File %1 con %n serie. Ogni serie selezionata diventa una carica con i suoi colpi.</numerusform>
@@ -427,30 +437,30 @@
 <context>
     <name>LoadView</name>
     <message>
-        <location filename="../src/app/loadview.cpp" line="+285"/>
-        <location line="+1179"/>
+        <location filename="../src/app/loadview.cpp" line="+288"/>
+        <location line="+1233"/>
         <source>Maximum pressure</source>
         <translation>Pressione massima</translation>
     </message>
     <message>
-        <location line="-1172"/>
-        <location line="+1173"/>
+        <location line="-1226"/>
+        <location line="+1227"/>
         <source>Muzzle pressure</source>
         <translation>Pressione alla volata</translation>
     </message>
     <message>
-        <location line="-1180"/>
+        <location line="-1234"/>
         <source>Projectile energy</source>
         <translation>Energia del proiettile</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+1181"/>
+        <location line="+1235"/>
         <source>Muzzle velocity</source>
         <translation>Velocità alla volata</translation>
     </message>
     <message>
-        <location line="-1181"/>
+        <location line="-1235"/>
         <source>Barrel time (BT)</source>
         <translation>Tempo di canna (BT)</translation>
     </message>
@@ -481,12 +491,12 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+96"/>
+        <location line="+101"/>
         <source>Load ratio</source>
         <translation>Grado di riempimento</translation>
     </message>
     <message>
-        <location line="-96"/>
+        <location line="-101"/>
         <source>Burnt propellant</source>
         <translation>Polvere bruciata</translation>
     </message>
@@ -501,14 +511,14 @@
         <translation>Perdite calore / attrito</translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+101"/>
         <location line="+84"/>
-        <location line="+814"/>
+        <location line="+862"/>
         <source>Charge</source>
         <translation>Carica</translation>
     </message>
     <message>
-        <location line="-898"/>
+        <location line="-946"/>
         <source>Max. pressure</source>
         <translation>Pressione max.</translation>
     </message>
@@ -543,47 +553,47 @@
         <translation>Cartuccia &amp;&amp; arma</translation>
     </message>
     <message>
-        <location line="-153"/>
-        <location line="+153"/>
-        <location line="+230"/>
-        <location line="+612"/>
+        <location line="-158"/>
+        <location line="+158"/>
+        <location line="+232"/>
+        <location line="+658"/>
         <source>Projectile</source>
         <translation>Proiettile</translation>
     </message>
     <message>
-        <location line="-994"/>
-        <location line="+152"/>
-        <location line="+231"/>
-        <location line="+612"/>
+        <location line="-1047"/>
+        <location line="+157"/>
+        <location line="+233"/>
+        <location line="+658"/>
         <source>Propellant</source>
         <translation>Polvere</translation>
     </message>
     <message>
-        <location line="-1053"/>
-        <location line="+211"/>
+        <location line="-1108"/>
+        <location line="+218"/>
         <source>Select Caliber</source>
         <translation>Scegli il calibro</translation>
     </message>
     <message>
-        <location line="-211"/>
-        <location line="+211"/>
+        <location line="-218"/>
+        <location line="+218"/>
         <source>Select Projectile</source>
         <translation>Scegli il proiettile</translation>
     </message>
     <message>
-        <location line="-211"/>
-        <location line="+211"/>
+        <location line="-218"/>
+        <location line="+218"/>
         <source>Select Propellant</source>
         <translation>Scegli la polvere</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location line="+250"/>
+        <location line="+252"/>
         <source>No database available</source>
         <translation>Nessuna banca dati disponibile</translation>
     </message>
     <message>
-        <location line="-228"/>
+        <location line="-230"/>
         <source>Cartridge</source>
         <translation>Cartuccia</translation>
     </message>
@@ -604,17 +614,17 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+700"/>
+        <location line="+748"/>
         <source>Measurements</source>
         <translation>Misure</translation>
     </message>
     <message>
-        <location line="-699"/>
+        <location line="-747"/>
         <source>Report</source>
         <translation>Rapporto</translation>
     </message>
     <message>
-        <location line="+176"/>
+        <location line="+178"/>
         <source>Caliber / cartridge</source>
         <translation>Calibro / cartuccia</translation>
     </message>
@@ -634,7 +644,7 @@
         <translation>Imposta la profondità di inserimento al valore predefinito (lunghezza massima della cartuccia)</translation>
     </message>
     <message>
-        <location line="+493"/>
+        <location line="+539"/>
         <location line="+46"/>
         <source>Case volume</source>
         <translation>Volume del bossolo</translation>
@@ -660,17 +670,17 @@
         <translation>Lunghezza del proiettile</translation>
     </message>
     <message>
-        <location line="-503"/>
+        <location line="-549"/>
         <source>Also set barrel length, seating depth and charge to the defaults of the new caliber</source>
         <translation>Imposta anche lunghezza della canna, profondità di inserimento e carica ai valori predefiniti del nuovo calibro</translation>
     </message>
     <message>
-        <location line="-693"/>
+        <location line="-702"/>
         <source>%1 (C!)</source>
         <translation>%1 (C!)</translation>
     </message>
     <message>
-        <location line="+194"/>
+        <location line="+196"/>
         <source>Bullet lead time (BLT)</source>
         <translation>Tempo di anticipo del proiettile (BLT)</translation>
     </message>
@@ -685,7 +695,7 @@
         <translation>Canna</translation>
     </message>
     <message>
-        <location line="+504"/>
+        <location line="+511"/>
         <source>Show only bullets that fit the caliber</source>
         <translation>Mostra solo le palle adatte al calibro</translation>
     </message>
@@ -701,16 +711,17 @@
     </message>
     <message>
         <location line="+0"/>
+        <location line="+156"/>
         <source>The record could not be read from the database.</source>
         <translation>Non è stato possibile leggere il record dalla banca dati.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-151"/>
         <source>Edit value</source>
         <translation>Modifica valore</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+115"/>
         <location line="+18"/>
         <source>Fit to measurements</source>
         <translation>Adatta alle misure</translation>
@@ -726,12 +737,34 @@
         <translation> (adattata)</translation>
     </message>
     <message>
-        <location line="+56"/>
+        <location line="+19"/>
+        <location line="+6"/>
+        <location line="+9"/>
+        <source>Powder search</source>
+        <translation>Ricerca della polvere</translation>
+    </message>
+    <message>
+        <location line="-15"/>
+        <source>The powder search is not available for shotshells.</source>
+        <translation>La ricerca della polvere non è disponibile per le cartucce a pallini.</translation>
+    </message>
+    <message>
+        <location line="+67"/>
         <source>&lt;b&gt;Powder values differ from the database.&lt;/b&gt; The load uses its own values of %1. &lt;a href=&quot;powder&quot;&gt;Use the database values…&lt;/a&gt;</source>
         <translation>&lt;b&gt;I valori della polvere differiscono dal database.&lt;/b&gt; Il caricamento usa propri valori per %1. &lt;a href=&quot;powder&quot;&gt;Usa i valori del database…&lt;/a&gt;</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+12"/>
+        <source>&lt;b&gt;Gas leakage is not simulated.&lt;/b&gt; This load has openings in the barrel (gas leakage), which this program ignores: the results differ from Gordon&apos;s Reloading Tool. The data stays in the file.</source>
+        <translation>&lt;b&gt;Le perdite di gas non sono simulate.&lt;/b&gt; Questo caricamento ha aperture nella canna (perdite di gas) che questo programma ignora: i risultati differiscono da quelli di Gordon&apos;s Reloading Tool. I dati restano nel file.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>&lt;b&gt;Custom ladder steps are not used.&lt;/b&gt; This load has its own charge difference for each ladder step; this program uses the same charge step for all of them, so the charges can differ from Gordon&apos;s Reloading Tool. The custom steps stay in the file until you change the charge step.</source>
+        <translation>&lt;b&gt;I gradini personalizzati della scala non sono usati.&lt;/b&gt; Questo caricamento ha una differenza di carica propria per ogni gradino; questo programma usa la stessa per tutti, quindi le cariche possono differire da quelle di Gordon&apos;s Reloading Tool. I gradini personalizzati restano nel file finché non si modifica la differenza di carica.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
         <location line="+6"/>
         <source>Powder values</source>
         <translation>Valori della polvere</translation>
@@ -806,7 +839,7 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
         <translation>&lt;b&gt;Input non valido:&lt;/b&gt; la simulazione non può essere eseguita con questo valore: %1.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>&lt;b&gt;Charge too high:&lt;/b&gt; the propellant charge does not fit into the case behind the bullet.</source>
         <translation>&lt;b&gt;Carica troppo alta:&lt;/b&gt; la carica di polvere non entra nel bossolo dietro la palla.</translation>
     </message>
@@ -816,12 +849,12 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
         <translation>&lt;b&gt;Proiettile bloccato:&lt;/b&gt; il gas non riesce a spingere il proiettile fuori dalla canna (polvere troppo poca o troppo lenta per questo proiettile e questa canna).</translation>
     </message>
     <message>
-        <location line="-21"/>
+        <location line="-22"/>
         <source>&lt;b&gt;Invalid input:&lt;/b&gt; the simulation cannot run with these values.</source>
         <translation>&lt;b&gt;Dati non validi:&lt;/b&gt; la simulazione non può funzionare con questi valori.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Model: %1</source>
         <translation>Modello: %1</translation>
     </message>
@@ -938,12 +971,12 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
     <name>MainWindow</name>
     <message>
         <location filename="../src/app/mainwindow.ui" line="+14"/>
-        <location filename="../src/app/mainwindow.cpp" line="+418"/>
+        <location filename="../src/app/mainwindow.cpp" line="+429"/>
         <source>ChamberSim Reloaded</source>
         <translation>ChamberSim Reloaded</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="-329"/>
+        <location filename="../src/app/mainwindow.cpp" line="-337"/>
         <source>Calibers</source>
         <translation>Calibri</translation>
     </message>
@@ -999,7 +1032,7 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
     </message>
     <message>
         <location line="+41"/>
-        <location line="+339"/>
+        <location line="+400"/>
         <location line="+179"/>
         <location line="+14"/>
         <location line="+26"/>
@@ -1007,7 +1040,7 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
         <translation>Banca dati</translation>
     </message>
     <message>
-        <location line="-519"/>
+        <location line="-577"/>
         <source>&amp;File</source>
         <translation>&amp;File</translation>
     </message>
@@ -1022,9 +1055,9 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
         <translation>&amp;Apri caricamento…</translation>
     </message>
     <message>
-        <location line="-70"/>
-        <location line="+345"/>
-        <location line="+433"/>
+        <location line="-73"/>
+        <location line="+353"/>
+        <location line="+486"/>
         <source>Open load</source>
         <translation>Apri caricamento</translation>
     </message>
@@ -1048,13 +1081,13 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
         <translation>Caricamenti (*.csrload *.grtload);;Caricamenti ChamberSim Reloaded (*.csrload);;Caricamenti GRT originali (*.grtload);;Tutti i file (*)</translation>
     </message>
     <message>
-        <location line="-708"/>
+        <location line="-766"/>
         <source>&amp;Save</source>
         <translation>&amp;Salva</translation>
     </message>
     <message>
-        <location line="-93"/>
-        <location line="+658"/>
+        <location line="-96"/>
+        <location line="+719"/>
         <location line="+7"/>
         <location line="+38"/>
         <location line="+3"/>
@@ -1064,18 +1097,18 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
         <translation>Importa proiettili</translation>
     </message>
     <message>
-        <location line="-728"/>
+        <location line="-789"/>
         <source>Add the bullets of a manufacturer&apos;s bullet file (*.%1) to your own records</source>
         <translation>Aggiungi i proiettili di un file di proiettili di un produttore (*.%1) ai propri record</translation>
     </message>
     <message>
         <location line="+16"/>
-        <location line="+792"/>
+        <location line="+853"/>
         <source>New load</source>
         <translation>Nuovo caricamento</translation>
     </message>
     <message>
-        <location line="-790"/>
+        <location line="-851"/>
         <source>Create a load from a caliber, a projectile and a propellant (%1)</source>
         <translation>Crea un caricamento da un calibro, un proiettile e una polvere (%1)</translation>
     </message>
@@ -1085,7 +1118,7 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
         <translation>Apri un file di caricamento (%1)</translation>
     </message>
     <message>
-        <location line="+69"/>
+        <location line="+72"/>
         <source>Save &amp;as…</source>
         <translation>Salva &amp;con nome…</translation>
     </message>
@@ -1110,12 +1143,12 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
         <translation>Esporta il rapporto come P&amp;DF…</translation>
     </message>
     <message>
-        <location line="+509"/>
+        <location line="+567"/>
         <source>Cannot write %1</source>
         <translation>Impossibile scrivere %1</translation>
     </message>
     <message>
-        <location line="-502"/>
+        <location line="-560"/>
         <source>Overlay &amp;reference result…</source>
         <translation>Sovrapponi un &amp;risultato di riferimento…</translation>
     </message>
@@ -1151,18 +1184,18 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
     </message>
     <message>
         <location line="+1"/>
-        <location line="+159"/>
+        <location line="+164"/>
         <source>&amp;Undo</source>
         <translation>&amp;Annulla</translation>
     </message>
     <message>
-        <location line="-153"/>
-        <location line="+158"/>
+        <location line="-158"/>
+        <location line="+163"/>
         <source>&amp;Redo</source>
         <translation>&amp;Ripeti</translation>
     </message>
     <message>
-        <location line="-150"/>
+        <location line="-155"/>
         <source>&amp;View</source>
         <translation>&amp;Visualizza</translation>
     </message>
@@ -1244,6 +1277,11 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
     </message>
     <message>
         <location line="+7"/>
+        <source>&amp;Powder search…</source>
+        <translation>&amp;Ricerca della polvere…</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>&amp;Unit converter…</source>
         <translation>Convertitore di &amp;unità…</translation>
     </message>
@@ -1295,7 +1333,7 @@ Vivacità %2, funzione di forma a0 %3, z1 %4, z2 %5. Sostituiscono la vivacità 
     </message>
     <message>
         <location line="+42"/>
-        <location line="+399"/>
+        <location line="+452"/>
         <source>Cannot read %1:
 %2</source>
         <translation>Impossibile leggere %1:
@@ -1682,13 +1720,13 @@ Esportarlo comunque?</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+574"/>
+        <location line="+576"/>
         <location line="+12"/>
         <source>Import chronograph file</source>
         <translation>Importa file del cronografo</translation>
     </message>
     <message>
-        <location line="-585"/>
+        <location line="-587"/>
         <source>Fit to measurements</source>
         <translation>Adatta alle misure</translation>
     </message>
@@ -1776,11 +1814,11 @@ Esportarlo comunque?</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>Read the shots of a Garmin Xero (FIT, CSV or Excel), MagnetoSpeed or Labradar file (Labradar: the &quot;Report.csv&quot; of a series)</source>
-        <translation>Legge i colpi di un file Garmin Xero (FIT, CSV o Excel), MagnetoSpeed o Labradar (Labradar: il «Report.csv» di una serie)</translation>
+        <source>Read the shots of a file from a Garmin Xero (FIT, CSV or Excel), MagnetoSpeed, Labradar (the &quot;Report.csv&quot; of a series), Athlon Rangecraft (Excel), Caldwell, ProChrono or FX Chronograph (CSV), PressureTrace II (.ptc) or GRTrace (.grtrace)</source>
+        <translation>Legge i colpi di un file Garmin Xero (FIT, CSV o Excel), MagnetoSpeed, Labradar (il «Report.csv» di una serie), Athlon Rangecraft (Excel), Caldwell, ProChrono o FX Chronograph (CSV), PressureTrace II (.ptc) o GRTrace (.grtrace)</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+17"/>
         <source>Note (rifle, chronograph, conditions, …)</source>
         <translation>Nota (arma, cronografo, condizioni, …)</translation>
     </message>
@@ -1962,9 +2000,9 @@ Esportarlo comunque?</translation>
         <translation>&lt;b&gt;Colpi&lt;/b&gt; – scegli una carica</translation>
     </message>
     <message>
-        <location line="+153"/>
-        <source>Chronograph files (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX);;All files (*)</source>
-        <translation>File del cronografo (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX);;Tutti i file (*)</translation>
+        <location line="+154"/>
+        <source>Chronograph and pressure files (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX *.ptc *.PTC *.grtrace);;All files (*)</source>
+        <translation>File di cronografo e di pressione (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX *.ptc *.PTC *.grtrace);;Tutti i file (*)</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -2291,6 +2329,165 @@ pressione Δ</translation>
     </message>
 </context>
 <context>
+    <name>PowderSearchDialog</name>
+    <message>
+        <location filename="../src/app/powdersearchdialog.cpp" line="+124"/>
+        <source>Muzzle velocity:</source>
+        <translation>Velocità alla volata:</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Only powders with a similar burn rate:</source>
+        <translation>Solo polveri con velocità di combustione simile:</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+187"/>
+        <source>Search</source>
+        <translation>Cerca</translation>
+    </message>
+    <message>
+        <location line="-186"/>
+        <source>Use in this load</source>
+        <translation>Usa in questo caricamento</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Powder search</source>
+        <translation>Ricerca della polvere</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>At most the permitted pressure of the cartridge, %1 %2</source>
+        <translation>Al massimo la pressione ammessa della cartuccia, %1 %2</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Lists the charge that gives this velocity; powders that cannot reach it are left out</source>
+        <translation>Elenca la carica che dà questa velocità; le polveri che non possono raggiungerla sono escluse</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Compares the combined burn factor (Brp) with the one of the load&apos;s powder</source>
+        <translation>Confronta il fattore di combustione combinato (Brp) con quello della polvere del caricamento</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Maximum pressure:</source>
+        <translation>Pressione massima:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Load ratio from:</source>
+        <translation>Grado di riempimento da:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>to:</source>
+        <translation>a:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Burnt at the muzzle, at least:</source>
+        <translation>Bruciata alla volata, almeno:</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Powder</source>
+        <translation>Polvere</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Charge</source>
+        <translation>Carica</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Load ratio [%]</source>
+        <translation>Grado di riempimento [%]</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+124"/>
+        <source>Pressure</source>
+        <translation>Pressione</translation>
+    </message>
+    <message>
+        <location line="-124"/>
+        <location line="+125"/>
+        <source>Velocity</source>
+        <translation>Velocità</translation>
+    </message>
+    <message>
+        <location line="-124"/>
+        <source>Energy</source>
+        <translation>Energia</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Burnt [%]</source>
+        <translation>Bruciata [%]</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Barrel time</source>
+        <translation>Tempo in canna</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Burn rate [%]</source>
+        <translation>Velocità di combustione [%]</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Quality</source>
+        <translation>Qualità</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Limited by</source>
+        <translation>Limitato da</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Difference of the combined burn factor (Brp) from the load&apos;s powder</source>
+        <translation>Differenza del fattore di combustione combinato (Brp) rispetto alla polvere del caricamento</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Why the charge is not larger</source>
+        <translation>Perché la carica non è maggiore</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>The charges are simulated, not tested loads, and the powder values of some powders are rough. Compare every charge with published load data and start well below it. Powders marked with * have no values of their own for the Physical Model and are less accurate.</source>
+        <translation>Le cariche sono simulate, non caricamenti collaudati, e i valori di alcune polveri sono approssimativi. Confrontare ogni carica con i dati di caricamento pubblicati e iniziare ben al di sotto. Le polveri contrassegnate con * non hanno valori propri per il Modello fisico e sono meno precise.</translation>
+    </message>
+    <message>
+        <location line="+100"/>
+        <source>Lot %1</source>
+        <translation>Lotto %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Load ratio</source>
+        <translation>Grado di riempimento</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Stop</source>
+        <translation>Ferma</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>%n powders meet the limits</source>
+        <translation>
+            <numerusform>%n polvere rispetta i limiti</numerusform>
+            <numerusform>%n polveri rispettano i limiti</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>PropertyPanel</name>
     <message>
         <location filename="../src/app/propertypanel.cpp" line="+73"/>
@@ -2353,7 +2550,7 @@ pressione Δ</translation>
         <translation>non specificato</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+42"/>
         <source>type %1</source>
         <translation>tipo %1</translation>
     </message>
@@ -3162,8 +3359,8 @@ pressione Δ</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>&lt;h3&gt;Features&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Load development ladder; reports with print preview and PDF export&lt;/li&gt;&lt;li&gt;Measurements: chronograph data (import of Garmin Xero, MagnetoSpeed and Labradar files) compared with the simulation; the powder&apos;s model values can be fitted to your measurements&lt;/li&gt;&lt;li&gt;Built-in database of calibers, projectiles and propellants, your own records, and optionally the database of the original program&lt;/li&gt;&lt;li&gt;Cartridge and chamber drawings with the C.I.P. dimensions&lt;/li&gt;&lt;li&gt;Metric, imperial or the original&apos;s units; light and dark theme; several languages&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h3&gt;Funzioni&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Scala di caricamento; report con anteprima di stampa ed esportazione PDF&lt;/li&gt;&lt;li&gt;Misure: dati del cronografo (importazione di file Garmin Xero, MagnetoSpeed e Labradar) confrontati con la simulazione; i valori del modello della polvere possono essere adattati alle proprie misure&lt;/li&gt;&lt;li&gt;Database integrato di calibri, proiettili e polveri, i propri record e, a scelta, il database del programma originale&lt;/li&gt;&lt;li&gt;Disegni della cartuccia e della camera con le quote C.I.P.&lt;/li&gt;&lt;li&gt;Unità metriche, imperiali o quelle dell’originale; tema chiaro e scuro; più lingue&lt;/li&gt;&lt;/ul&gt;</translation>
+        <source>&lt;h3&gt;Features&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Load development ladder; reports with print preview and PDF export&lt;/li&gt;&lt;li&gt;Measurements: chronograph data (import of Garmin Xero, MagnetoSpeed, Labradar and other files) compared with the simulation; the powder&apos;s model values can be fitted to your measurements&lt;/li&gt;&lt;li&gt;Built-in database of calibers, projectiles and propellants, your own records, and optionally the database of the original program&lt;/li&gt;&lt;li&gt;Cartridge and chamber drawings with the C.I.P. dimensions&lt;/li&gt;&lt;li&gt;Metric, imperial or the original&apos;s units; light and dark theme; several languages&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation>&lt;h3&gt;Funzioni&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Scala di caricamento; report con anteprima di stampa ed esportazione PDF&lt;/li&gt;&lt;li&gt;Misure: dati del cronografo (importazione di file Garmin Xero, MagnetoSpeed, Labradar e altri) confrontati con la simulazione; i valori del modello della polvere possono essere adattati alle proprie misure&lt;/li&gt;&lt;li&gt;Database integrato di calibri, proiettili e polveri, i propri record e, a scelta, il database del programma originale&lt;/li&gt;&lt;li&gt;Disegni della cartuccia e della camera con le quote C.I.P.&lt;/li&gt;&lt;li&gt;Unità metriche, imperiali o quelle dell’originale; tema chiaro e scuro; più lingue&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -3224,39 +3421,50 @@ pressione Δ</translation>
 <context>
     <name>csr</name>
     <message>
-        <location filename="../src/core/chronograph.cpp" line="+92"/>
+        <location filename="../src/core/chronograph.cpp" line="+112"/>
+        <location line="+560"/>
         <source>Series %1</source>
         <translation>Serie %1</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="-572"/>
+        <location line="+27"/>
         <location line="+98"/>
         <location line="+120"/>
-        <location line="+73"/>
-        <location line="+192"/>
+        <location line="+80"/>
+        <location line="+218"/>
         <source>The file contains no shots.</source>
         <translation>Il file non contiene colpi.</translation>
     </message>
     <message>
-        <location line="-415"/>
+        <location line="-551"/>
+        <source>Not a file of a chronograph or pressure system this program knows.</source>
+        <translation>Non è un file di un cronografo o di un sistema di misura della pressione noto a questo programma.</translation>
+    </message>
+    <message>
+        <location line="+103"/>
         <source>The file has no V0 column.</source>
         <translation>Il file non ha una colonna V0.</translation>
     </message>
     <message>
         <location line="+21"/>
-        <location line="+197"/>
+        <location line="+204"/>
         <source>The velocity unit of the file is unknown.</source>
         <translation>L&apos;unità di velocità del file è sconosciuta.</translation>
     </message>
     <message>
-        <location line="-185"/>
+        <location line="-192"/>
         <location line="+124"/>
-        <location line="+69"/>
+        <location line="+76"/>
+        <location line="+267"/>
+        <location line="+53"/>
+        <location line="+18"/>
+        <location line="+44"/>
         <source>Series</source>
         <translation>Serie</translation>
     </message>
     <message>
-        <location line="-140"/>
+        <location line="-529"/>
         <source>The FIT file is truncated.</source>
         <translation>Il file FIT è troncato.</translation>
     </message>
@@ -3275,17 +3483,11 @@ pressione Δ</translation>
         <source>This FIT file is not a shot session of a chronograph.</source>
         <translation>Questo file FIT non è una sessione di tiro di un cronografo.</translation>
     </message>
-    <message>
-        <location line="+235"/>
-        <location line="+62"/>
-        <source>Not a Garmin Xero, MagnetoSpeed or Labradar file.</source>
-        <translation>Non è un file Garmin Xero, MagnetoSpeed o Labradar.</translation>
-    </message>
 </context>
 <context>
     <name>csr::LoadFile</name>
     <message>
-        <location filename="../src/core/loadfile.cpp" line="+225"/>
+        <location filename="../src/core/loadfile.cpp" line="+276"/>
         <source>Not a ChamberSim Reloaded or GRT load file</source>
         <translation>Non è un file di caricamento ChamberSim Reloaded o GRT</translation>
     </message>
@@ -4447,7 +4649,7 @@ pressione Δ</translation>
 <context>
     <name>csr::units</name>
     <message>
-        <location filename="../src/core/units.cpp" line="+175"/>
+        <location filename="../src/core/units.cpp" line="+173"/>
         <source>Metric (mm, g, bar, m/s)</source>
         <translation>Metrico (mm, g, bar, m/s)</translation>
     </message>

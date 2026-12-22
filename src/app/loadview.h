@@ -102,6 +102,10 @@ public:
     void setRecordSaver(RecordSaver saver) { m_saveRecord = std::move(saver); }
     // "Fit to measurements": fits the propellant to the Measurements tab (dialog).
     void fitPowder();
+    // "Powder search": the charge of every powder that meets the limits entered (dialog); takes the chosen one.
+    void searchPowders();
+    // Replaces the powder by this database record and sets its charge: one edit.
+    bool usePropellant(int id, double charge_g);
 
     // Results, Measurements, Report (the last one used is remembered).
     void showResultTab(int index);

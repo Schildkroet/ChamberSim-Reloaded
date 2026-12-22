@@ -25,7 +25,7 @@ data-reference="sec:undo">5.6</a>.
 Theme (system default, light, dark) and Language. A language change
 takes effect after a restart.
 
-Burn rate table… and Unit converter….
+Burn rate table…, Powder search… and Unit converter….
 
 User manual (F1), which opens this manual as a PDF, and About ChamberSim
 Reloaded…

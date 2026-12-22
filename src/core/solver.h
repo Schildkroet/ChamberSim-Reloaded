@@ -311,6 +311,9 @@ struct NamedParameter
 // Volume of the bullet's part inside the case [m^3] (cylinder minus the boat-tail frustum).
 [[nodiscard]] double bulletIntrusion_m3(const SimInput &in);
 
+// Case volume left by the bullet [cm^3], the one the load ratio refers to.
+[[nodiscard]] double freeCaseVolume_cm3(const SimInput &in, const Calibration &cal = activeCalibration());
+
 // Simulates the whole ladder. Without a ladder (count below 2) the result has one step, the selected
 // charge. Steps that would have no powder left are omitted. Index 0 is the maximum charge.
 [[nodiscard]] std::vector<LadderStep> simulateLadder(const SimInput &in, const Calibration &cal = activeCalibration(), int steps = 2000);

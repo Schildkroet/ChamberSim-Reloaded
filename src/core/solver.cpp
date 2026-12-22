@@ -834,6 +834,13 @@ double chamberVolume_m3(const SimInput &in, const Calibration &calibration)
            in.boreArea_mm2 * (cal.chamberOffsetLength_mm + in.bulletJump_mm) * 1e-9;
 }
 
+double freeCaseVolume_cm3(const SimInput &in, const Calibration &calibration)
+{
+    const Calibration &cal = effectiveCalibration(in, calibration);
+    const bool physical = cal.model == SolverModel::Physical && !in.shotshell;
+    return in.caseVolume_cm3 - (physical ? bulletIntrusionPhysical_m3(in, cal) : bulletIntrusion_m3(in)) * 1e6;
+}
+
 SimResult simulate(const SimInput &in, const Calibration &calibration, int steps)
 {
     const Calibration &cal = effectiveCalibration(in, calibration);
@@ -923,7 +930,7 @@ SimResult simulate(const SimInput &in, const Calibration &calibration, int steps
     // the original's limit: 1.2 x bulk density in the geometric volume left by the bullet (also the reported effective case volume and load
     // ratio); the physical chamber volume in simulatePhysical scales the gross case capacity by capacityFactor instead
     const bool physical = cal.model == SolverModel::Physical && !in.shotshell;
-    const double freeVolume_cm3 = in.caseVolume_cm3 - (physical ? bulletIntrusionPhysical_m3(in, cal) : bulletIntrusion_m3(in)) * 1e6;
+    const double freeVolume_cm3 = freeCaseVolume_cm3(in, cal);
     if (freeVolume_cm3 <= 0.0 || in.charge_g / freeVolume_cm3 > 1.2 * in.bulkDensity_kgm3 * 1e-3)
     {
         res.status = SimStatus::ChargeTooHigh;

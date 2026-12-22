@@ -46,6 +46,8 @@
 #include "primer.h"
 #include "projectdata.h"
 #include "powderfit.h"
+#include "powdersearch.h"
+#include "simconfig.h"
 #include "reference.h"
 #include "report.h"
 #include "reportformat.h"
@@ -82,6 +84,7 @@ private slots:
     void measurementReadsTheOriginalsBlock();
     void measurementWritesBackWithoutLosingData();
     void measurementSeveralBlocks();
+    void powderSearchFindsTheCharge();
     void chronographFiles();
     void chronographFilesOfOtherMakers();
     void loggingFiltersByLevel();
@@ -513,6 +516,85 @@ void CoreTest::measurementSeveralBlocks()
     QCOMPARE(kept.size(), std::size_t{2});
     QCOMPARE(kept[0].title, u"Renamed"_s);
     QCOMPARE(kept[1].title, u"Session 2"_s);
+}
+
+// The powder search finds the largest charge within the limits, for every solver profile.
+void CoreTest::powderSearchFindsTheCharge()
+{
+    namespace ps = csr::powdersearch;
+    QTemporaryDir dir;
+    csr::Database::setProjectDataLocation(QStringLiteral(CSR_SOURCE_DIR "/data"));
+    csr::setPhysicalBurnFile(QStringLiteral(CSR_SOURCE_DIR "/data/physical/propellants.json"));
+    const auto restore = qScopeGuard(
+        []
+        {
+            csr::Database::setProjectDataLocation(u":/data"_s);
+            csr::setPhysicalBurnFile(u":/data/physical/propellants.json"_s);
+        });
+    csr::Database db;
+    QVERIFY(db.open({}, dir.filePath(u"own.db"_s)));
+    const auto candidates = ps::candidates(db, true);
+    QVERIFY(candidates.size() > 50);
+    const auto n150 = std::ranges::find_if(candidates, [](const ps::Candidate &c) { return c.name == u"N150"; });
+    QVERIFY(n150 != candidates.end());
+    QCOMPARE(std::ranges::count_if(candidates, [](const ps::Candidate &c) { return c.name == u"N150"; }), 1);
+    QVERIFY(n150->Brp > 0.0);
+    const auto record = db.record(csr::Table::Propellant, n150->id);
+    QVERIFY(record);
+    const auto lf = csr::LoadFile::read(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"));
+    QVERIFY(lf);
+
+    for (const auto profile : {csr::CalibrationProfile::Physical, csr::CalibrationProfile::Original})
+    {
+        const csr::Calibration cal = csr::calibrationFor(profile);
+        // simulated the way a load with that powder and charge is
+        const auto simulated = [&](double charge_g)
+        {
+            csr::LoadFile load = *lf;
+            csr::applyPropellant(load, *record);
+            load.propellant.set(u"mc", charge_g);
+            return csr::simulate(csr::SimInput::fromLoad(load), cal);
+        };
+        const double step = 0.01 * csr::kGrainToGram;
+
+        const ps::Target pressure{.maxPressure_bar = 3000.0, .minLoadRatio = 0.0, .maxLoadRatio = 1.2};
+        const auto p = ps::search(*lf, *record, pressure, cal);
+        QVERIFY2(p, qPrintable(u"profile %1"_s.arg(static_cast<int>(profile))));
+        QVERIFY(p->physicalValues);
+        QCOMPARE(p->limit, ps::Limit::Pressure);
+        QVERIFY(p->result.maxPressure_bar <= 3000.0);
+        QCOMPARE_LT(std::abs(simulated(p->charge_g).maxPressure_bar - p->result.maxPressure_bar), 1e-6);
+        QVERIFY(simulated(p->charge_g + 3 * step).maxPressure_bar > 3000.0);  // no larger charge would do
+        const double steps = p->charge_g / step;
+        QCOMPARE_LT(std::abs(steps - std::round(steps)), 1e-6);
+
+        // a velocity target below that: reached, with less charge
+        const double v = p->result.muzzleVelocity_ms - 40.0;
+        ps::Target velocity = pressure;
+        velocity.velocity_ms = v;
+        const auto w = ps::search(*lf, *record, velocity, cal);
+        QVERIFY(w);
+        QCOMPARE(w->limit, ps::Limit::Velocity);
+        QVERIFY(w->charge_g < p->charge_g);
+        QCOMPARE_LT(std::abs(w->result.muzzleVelocity_ms - v), 1.0);
+        // out of reach within the pressure
+        velocity.velocity_ms = p->result.muzzleVelocity_ms + 40.0;
+        QVERIFY(!ps::search(*lf, *record, velocity, cal));
+
+        // a full case as the limit, and the filters
+        ps::Target ratio = pressure;
+        ratio.maxLoadRatio = 0.5;
+        const auto r = ps::search(*lf, *record, ratio, cal);
+        QVERIFY(r);
+        QCOMPARE(r->limit, ps::Limit::LoadRatio);
+        QCOMPARE_LT(std::abs(r->result.loadRatio - 0.5), 0.001);
+        ratio.minLoadRatio = 0.51;
+        QVERIFY(!ps::search(*lf, *record, ratio, cal));
+        ps::Target burnt = pressure;
+        burnt.minBurnt = p->result.burntFraction + 0.01;
+        QVERIFY(!ps::search(*lf, *record, burnt, cal));
+        QVERIFY(!ps::search(*lf, *record, ps::Target{}, cal));
+    }
 }
 
 // Caldwell, ProChrono, FX Connect, Athlon Rangecraft, PressureTrace II and GRTrace (own sample data in the layouts of those files).

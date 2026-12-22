@@ -50,7 +50,7 @@ ctest --preset debug                   # core, gui (offscreen), projectdata, sim
   ladder), `physicalpowders` (`data/physical/propellants.json`, `calibers.json`), `loadbuilder`, `database` (own
   read-write DB ids >= 10,000,000; project records from `data/*/*.json` built in as `:/data`, ids 1,000,000..; the
   original's plain DB ATTACHed read-only, ids < 1,000,000; TEMP views = UNION ALL; writes touch only the own DB),
-  `projectdata`, `powderfit`, `burnfactors`, `units`, `report`/`wiki`/`reportformat`, `reference`, `language`.
+  `projectdata`, `powderfit`, `powdersearch`, `burnfactors`, `units`, `report`/`wiki`/`reportformat`, `reference`, `language`.
 - `src/app` — static lib `csrui` + executable: `MainWindow`, `LoadView`, `PropertyPanel`, charts, `MeasurementView`,
   `CartridgeView`/`ChamberView`, `ReportView`, dialogs, `theme`, `unitprefs`, `translation`, `TitleBar` (own title
   bar on Linux: use `MainWindow::mainMenu()`, not `menuBar()`).
@@ -68,7 +68,7 @@ ctest --preset debug                   # core, gui (offscreen), projectdata, sim
 
 Measurement tab extras (Labradar track files, pressure curves; the report shows only the selected series), ladder
 semantics, remaining tools of the original (unit calculator, shot group analysis, OBT, black powder calculator,
-cartridge designer, parametric powder search, plugin API), hollow-base drawing, notes/files tabs.
+cartridge designer, plugin API), hollow-base drawing, notes/files tabs.
 
 ## Skills: read the one for your task
 
