@@ -32,6 +32,7 @@
 class LoadView;
 class QAction;
 class QMenuBar;
+class QMimeData;
 class TitleBar;
 class QPushButton;
 class QTabWidget;
@@ -52,6 +53,11 @@ public:
     ~MainWindow() override;
 
     bool openLoad(const QString &file);
+    // Files another start of the program asked for (SingleInstance): opens them and brings the window to the front. Waits until no dialog
+    // is open.
+    void openRequested(const QStringList &files);
+    // The local load files (*.csrload, *.grtload) of a drag; empty: nothing this program opens.
+    [[nodiscard]] static QStringList loadFilesOf(const QMimeData *data);
     // The loads of the last session: their files are remembered when the program is closed (saveSession), reopened at the next start
     // when the option is set (restoreSession: files that are gone are skipped, the tab that was shown is shown again).
     void saveSession() const;
@@ -89,6 +95,8 @@ public:
     int importBullets(const QString &path = {});
 
 protected:
+    // Load files dragged onto the window: seen before the input fields, which would take them as text.
+    bool eventFilter(QObject *watched, QEvent *event) override;
     void closeEvent(QCloseEvent *event) override;
     void changeEvent(QEvent *event) override;
     void paintEvent(QPaintEvent *event) override;

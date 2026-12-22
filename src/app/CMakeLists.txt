@@ -68,6 +68,8 @@ add_library(csrui STATIC
     laddercells.h
     roundedcard.h
     savefile.h
+    singleinstance.h
+    singleinstance.cpp
     titlebar.h
     windowborder.h
     dialogframe.h

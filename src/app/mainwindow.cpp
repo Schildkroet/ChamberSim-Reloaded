@@ -48,6 +48,7 @@
 #include <QCloseEvent>
 #include <QDesktopServices>
 #include <QDir>
+#include <QDropEvent>
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -56,6 +57,7 @@
 #include <QStyle>
 #include <QVBoxLayout>
 #include <QMenuBar>
+#include <QMimeData>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QWindow>
@@ -70,6 +72,7 @@
 #include <QStatusBar>
 #include <QTabBar>
 #include <QTabWidget>
+#include <QTimer>
 #include <QUrl>
 
 using namespace Qt::StringLiterals;
@@ -161,6 +164,9 @@ MainWindow::MainWindow(QWidget *parent)
                 m_tabs->removeTab(i);
                 view->deleteLater();
             });
+
+    setAcceptDrops(true);
+    qApp->installEventFilter(this);
 
     createActions();
     setCustomTitleBar(TitleBar::stored());
@@ -477,6 +483,59 @@ bool MainWindow::openLoad(const QString &file)
     addLoadTab(owned.release());  // the tab widget owns it now
     addRecentFile(path);
     return true;
+}
+
+QStringList MainWindow::loadFilesOf(const QMimeData *data)
+{
+    QStringList files;
+    if (!data) return files;
+    for (const QUrl &url : data->urls())
+    {
+        const QString path = url.toLocalFile();
+        const QString suffix = QFileInfo(path).suffix();
+        for (const auto *known : {csr::kReloadSuffix, csr::kOriginalSuffix})
+            if (suffix.compare(QLatin1String(known), Qt::CaseInsensitive) == 0) files << path;
+    }
+    return files;
+}
+
+bool MainWindow::eventFilter(QObject *watched, QEvent *event)
+{
+    const auto type = event->type();
+    if (type == QEvent::DragEnter || type == QEvent::DragMove || type == QEvent::Drop)
+        if (const auto *widget = qobject_cast<QWidget *>(watched); widget && widget->window() == this)
+        {
+            auto *drop = static_cast<QDropEvent *>(event);
+            if (const QStringList files = loadFilesOf(drop->mimeData()); !files.isEmpty())
+            {
+                drop->setDropAction(Qt::CopyAction);
+                drop->accept();
+                // afterwards: a message box would block the program the files come from
+                if (type == QEvent::Drop)
+                    QTimer::singleShot(0, this,
+                                       [this, files]
+                                       {
+                                           for (const QString &f : files) openLoad(f);
+                                       });
+                return true;
+            }
+        }
+    return QMainWindow::eventFilter(watched, event);
+}
+
+void MainWindow::openRequested(const QStringList &files)
+{
+    if (QApplication::activeModalWidget())
+    {
+        QApplication::alert(this);
+        QTimer::singleShot(300, this, [this, files] { openRequested(files); });
+        return;
+    }
+    for (const QString &f : files) openLoad(f);
+    setWindowState(windowState() & ~Qt::WindowMinimized);
+    raise();
+    activateWindow();
+    QApplication::alert(this);  // where the system does not let a program take the focus
 }
 
 bool MainWindow::openDatabase(const QString &originalPath, bool complain)

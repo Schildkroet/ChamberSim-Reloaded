@@ -28,6 +28,7 @@
 #include <QSplitter>
 #include <QSignalSpy>
 #include <QDir>
+#include <QDropEvent>
 #include <QFile>
 #include <QFileInfo>
 #include <QDialog>
@@ -37,6 +38,8 @@
 #include <QMenu>
 #include <QMenuBar>
 #include <QMessageBox>
+#include <QMimeData>
+#include <QThread>
 #include <QSpinBox>
 #include <QChartView>
 #include <QChart>
@@ -78,6 +81,7 @@
 #include "appfont.h"
 #include "cartridgeview.h"
 #include "chargeview.h"
+#include "singleinstance.h"
 #include "chamberview.h"
 #include "curvechart.h"
 #include "photoview.h"
@@ -214,6 +218,8 @@ private slots:
     void grtFilesCanUseGrtOriginal();
     void databasePowderValuesAreNotWrittenToGrtFiles();
     void grtDataThatIsNotSimulatedIsPointedOut();
+    void loadFilesCanBeDropped();
+    void secondStartHandsItsFilesOver();
     void overallLengthAndSeatingDepthStayInStep();
     void recordDialogShowsReadableFieldsInUserUnits();
     void recordsAreAddedCopiedEditedAndDeleted();
@@ -438,6 +444,78 @@ void GuiTest::grtDataThatIsNotSimulatedIsPointedOut()
     QVERIFY(view.save(path));
     const auto saved = csr::LoadFile::read(path);
     QVERIFY(saved && csr::hasGasLeakage(*saved) && csr::hasCustomLadderSteps(*saved));
+}
+
+void GuiTest::loadFilesCanBeDropped()
+{
+    MainWindow w;
+    w.show();
+    auto *tabs = qobject_cast<QTabWidget *>(w.centralWidget());
+    QVERIFY(tabs);
+    const int before = tabs->count();
+    const auto drag = [&](QWidget *target, const QMimeData &mime)
+    {
+        QDragEnterEvent enter(QPoint(5, 5), Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
+        enter.ignore();
+        QApplication::sendEvent(target, &enter);
+        if (!enter.isAccepted()) return false;
+        QDropEvent drop(QPointF(5, 5), Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(target, &drop);
+        return true;
+    };
+    QMimeData other;
+    other.setUrls({QUrl::fromLocalFile(u"/x/report.pdf"_s), QUrl(u"https://example.org/a.csrload"_s)});
+    QVERIFY(MainWindow::loadFilesOf(&other).isEmpty());
+    QVERIFY(!drag(&w, other));
+
+    QMimeData load;
+    load.setUrls({QUrl::fromLocalFile(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"))});
+    QVERIFY(drag(&w, load));
+    QTRY_COMPARE(tabs->count(), before + 1);
+    // over an input field: opened too, not typed into the field
+    auto *edit = w.findChild<QLineEdit *>();
+    QVERIFY(edit);
+    const QString text = edit->text();
+    load.setUrls({QUrl::fromLocalFile(QStringLiteral(CSR_FIXTURE_DIR "/measurements.grtload"))});
+    QVERIFY(drag(edit, load));
+    QTRY_COMPARE(tabs->count(), before + 2);
+    QCOMPARE(edit->text(), text);
+}
+
+void GuiTest::secondStartHandsItsFilesOver()
+{
+    QTemporaryDir dir;
+    auto first = std::make_unique<SingleInstance>(dir.path());
+    QVERIFY(first->tryBecomeFirst());
+    QStringList got;
+    int requests = 0;
+    connect(first.get(), &SingleInstance::requested, this,
+            [&](const QStringList &files)
+            {
+                got << files;
+                ++requests;
+            });
+    SingleInstance second(dir.path());
+    QVERIFY(!second.tryBecomeFirst());
+    // the first one answers from its event loop: the second one waits in a thread, as it would in its own process
+    const auto send = [&](const QStringList &files)
+    {
+        bool sent = false;
+        std::unique_ptr<QThread> t(QThread::create([&] { sent = SingleInstance(dir.path()).sendToFirst(files, 5000); }));
+        t->start();
+        while (!t->wait(10)) QCoreApplication::processEvents();
+        return sent;
+    };
+    QVERIFY(send({u"/a/ü 1.csrload"_s, u"/b/2.grtload"_s}));
+    QCOMPARE(got, (QStringList{u"/a/ü 1.csrload"_s, u"/b/2.grtload"_s}));
+    QVERIFY(send({}));  // started without a file: only to the front
+    QCOMPARE(requests, 2);
+
+    // no one listens: the second start notices, leaves nothing behind and can take over
+    first.reset();
+    QVERIFY(!second.sendToFirst({u"/c.csrload"_s}, 60));
+    QVERIFY(QDir(dir.path()).entryList({u"*.request"_s}).isEmpty());
+    QVERIFY(second.tryBecomeFirst());
 }
 
 void GuiTest::grtFilesCanUseGrtOriginal()

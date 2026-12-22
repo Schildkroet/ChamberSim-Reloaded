@@ -7,6 +7,9 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
 
 ### Added and changed
 
+- **Open loads by drag and drop.** Drop one or several `*.csrload` or `*.grtload` files anywhere on the window.
+- **One program window.** Opening a load file while the program is running (double click, second start) shows it in the running
+  program instead of starting another one. `--new-instance`, or any other command line option, still starts a second one.
 - **Caliber 8.6 Blackout (8.6 BLK).** Case and chamber dimensions, rifling and the maximum pressure (62,000 psi =
   4275 bar) from SAAMI's drawing of 2026; the case capacity (47.8 grain H₂O) is estimated from the outline like for the
   other calibers, so measure your own brass for best results.

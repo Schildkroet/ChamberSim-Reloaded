@@ -20,6 +20,7 @@
 #include "disclaimer.h"
 #include "mainwindow.h"
 #include "session.h"
+#include "singleinstance.h"
 #include "solverprefs.h"
 #include "appfont.h"
 #include "log.h"
@@ -29,6 +30,7 @@
 
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QFileInfo>
 #include <QIcon>
 #include <QTimer>
 
@@ -78,13 +80,27 @@ int main(int argc, char *argv[])
     const QCommandLineOption logOpt(QStringLiteral("log-level"),
                                     QStringLiteral("log level for this run: debug, info, warning, error or off (overrides the settings)"),
                                     QStringLiteral("level"));
-    cli.addOptions({dbOpt, refOpt, shotOpt, tabOpt, resultTabOpt, inputTabOpt, langOpt, themeOpt, unitsOpt, calibrationOpt, logOpt});
+    const QCommandLineOption newInstanceOpt(
+        QStringLiteral("new-instance"),
+        QStringLiteral("start another program window even if one is running (any other option does so too)"));
+    cli.addOptions(
+        {newInstanceOpt, dbOpt, refOpt, shotOpt, tabOpt, resultTabOpt, inputTabOpt, langOpt, themeOpt, unitsOpt, calibrationOpt, logOpt});
     cli.process(a);
     csr::log::Config logConfig = csr::log::storedConfig();
     if (cli.isSet(logOpt))
         if (const auto level = csr::log::levelFromName(cli.value(logOpt))) logConfig.level = *level;
     csr::log::setConfig(logConfig);
     csr::log::installMessageHandler();
+    // a second start hands its files to the running program; options are meant for a program of their own
+    SingleInstance instance;
+    const bool first = cli.optionNames().isEmpty() && instance.tryBecomeFirst();
+    if (cli.optionNames().isEmpty() && !first)
+    {
+        QStringList files;
+        for (const QString &f : cli.positionalArguments()) files << QFileInfo(f).absoluteFilePath();
+        if (instance.sendToFirst(files)) return 0;
+        LOG_Warn() << "The running program does not answer: starting another one";
+    }
     LOG_Info() << "ChamberSim Reloaded" << CSR_VERSION << "started";
     appfont::apply(a, appfont::storedSize());  // the platform font is remembered before the first change
     translation::install(a, cli.value(langOpt));
@@ -108,6 +124,7 @@ int main(int argc, char *argv[])
     for (const QString &f : loads) w.openLoad(f);
     if (loads.isEmpty() && !cli.isSet(shotOpt) && session::reopen()) w.restoreSession();  // Settings > Start-up
     if (cli.isSet(refOpt) && !loads.isEmpty()) w.overlayReference(cli.value(refOpt));
+    QObject::connect(&instance, &SingleInstance::requested, &w, &MainWindow::openRequested);
     w.show();
     // the safety notice over the main window, once it is on the screen (not in the screenshot mode: no one to answer it)
     if (!cli.isSet(shotOpt))

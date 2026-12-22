@@ -38,6 +38,12 @@ can also give files on the command line. Each load gets its own tab,
 named after the file. The file dialog offers three filters: all loads,
 `.csrload` only, and the original’s `.grtload` only.
 
+- Load files can also be dropped anywhere on the program window.
+
+- If the program is already running, a file opened from the file manager
+  (or a second start) appears in the running window. Start the program
+  with `--new-instance` for a second, independent window.
+
 - A load that is already open is not opened twice; its tab is shown
   instead.
 

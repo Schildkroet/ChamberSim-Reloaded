@@ -284,6 +284,9 @@ with the defaults of the new selection.
 \menu{File}\sep\ui{Open load\dots} (Ctrl+O) opens one or several files at once; you can also give files on the command line. Each load gets its own tab,
 named after the file. The file dialog offers three filters: all loads, \file{.csrload} only, and the original's \file{.grtload} only.
 \begin{itemize}
+  \item Load files can also be dropped anywhere on the program window.
+  \item If the program is already running, a file opened from the file manager (or a second start) appears in the running window. Start the program
+        with \texttt{-{}-new-instance} for a second, independent window.
   \item A load that is already open is not opened twice; its tab is shown instead.
   \item \menu{File}\sep\ui{Open recent} lists the last 12 loads. An entry whose file has disappeared or cannot be read is removed from the list.
   \item If a file cannot be read, a message names the file and the reason.
