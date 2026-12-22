@@ -44,6 +44,8 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
 
 ### Fixed
 
+- **Changing the powder of a GRT file.** After *Use the database values…*, a different powder selected afterwards was replaced by the
+  file's old one when the load was saved as `*.grtload`.
 - **GRT files keep their gas leakage and custom ladder steps.** Both were lost without a word when such a load was saved. They now stay
   in the file, in `*.csrload` and in the `*.grtload` export. The program still does not simulate them; a banner in the load (and
   a warning of `csr_sim`) says so. Changing the charge step replaces the custom steps.

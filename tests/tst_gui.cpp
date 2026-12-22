@@ -467,6 +467,26 @@ void GuiTest::databasePowderValuesAreNotWrittenToGrtFiles()
     QCOMPARE(csr::LoadFile::read(path)->propellant.number(u"Ba"), ba + 0.1);
     QVERIFY(!view.isModified());
 
+    // a different powder selected after that is the user's choice: it is written
+    {
+        LoadView other;
+        other.setDatabase(&m_db);
+        QVERIFY(other.load(path));
+        QTimer::singleShot(0,
+                           []
+                           {
+                               if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget()))
+                                   box->button(QMessageBox::Yes)->click();
+                           });
+        emit other.findChild<QLabel *>(u"outdatedPowderNoticeText"_s)->linkActivated(u"powder"_s);
+        const int n140 = idOf(m_db, csr::Table::Propellant, u"pname = 'N140'"_s);
+        QVERIFY(n140 > 0);
+        QVERIFY(other.usePropellant(n140, 3.0));
+        const QString changed = dir.filePath(u"changed.grtload"_s);
+        QVERIFY(other.save(changed));
+        QCOMPARE(csr::LoadFile::read(changed)->propellant.text(u"pname"), u"N140"_s);
+    }
+
     // saved as *.csrload: the load takes the database's current values, so it simulates correctly when it is opened again
     const QString own = dir.filePath(u"load.csrload"_s);
     QVERIFY(view.save(own));

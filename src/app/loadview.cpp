@@ -637,7 +637,14 @@ bool LoadView::save(const QString &path, QString *error)
             }
     }
     // powder values replaced by the database's are not written to a *.grtload: the file keeps the values it came with
-    if (m_powderUpdated && !m_grtPowder.entries().empty() && csr::formatForPath(path) == csr::FileFormat::Original)
+    // (only while it is still that powder: a different one selected since is the user's choice)
+    const auto powderKey = [](const csr::EntryList &p)
+    {
+        QString key = p.text(u"mname").toLower() + u'\n' + p.text(u"pname").toLower();
+        return key.remove(u' ');  // the original writes "RS 40", the project data "RS40"
+    };
+    if (m_powderUpdated && !m_grtPowder.entries().empty() && powderKey(m_grtPowder) == powderKey(m_file.propellant) &&
+        csr::formatForPath(path) == csr::FileFormat::Original)
     {
         const QStringList mine = {u"mc"_s, u"pt"_s, u"laddercnt"_s, u"laddermc"_s};  // the load's own settings, not powder values
         QMap<QString, QString> settings;
