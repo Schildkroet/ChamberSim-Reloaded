@@ -10,6 +10,7 @@ fitted with, so their calibration stays valid); the others are fitted relative t
 start pressure = type value * (V / 3 cm3)^-k with one exponent k for all types (a primer's gas fills a small case to a higher pressure).
 Residuals: velocity / 3 % and pressure / 13 % (the scatter of the tables), soft-L1. --split train fits on every cartridge but each 4th of
 the sorted list and reports the held-out ones; the result is printed per class (rifle; pistol and revolver = C.I.P. table IV).
+The values of the small pistol types follow the cartridges and powders of their few loads, not the primer (docs/SOLVER.md, primer types).
 """
 import argparse, csv, glob, json, os, subprocess, sys, tempfile
 import numpy as np

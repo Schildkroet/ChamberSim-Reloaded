@@ -54,7 +54,7 @@ bool completeTail(EntryList &projectile, double previousDiameter = 0.0);
 bool followCaseLength(EntryList &caliber, EntryList &projectile, double previousLength);
 
 // Adds the entries primer and psadd (primer.h) to a load without them: the caliber's usual primer and ps - 250 bar, so its start
-// pressure stays the same. True if added.
+// pressure stays the same. A load without the references psref and primerref gets its own values as references. True if primer or psadd was added.
 bool ensurePrimer(LoadFile &load);
 // Attaches the caliber record a load names to a load without a <caliberfile> block. True if attached.
 bool attachCaliberRecord(LoadFile &load, const QVariantMap &record);
@@ -66,7 +66,8 @@ bool ensureSebert(LoadFile &load);
 void updateStartPressure(LoadFile &load);
 // The start pressure [bar] of a load's caliber section: 250 bar + psadd, or ps for a section without psadd.
 [[nodiscard]] double loadStartPressure_bar(const EntryList &caliber);
-// The physical model's addition to it: the primer type's start pressure - 250 bar (0 without psadd and for shotshells).
+// The physical model's addition to it: the primer type's start pressure - 250 bar (0 without psadd and for shotshells). A change to or from a
+// small pistol primer does not count: the cartridge's usual primer (primerref) gives the value.
 [[nodiscard]] double primerOffset_bar(const EntryList &caliber);
 
 // Replaces one component of a load by a database record and keeps the user's other values; `resetDependent` resets the charge and

@@ -310,9 +310,12 @@ bool ensurePrimer(LoadFile &lf)
             if (e->name == QLatin1String(f.name)) e->descr = QString::fromLatin1(f.descr);
     if (lf.caliber.find(u"primer") && lf.caliber.find(u"psadd"))
     {
-        // a load of format 1: the reference is its current additional start pressure, so its results stay exactly the same
-        if (!lf.caliber.find(u"psref") && !lf.caliber.flag(u"shotshell"))
-            setAfter(lf.caliber, u"psadd", u"psref", lf.caliber.text(u"psadd"));
+        // an older load: the references are its current values, so its results stay exactly the same
+        if (!lf.caliber.flag(u"shotshell"))
+        {
+            if (!lf.caliber.find(u"psref")) setAfter(lf.caliber, u"psadd", u"psref", lf.caliber.text(u"psadd"));
+            if (!lf.caliber.find(u"primerref")) setAfter(lf.caliber, u"psref", u"primerref", lf.caliber.text(u"primer"));
+        }
         return false;
     }
     const QString primer = lf.caliber.find(u"primer") ? lf.caliber.text(u"primer") : primerOfCaliber(caliberRecordOf(lf));
@@ -321,6 +324,7 @@ bool ensurePrimer(LoadFile &lf)
     setAfter(lf.caliber, u"ps", u"primer", primer);
     setAfter(lf.caliber, u"primer", u"psadd", fmt(ps - kReferenceStartPressure_bar));
     setAfter(lf.caliber, u"psadd", u"psref", fmt(ps - kReferenceStartPressure_bar));
+    setAfter(lf.caliber, u"psref", u"primerref", primer);
     updateStartPressure(lf);
     LOG_Debug() << "Load: primer" << primer << "and additional start pressure" << lf.caliber.text(u"psadd") << "added";
     return true;
@@ -370,7 +374,10 @@ double loadStartPressure_bar(const EntryList &caliber)
 double primerOffset_bar(const EntryList &caliber)
 {
     if (!caliber.find(u"psadd") || caliber.flag(u"shotshell")) return 0.0;
-    return primerStartPressure_bar(caliber.text(u"primer"), caliber.number(u"casevol")) - kReferenceStartPressure_bar;
+    const QString own = caliber.text(u"primer");
+    const QString usual = caliber.text(u"primerref");
+    const bool keepUsual = isPrimerCode(usual) && (isSmallPistolPrimer(own) || isSmallPistolPrimer(usual));
+    return primerStartPressure_bar(keepUsual ? usual : own, caliber.number(u"casevol")) - kReferenceStartPressure_bar;
 }
 
 void updateStartPressure(LoadFile &lf)
@@ -388,7 +395,8 @@ void applyCaliber(LoadFile &lf, const QVariantMap &caliber, const QStringList &c
     setFields(lf.caliber, caliberFields(caliber));
     fillCaliberFile(lf, caliber, caliberColumns);
     ensurePrimer(lf);
-    lf.caliber.set(u"primer", primerOfCaliber(caliber));  // the new cartridge's usual primer; the start pressure stays
+    // the new cartridge's usual primer; the start pressure stays
+    for (const auto key : {u"primer", u"primerref"}) lf.caliber.set(key, primerOfCaliber(caliber));
     if (resetDependent)
     {
         lf.gun.set(u"xe", defaultBarrelLength_mm(caliber));
@@ -450,7 +458,7 @@ LoadFile buildLoad(const QVariantMap &caliber, const QVariantMap &projectile, co
     QVariantMap cal = caliberFields(caliber);
     cal.insert(u"oal"_s, fmt(num(caliber, "L3") + num(projectile, "glen") - p.seatingDepth_mm));
     cal.insert(u"ps"_s, fmt(startPressureOf(projectile)));
-    cal.insert(u"primer"_s, primerOfCaliber(caliber));
+    for (const QString &key : {u"primer"_s, u"primerref"_s}) cal.insert(key, primerOfCaliber(caliber));
     cal.insert(u"psadd"_s, fmt(startPressureOf(projectile) - kReferenceStartPressure_bar));
     cal.insert(u"psref"_s, fmt(startPressureOf(projectile) - kReferenceStartPressure_bar));
     fill(lf.caliber, spec::kCaliber, cal);

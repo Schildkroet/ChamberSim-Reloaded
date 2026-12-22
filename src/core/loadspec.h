@@ -48,6 +48,8 @@ inline constexpr Field kCaliber[] = {
     {"psadd", "bar", "decimal", "additional start pressure (bullet, crimp, case)"},
     // psadd of the load as it was made or opened (hidden): the handgun start pressure counts changes of psadd and primer against it (solver.h)
     {"psref", "bar", "decimal", "reference additional start pressure"},
+    // the cartridge's usual primer (hidden): its start pressure counts instead of a small pistol primer's (primerOffset_bar, loadbuilder.h)
+    {"primerref", "", "string", "usual primer of the cartridge"},
     {"shotshell", "", "boolean", "true if shotshell"},
 };
 

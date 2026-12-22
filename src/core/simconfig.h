@@ -50,7 +50,7 @@ struct SimInput
     double startPressure_bar{250.0};
     double primerOffset_bar{};  // start pressure of the load's primer type - 250 bar: added by the physical model only (primer.h)
     double maxPressure_bar{};   // permitted maximum (CIP), informative only
-    // Start pressure of the same load without the user's changes (psadd 0, the caliber's usual primer), primer offset included; 0: unknown. The
+    // Start pressure of the same load without the user's changes (psadd = psref), primer offset included; 0: unknown. The
     // handgun start pressure floor (Calibration::handgunStartFraction) keeps the changes of the load's start pressure from being swallowed.
     double neutralStartPressure_bar{};
     bool handgunStartApplied{};  // set by the solver: the handgun start pressure is resolved, do not apply the floor again

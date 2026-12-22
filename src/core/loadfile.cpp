@@ -127,10 +127,10 @@ bool isShotPart(const Entry &e)
     return e.name == u"shothull" || e.name == u"shotwad" || e.name == u"shotprimer";
 }
 
-// The primer, the additional start pressure and its reference (loadbuilder.h): in the caliber section of a *.csrload, not in the export (its ps has the sum).
+// The primer, the additional start pressure and their references (loadbuilder.h): in the caliber section of a *.csrload, not in the export (its ps has the sum).
 bool isPrimerEntry(const Entry &e)
 {
-    return e.name == u"primer" || e.name == u"psadd" || e.name == u"psref";
+    return e.name == u"primer" || e.name == u"psadd" || e.name == u"psref" || e.name == u"primerref";
 }
 
 // The bullet material (loadspec.h): in the projectile section of a *.csrload, not in the export (the original has no such input).

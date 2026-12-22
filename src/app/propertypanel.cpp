@@ -112,7 +112,9 @@ const QList<Choice> *choicesFor(const QString &key)
         for (const csr::PrimerType &t : csr::kPrimerTypes)
         {
             const QString code = QString::fromLatin1(t.code);
-            primer.push_back({code, withStart(csr::primerName(code), code), {}});
+            // the small pistol types have no start pressure of their own (primerOffset_bar)
+            const QString name = csr::primerName(code);
+            primer.push_back({code, csr::isSmallPistolPrimer(code) ? name : withStart(name, code), {}});
         }
         return &primer;
     }
@@ -130,9 +132,9 @@ const QList<Choice> *choicesFor(const QString &key)
 // the original uses the distance either way (measured, batch 10).
 bool hiddenField(const QString &key)
 {
-    return key == u"gjumpUnlock" || key == u"gfrictionUnlock" || key == u"physRef" ||
-           key ==
-               u"psref";  // psref: the reference of the additional start pressure; gfrictionUnlock: the friction always applies; physRef: the burn values the physical ones belong to
+    // psref, primerref: the references of the additional start pressure and the primer; gfrictionUnlock: the friction always applies;
+    // physRef: the burn values the physical ones belong to
+    return key == u"gjumpUnlock" || key == u"gfrictionUnlock" || key == u"physRef" || key == u"psref" || key == u"primerref";
 }
 
 QString tipFor(const QList<Choice> &list, const QString &code)

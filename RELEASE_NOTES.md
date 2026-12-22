@@ -18,6 +18,11 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
   tables. Overall rifle accuracy is about the same (velocity 4.7 %, pressure 12.2 % rms on all published loads); pistol and revolver
   loads are unchanged.
 
+- **Physical Model: a small pistol primer no longer changes the result.** Changing from a standard to a magnum small pistol primer
+  lowered the simulated pressure by 8-12 % in cartridges such as the .327 Federal Magnum, .22 Hornet and .32-20. The published loads show no
+  such effect: the difference came from the cartridges and powders of the fit. The start pressure now stays that of the cartridge's usual
+  primer. Loads with the usual primer give the same results as before.
+
 - **Copper bullets start at 300 bar.** Monolithic copper bullets (Barnes TSX/TTSX/LRX, Hornady CX/GMX, ...) now start at 300 bar
   instead of 350, which brings their pressure 3 % down to about right; CNC-turned lead-free bullets with driving bands (Fox, Hasler,
   Sax, Styria Arms AERO, GPA) keep 250 bar. Loads with these bullets give somewhat lower pressures than before.

@@ -367,8 +367,10 @@ The Sebert factor (0 to 1) is kept as the file has it, 0 included. The Original 
 usual primer of the caliber. The start pressure, the gas pressure at which the bullet starts to move, is 250\,bar plus the \ui{Additional Start
 Pressure} for the bullet, the crimp and the case, as in the original program; a new load takes it from the bullet record (its start pressure
 minus 250\,bar). Only the physical model uses the primer: it adds the difference between the primer type's start pressure and 250\,bar (fitted to
-Hodgdon's published loads: Large Rifle 250\,bar, the others 230 to 450\,bar). For pistol and revolver cartridges the physical model starts at no
-less than 0.3 times the maximum permitted pressure (the floor). Changes of the \ui{Additional Start Pressure} and of the primer type against the
+Hodgdon's published loads: Large Rifle 250\,bar, the others 230 to 450\,bar). The two small pistol types are an exception: the published loads show no effect of
+a change between them and another primer, so such a change does not alter the result; the cartridge's usual primer gives the start pressure. In pistol
+and revolver cartridges the other types do not count either, except below about 1000\,bar permitted pressure. For pistol and revolver cartridges the physical model starts at no
+less than 0.3 times the maximum permitted pressure (the floor). Changes of the \ui{Additional Start Pressure} against the
 load as it was made or opened are added on top of the floor, bar for bar: with 50\,bar more additional start pressure the bullet starts 50\,bar
 higher. A load that you have not changed gives the same result as without this rule. Selecting another projectile makes its start pressure the new
 reference. Loads of earlier versions and of the original keep their start pressure exactly: the start pressure they have when opened is their

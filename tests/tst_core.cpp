@@ -157,6 +157,7 @@ private slots:
     void replacingTheBulletUpdatesGeometry();
     void replacingTheCaliberCanResetDependentValues();
     void primerGivesTheStartPressure();
+    void smallPistolPrimerSwapChangesNothing();
     void sebertBetweenZeroAndOneIsKept();
     void leadBulletSlidesMoreEasily();
 };
@@ -2302,8 +2303,11 @@ void CoreTest::loadBuilderMatchesOriginal()
     for (const auto sel : {&csr::LoadFile::caliber, &csr::LoadFile::gun, &csr::LoadFile::projectile, &csr::LoadFile::propellant})
     {
         std::vector<csr::Entry> a = (built.*sel).entries();
-        std::erase_if(a, [](const csr::Entry &e)
-                      { return e.name == u"primer" || e.name == u"psadd" || e.name == u"psref" || e.name == u"gmaterial"; });
+        std::erase_if(a,
+                      [](const csr::Entry &e) {
+                          return e.name == u"primer" || e.name == u"psadd" || e.name == u"psref" || e.name == u"primerref" ||
+                                 e.name == u"gmaterial";
+                      });
         const auto &b = ((*orig).*sel).entries();
         QCOMPARE(a.size(), b.size());
         for (std::size_t i = 0; i < a.size(); ++i)
@@ -3317,6 +3321,61 @@ void CoreTest::primerGivesTheStartPressure()
     }
     csr::setPrimerFile(file);
     QVERIFY(std::abs(csr::primerStartPressure_bar(u"LR"_s, 12.0) - 150.0) < 1e-9);
+}
+
+// The published loads show no effect of the small pistol primer types: a change to or from them keeps the start pressure of the cartridge's
+// usual primer, in rifle and in handgun cartridges. The other types keep their own.
+void CoreTest::smallPistolPrimerSwapChangesNothing()
+{
+    csr::setPrimerFile(QStringLiteral(CSR_SOURCE_DIR "/data/physical/primers.json"));  // the test has no built-in project data
+    const auto restore = qScopeGuard([] { csr::setPrimerFile(QStringLiteral(":/data/physical/primers.json")); });
+    QVERIFY(csr::primerStartPressure_bar(u"SP"_s, 1.0) != csr::primerStartPressure_bar(u"SPM"_s, 1.0));
+    const QVariantMap bullet{{u"mname"_s, u"Test"_s}, {u"pname"_s, u"FMJ"_s}, {u"gdia"_s, 7.92}, {u"glen"_s, 14.0}, {u"gmass"_s, 100.0}};
+    const QVariantMap powder{{u"mname"_s, u"Test"_s}, {u"pname"_s, u"P"_s}, {u"Ba"_s, 2.0},   {u"Qex"_s, 3800.0},
+                             {u"k"_s, 1.24},          {u"pc"_s, 1600.0},    {u"pcd"_s, 700.0}};
+    const auto caliber = [](const QString &type, const QString &primer, double pmax) -> QVariantMap
+    {
+        return {{u"cipname"_s, u"Test"_s}, {u"ciptype"_s, type}, {u"primer"_s, primer}, {u"P1"_s, 8.6}, {u"L3"_s, 30.0}, {u"V"_s, 19.0},
+                {u"c_Z"_s, 7.92},          {u"c_Q"_s, 49.0},     {u"Pmax"_s, pmax},     {u"G1"_s, 7.95}};
+    };
+    const csr::Calibration physical = csr::calibrationFor(csr::CalibrationProfile::Physical);
+    const auto pressure = [&](csr::LoadFile lf, const QString &primer)
+    {
+        lf.caliber.set(u"primer", primer);
+        const csr::SimResult r = csr::simulate(csr::SimInput::fromLoad(lf), physical);
+        return r.ok() ? r.maxPressure_bar : 0.0;
+    };
+    csr::LoadParams params;
+    params.charge_g = 0.3;
+    for (const auto &[type, usual, pmax] : {std::tuple{u"2 rimmed"_s, u"SPM"_s, 3100.0}, std::tuple{u"2 rimmed"_s, u"SP"_s, 3100.0},
+                                            std::tuple{u"2 rimmed"_s, u"SR"_s, 3100.0},
+                                            // a handgun cartridge whose floor (0.29 x 1000 bar) is below the type's start pressure
+                                            std::tuple{u"4 pistol/revolver"_s, u"SP"_s, 1000.0}})
+    {
+        const csr::LoadFile lf = csr::buildLoad(caliber(type, usual, pmax), bullet, powder, params);
+        QCOMPARE(lf.caliber.text(u"primerref"), usual);
+        const double base = pressure(lf, usual);
+        QVERIFY(base > 0.0);
+        QCOMPARE(pressure(lf, u"SP"_s), base);
+        QCOMPARE(pressure(lf, u"SPM"_s), base);
+        if (usual != u"SR") QCOMPARE(pressure(lf, u"SR"_s), base);
+        else QVERIFY(pressure(lf, u"SRM"_s) != base);  // small rifle types keep their own values
+        // kept in the own format, not in the export
+        QCOMPARE(csr::LoadFile::parse(lf.toXml(csr::FileFormat::Reload))->caliber.text(u"primerref"), usual);
+        QVERIFY(!csr::LoadFile::parse(lf.toXml(csr::FileFormat::Original))->caliber.find(u"primerref"));
+    }
+    // a load without the reference: its own primer becomes it, the result stays
+    csr::LoadFile old = csr::buildLoad(caliber(u"2 rimmed"_s, u"SPM"_s, 3100.0), bullet, powder, params);
+    old.caliber.set(u"primer", u"SP"_s);
+    std::erase_if(old.caliber.entries(), [](const csr::Entry &e) { return e.name == u"primerref"; });
+    const double before = pressure(old, u"SP"_s);
+    QVERIFY(!csr::ensurePrimer(old));
+    QCOMPARE(old.caliber.text(u"primerref"), u"SP"_s);
+    QCOMPARE(pressure(old, u"SP"_s), before);
+    QCOMPARE(pressure(old, u"SPM"_s), before);
+    // another cartridge brings its own usual primer
+    csr::applyCaliber(old, caliber(u"1 rimless"_s, u"SR"_s, 4000.0), {}, false);
+    QCOMPARE(old.caliber.text(u"primerref"), u"SR"_s);
 }
 
 // Every Sebert factor in 0..1 (0 included) is kept when a load is opened and used as it is; values outside become 0.25. A new load of a

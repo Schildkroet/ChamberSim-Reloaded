@@ -85,6 +85,11 @@ bool isPrimerCode(const QString &code)
     return std::ranges::any_of(kPrimerTypes, [&](const PrimerType &t) { return code == QLatin1String(t.code); });
 }
 
+bool isSmallPistolPrimer(const QString &code)
+{
+    return code == u"SP" || code == u"SPM";
+}
+
 QString primerName(const QString &code)
 {
     for (const PrimerType &t : kPrimerTypes)

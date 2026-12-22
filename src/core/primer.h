@@ -48,6 +48,8 @@ inline constexpr std::array<PrimerType, 9> kPrimerTypes{{{"SP", "Small Pistol"},
 inline constexpr double kReferenceStartPressure_bar = 250.0;  // psadd and gpressure are relative to it
 
 [[nodiscard]] bool isPrimerCode(const QString &code);
+// Small Pistol or Small Pistol Magnum: the published loads show no effect of these types (docs/SOLVER.md), the model does not count a change.
+[[nodiscard]] bool isSmallPistolPrimer(const QString &code);
 // The translated name of a type ("Small Rifle Magnum"); an unknown code is returned as it is.
 [[nodiscard]] QString primerName(const QString &code);
 // The usual primer of a caliber record: its column primer, else from the case (size from P1, magnum case types, BMG); rimfire and

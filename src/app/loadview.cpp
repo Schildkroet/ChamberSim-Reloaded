@@ -587,7 +587,7 @@ bool LoadView::load(const QString &path, QString *error)
         // the caliber's record names its usual primer (the file's copy of the record is older than that column)
         if (const auto primer = m_db ? m_db->caliberPrimer(m_file.caliberFile.text(u"cipname")) : std::nullopt;
             primer && csr::isPrimerCode(*primer) && !m_file.caliber.flag(u"shotshell"))
-            m_file.caliber.set(u"primer", *primer);
+            for (const auto key : {u"primer", u"primerref"}) m_file.caliber.set(key, *primer);
         LOG_Info() << "Primer" << m_file.caliber.text(u"primer") << "added to" << path;
     }
     rebuildPanels();

@@ -22,7 +22,7 @@
   (neutral against the published loads: 0.00-0.01 points).
 
   **The start resistance is a fitted term, not an engraving force** (2026-10-17). It is `engravingShare x start pressure x bore area`,
-  decaying over the **bearing length**; the start pressure is the model's release threshold and is `0.3 x pMax` for handguns (changes of psadd and primer against the load's reference `psref` are added to it, `handgunStartGain` 1), so the term
+  decaying over the **bearing length**; the start pressure is the model's release threshold and is `0.3 x pMax` for handguns (changes of psadd against the load's reference `psref` are added to it, `handgunStartGain` 1), so the term
   gives pistols 2-4 times the start resistance of rifles. That scaling is what the published loads are fitted with. Replacing it with a
   physical engraving (absolute 150-300 bar x bore area, decaying over 0.2-2 mm) or adding case-neck friction (stress x pi x D x the
   remaining seating depth) does not improve the fit: with the Ba of every powder refitted for each variant (all published loads, fit
@@ -184,6 +184,17 @@
   classes), the bullet start values checked (refitted they are not better on held-out powders: velocity 3.45 -> 3.37 %, pressure 10.26 ->
   10.67 %; kept). The primer start pressures per type were checked too: the rifle types make no measurable difference (held-out 4.50 / 12.61 %
   with all at 250 bar, 4.47 / 12.70 % refitted); `primers.json` stays.
+
+  **Primer types: small pistol primers are not modelled** (2026-12-22). The values SP 446 and SPM 299 bar of `primers.json` do not measure the
+  primer. In the fit of 2026-10-21 the handgun floor hid them in the 9 mm Luger, .40 S&W, .38 Special, .357 SIG and .357 Magnum; SPM rests on 114
+  loads of the .327 Federal Magnum alone, SP on 149 loads of the .32 H&R, .327 Federal, 22TCM and .32-20. No two published loads of one source
+  differ only in the primer, and Hodgdon's .327 loads with the two types share no powder. Refitted per cartridge the value follows the cartridge
+  (.327 Federal SP about 640, SPM 200 bar; .32-20 both about 700 bar). Taken as a primer effect they made a magnum primer *lower* the pressure
+  by 8-12 % (.327 Federal, .22 Hornet, 22TCM, .357 Maximum, .32-20). So a change to or from a small pistol primer keeps the start pressure of the
+  cartridge's usual primer (hidden load entry `primerref`), and in handguns the other types are hidden by the floor (except below about 1000 bar
+  permitted pressure, where it is lower than their values). Loads with the usual primer, and with
+  them all accuracy figures, are unchanged. A real effect needs measurements of the same load with both primers. The large pistol values (232 and
+  250 bar) come from the same fit and are not checked.
 
   All clean published loads, velocity / pressure rms (bias), the same loads for both models:
 

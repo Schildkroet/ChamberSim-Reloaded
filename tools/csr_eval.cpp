@@ -176,7 +176,7 @@ int main(int argc, char *argv[])
         // optional column primer_type: the load's primer instead of the caliber's usual one
         if (const QString primer = row.value(u"primer_type"_s); csr::isPrimerCode(primer))
         {
-            lf.caliber.set(u"primer", primer);
+            for (const auto entry : {u"primer", u"primerref"}) lf.caliber.set(entry, primer);  // the type's own value (fit_primers.py)
             csr::updateStartPressure(lf);
         }
         return lf;

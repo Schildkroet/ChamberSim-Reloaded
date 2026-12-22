@@ -219,7 +219,7 @@ int main(int argc, char *argv[])
         csr::LoadFile lf = csr::buildLoad(*cal, bullet, powder, p, calColumns);
         if (const QString primer = row.value(u"primer_type"_s); csr::isPrimerCode(primer))
         {
-            lf.caliber.set(u"primer"_s, primer);
+            for (const auto entry : {u"primer", u"primerref"}) lf.caliber.set(entry, primer);
             csr::updateStartPressure(lf);
         }
         csr::SimInput input = csr::SimInput::fromLoad(lf);
