@@ -213,6 +213,7 @@ private slots:
     void solverCalibrationIsChosenInTheSettings();
     void grtFilesCanUseGrtOriginal();
     void databasePowderValuesAreNotWrittenToGrtFiles();
+    void grtDataThatIsNotSimulatedIsPointedOut();
     void overallLengthAndSeatingDepthStayInStep();
     void recordDialogShowsReadableFieldsInUserUnits();
     void recordsAreAddedCopiedEditedAndDeleted();
@@ -402,6 +403,41 @@ void GuiTest::databasePowderValuesAreNotWrittenToGrtFiles()
     QVERIFY(std::abs(saved->propellant.number(u"Ba") - (ba + 0.1)) > 1e-9);
     QCOMPARE(saved->propellant.number(u"mc"), lf.propellant.number(u"mc"));  // the charge stays
     QVERIFY(!view.isModified());
+}
+
+void GuiTest::grtDataThatIsNotSimulatedIsPointedOut()
+{
+    auto lf = *csr::LoadFile::read(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"));
+    lf.propellant.set(u"laddercnt", 3.0);
+    lf.propellant.set(u"laddermc", 0.05);
+    QTemporaryDir dir;
+    const QString path = dir.filePath(u"load.grtload"_s);
+    QVERIFY(lf.write(path));
+    LoadView view;
+    QVERIFY(view.load(path));
+    auto *banner = view.findChild<QWidget *>(u"ignoredDataNotice"_s);
+    auto *text = view.findChild<QLabel *>(u"ignoredDataNoticeText"_s);
+    QVERIFY(banner && text && banner->isHidden());
+
+    lf.gun.setExtraXml(u"<leakagegroup><leakage><var name=\"position\" value=\"300\"/></leakage></leakagegroup>"_s);
+    lf.propellant.setExtraXml(u"<laddersteps><var name=\"mcstep\" value=\"0.02\" unit=\"g\"/></laddersteps>"_s);
+    QVERIFY(lf.write(path));
+    QVERIFY(view.load(path));
+    QVERIFY(!banner->isHidden());
+    QVERIFY(text->text().contains(u"Gas leakage"_s) && text->text().contains(u"Custom ladder steps"_s));
+
+    // another charge keeps the custom steps, a new charge step replaces them; undo brings them back
+    auto *charge = view.findChild<ChargeView *>();
+    QVERIFY(charge);
+    emit charge->edited(u"mc"_s, u"3.0"_s);
+    QVERIFY(text->text().contains(u"Custom ladder steps"_s));
+    emit charge->edited(u"laddermc"_s, u"0.04"_s);
+    QVERIFY(text->text().contains(u"Gas leakage"_s) && !text->text().contains(u"Custom ladder steps"_s));
+    view.undo();
+    QVERIFY(text->text().contains(u"Custom ladder steps"_s));
+    QVERIFY(view.save(path));
+    const auto saved = csr::LoadFile::read(path);
+    QVERIFY(saved && csr::hasGasLeakage(*saved) && csr::hasCustomLadderSteps(*saved));
 }
 
 void GuiTest::grtFilesCanUseGrtOriginal()

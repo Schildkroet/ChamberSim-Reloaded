@@ -308,7 +308,8 @@ The format is chosen by the file name's extension. A \texttt{.csrload} carries a
 
 \paragraph{Opening an original file.} A \file{.grtload} file is read completely, including the measurements, notes and pictures of its appendix. Because the program
 saves only in its own format, \ui{Save} on such a load works like \ui{Save as\dots}: it suggests the same name with the extension \file{.csrload}. The original file
-is never changed.
+is never changed. Two things such a file can have are kept but not simulated, and an orange banner says so: openings in the barrel (gas leakage), and a charge
+difference of its own for each ladder step. The program uses the same charge step for the whole ladder; changing it removes the custom steps.
 
 \paragraph{Exporting for the original program.} In \ui{Save as\dots} choose the filter \emph{Original GRT loads, without the data of ChamberSim Reloaded}
 (or type a name ending in \file{.grtload}). The exported file can be opened in Gordon's Reloading Tool. It leaves out what that program does not know:

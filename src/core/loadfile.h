@@ -23,6 +23,7 @@
 #include <QStringView>
 
 #include <optional>
+#include <utility>
 #include <vector>
 
 namespace csr
@@ -61,8 +62,14 @@ public:
     [[nodiscard]] const std::vector<Entry> &entries() const noexcept { return m_entries; }
     std::vector<Entry> &entries() noexcept { return m_entries; }
 
+    // The section's other child elements, verbatim: data of the original this program does not use (<leakagegroup> in <gun>,
+    // <laddersteps> in <propellant>). Written back unchanged in both formats.
+    [[nodiscard]] const QString &extraXml() const noexcept { return m_extraXml; }
+    void setExtraXml(QString xml) { m_extraXml = std::move(xml); }
+
 private:
     std::vector<Entry> m_entries;
+    QString m_extraXml;
 };
 
 // The two file formats of a load. *.csrload is this program's own (<ChamberSimReloaded format="2"><load>), *.grtload is the
@@ -108,5 +115,12 @@ struct LoadFile
     [[nodiscard]] bool write(const QString &path, QString *error = nullptr) const;
     [[nodiscard]] QByteArray toXml(FileFormat format = FileFormat::Reload) const;
 };
+
+// Data of the original that is kept in the file but not simulated: openings in the barrel (gas leakage), and a charge difference of its
+// own for every ladder step (this program uses the same one, laddermc, for all of them).
+[[nodiscard]] bool hasGasLeakage(const LoadFile &load);
+[[nodiscard]] bool hasCustomLadderSteps(const LoadFile &load);
+// Removes the custom steps: the original would use them instead of a charge step that was changed here.
+void removeCustomLadderSteps(LoadFile &load);
 
 }  // namespace csr

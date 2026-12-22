@@ -235,6 +235,9 @@ int main(int argc, char *argv[])
             err << path << ": " << error << "\n";
             return 2;
         }
+        if (csr::hasGasLeakage(*lf)) err << path << ": warning: the gas leakage of this load is not simulated\n";
+        if (!cli.isSet(u"ladder-step"_s) && lf->propellant.number(u"laddercnt") >= 2.0 && csr::hasCustomLadderSteps(*lf))
+            err << path << ": warning: the custom ladder steps of this load are not used, every step has the same charge difference\n";
         csr::attachPhysicalBurn(lf->propellant);
         csr::ensureShotParts(lf->caliber);
 

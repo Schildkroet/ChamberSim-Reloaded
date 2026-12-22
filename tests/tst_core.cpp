@@ -78,6 +78,7 @@ private slots:
     void loadFileRoundTrip();
     void loadFileKeepsAppendix();
     void loadFileFormats();
+    void loadFileKeepsLeakageAndLadderSteps();
     void measurementReadsTheOriginalsBlock();
     void measurementWritesBackWithoutLosingData();
     void measurementSeveralBlocks();
@@ -339,6 +340,58 @@ void CoreTest::loadFileFormats()
     QString err;
     QVERIFY(!csr::LoadFile::parse("<other/>", &err));
     QVERIFY(!err.isEmpty());
+}
+
+void CoreTest::loadFileKeepsLeakageAndLadderSteps()
+{
+    // data of the original that this program does not simulate: child elements of <gun> and <propellant>
+    QFile f(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"));
+    QVERIFY(f.open(QIODevice::ReadOnly));
+    const QByteArray plain = f.readAll();
+    const auto none = csr::LoadFile::parse(plain);
+    QVERIFY(none && !csr::hasGasLeakage(*none) && !csr::hasCustomLadderSteps(*none));
+
+    QByteArray xml = plain;
+    xml.replace("</gun>", "<leakagegroup><leakage><var name=\"position\" value=\"300\" unit=\"mm\"/>"
+                          "<var name=\"name\" value=\"A &amp; B\"/></leakage></leakagegroup></gun>");
+    xml.replace("</propellant>", "<laddersteps><var name=\"mcstep\" value=\"0.05\" unit=\"g\"/>"
+                                 "<var name=\"mcstep\" value=\"0.02\" unit=\"g\"/></laddersteps></propellant>");
+    auto lf = csr::LoadFile::parse(xml);
+    QVERIFY(lf);
+    QCOMPARE(lf->gun.entries().size(), none->gun.entries().size());
+    lf->propellant.set(u"physBa", u"0.55"_s);  // the <physical> section shares the list: the steps must not be written twice
+
+    for (const auto format : {csr::FileFormat::Reload, csr::FileFormat::Original})
+    {
+        const QByteArray out = lf->toXml(format);
+        QCOMPARE(out.count("<leakagegroup>"), 1);
+        QCOMPARE(out.count("<laddersteps>"), 1);
+        QCOMPARE(out.count("mcstep"), 2);
+        QVERIFY(out.indexOf("<leakagegroup>") > out.indexOf("<gun>") && out.indexOf("</leakagegroup>") < out.indexOf("</gun>"));
+        QVERIFY(out.indexOf("<laddersteps>") > out.indexOf("<propellant>"));
+        QVERIFY(out.indexOf("</laddersteps>") < out.indexOf("</propellant>"));
+        const auto back = csr::LoadFile::parse(out);
+        QVERIFY(back && csr::hasGasLeakage(*back) && csr::hasCustomLadderSteps(*back));
+        QCOMPARE(back->gun.extraXml(), lf->gun.extraXml());  // the escaped name too
+        QCOMPARE(back->propellant.extraXml(), lf->propellant.extraXml());
+    }
+
+    csr::removeCustomLadderSteps(*lf);
+    QVERIFY(!csr::hasCustomLadderSteps(*lf));
+    QVERIFY(csr::hasGasLeakage(*lf));
+    QVERIFY(!lf->toXml().contains("laddersteps"));
+
+    // empty groups (uniform steps, no opening) are kept but say nothing; the steps can also be an encoded input
+    xml = plain;
+    xml.replace("</gun>", "<leakagegroup/></gun>");
+    xml.replace("</propellant>", "<laddersteps/></propellant>");
+    auto other = csr::LoadFile::parse(xml);
+    QVERIFY(other && !csr::hasGasLeakage(*other) && !csr::hasCustomLadderSteps(*other));
+    QVERIFY(other->toXml(csr::FileFormat::Original).contains("<laddersteps/>"));
+    other->propellant.set(u"laddersteps", u"<grtladder><laddersteps><var name=\"mcstep\" value=\"0.05\"/></laddersteps></grtladder>"_s);
+    QVERIFY(csr::hasCustomLadderSteps(*other));
+    csr::removeCustomLadderSteps(*other);
+    QVERIFY(!other->propellant.find(u"laddersteps"));
 }
 
 void CoreTest::loadFileKeepsAppendix()

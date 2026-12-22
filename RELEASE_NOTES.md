@@ -35,6 +35,9 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
 
 ### Fixed
 
+- **GRT files keep their gas leakage and custom ladder steps.** Both were lost without a word when such a load was saved. They now stay
+  in the file, in `*.csrload` and in the `*.grtload` export. The program still does not simulate them; a banner in the load (and
+  a warning of `csr_sim`) says so. Changing the charge step replaces the custom steps.
 - **Fitting a powder.** Applying a fit dropped the grain geometry of the Physical Model, and a fit that improved only the GRT values
   switched the powder's physical burn values off. A fit of z1 or z2 alone could also put z1 above z2.
 - **Ladder steps say why they failed.** Every failed step was called "charge too high"; it now also names a stuck bullet or invalid

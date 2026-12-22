@@ -269,6 +269,8 @@ LoadView::LoadView(QWidget *parent)
     , m_burnNoticeText(new QLabel)
     , m_outdatedNotice(new QWidget)
     , m_outdatedNoticeText(new QLabel)
+    , m_ignoredNotice(new QWidget)
+    , m_ignoredNoticeText(new QLabel)
     , m_comparison(new QLabel)
     , m_vivacity(new VivacityChart)
     , m_chart(new CurveChart)
@@ -385,6 +387,11 @@ LoadView::LoadView(QWidget *parent)
                 QStyle::SP_MessageBoxInformation);
     m_outdatedNoticeText->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::TextSelectableByMouse);
     connect(m_outdatedNoticeText, &QLabel::linkActivated, this, [this] { offerPowderUpdate(); });
+    m_ignoredNotice->setObjectName(u"ignoredDataNotice"_s);
+    m_ignoredNoticeText->setObjectName(u"ignoredDataNoticeText"_s);
+    setupBanner(m_ignoredNotice, m_ignoredNoticeText, QColor(theme::kOrangeFill), QColor(theme::kTextOnOrange),
+                QStyle::SP_MessageBoxInformation);
+    infoCol->addWidget(m_ignoredNotice);
     infoCol->addWidget(m_burnNotice);
     infoCol->addWidget(m_outdatedNotice);
     infoCol->addWidget(m_status);
@@ -635,7 +642,9 @@ bool LoadView::save(const QString &path, QString *error)
         QMap<QString, QString> settings;
         for (const QString &name : mine)
             if (const auto *e = m_file.propellant.find(name)) settings.insert(name, e->value);
+        const bool customSteps = csr::hasCustomLadderSteps(m_file);
         m_file.propellant = m_grtPowder;
+        if (!customSteps) csr::removeCustomLadderSteps(m_file);  // the charge step was changed since
         for (auto it = settings.cbegin(); it != settings.cend(); ++it) m_file.propellant.set(it.key(), it.value());
         m_powderUpdated = false;
         LOG_Info() << "Powder values of the database not written to" << path;
@@ -810,6 +819,8 @@ void LoadView::onValueEdited(int sectionId, const QString &key, const QString &t
     const double previousDiameter = m_file.projectile.number(u"Dbul");
     const double previousCaseLength = m_file.caliber.number(u"caselen");
     section(sectionId).set(key, text);
+    // the original would use its custom ladder steps instead of the new charge step
+    if (sectionId == Propellant && key == u"laddermc") csr::removeCustomLadderSteps(m_file);
     // a cartridge that becomes a shotshell gets the choices of its shell, wad and primer (and loses the metallic primer's rows)
     if (sectionId == Caliber && key == u"shotshell")
     {
@@ -992,6 +1003,20 @@ void LoadView::updateOutdatedNotice()
     text.replace(u"<a href=\"powder\">"_s, u"<a href=\"powder\" style=\"color:%1\">"_s.arg(QLatin1String(theme::kTextOnOrange)));
     m_outdatedNoticeText->setText(text);
     m_outdatedNotice->show();
+}
+
+void LoadView::updateIgnoredNotice()
+{
+    QStringList texts;
+    if (csr::hasGasLeakage(m_file))
+        texts << tr("<b>Gas leakage is not simulated.</b> This load has openings in the barrel (gas leakage), which this program "
+                    "ignores: the results differ from Gordon's Reloading Tool. The data stays in the file.");
+    if (m_input.ladderCount >= 2 && csr::hasCustomLadderSteps(m_file))
+        texts << tr("<b>Custom ladder steps are not used.</b> This load has its own charge difference for each ladder step; this "
+                    "program uses the same charge step for all of them, so the charges can differ from Gordon's Reloading Tool. The "
+                    "custom steps stay in the file until you change the charge step.");
+    m_ignoredNoticeText->setText(texts.join(u"<br>"_s));
+    m_ignoredNotice->setVisible(!texts.isEmpty());
 }
 
 void LoadView::offerPowderUpdate()
@@ -1351,6 +1376,7 @@ void LoadView::showResult()
     m_overpressure->hide();
     m_burnNotice->hide();
     updateOutdatedNotice();
+    updateIgnoredNotice();
     m_values[0]->setStyleSheet({});
     const auto clearAll = [&]
     {

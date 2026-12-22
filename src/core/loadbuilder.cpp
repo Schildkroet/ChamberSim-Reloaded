@@ -141,7 +141,7 @@ QVariantMap caliberFields(const QVariantMap &caliber)
 
 void fillCaliberFile(LoadFile &lf, const QVariantMap &caliber, const QStringList &caliberColumns)
 {
-    lf.caliberFile.entries().clear();
+    lf.caliberFile = {};
     const QStringList columns = !caliberColumns.isEmpty() ? caliberColumns : QStringList(caliber.keys());
     for (const QString &col : columns)
     {

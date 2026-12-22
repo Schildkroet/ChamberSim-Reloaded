@@ -144,6 +144,7 @@ private:
     void rebuildPanels();
     [[nodiscard]] int closestPowderRecord(bool projectOnly) const;  // the database record the powder values differ from (0: none / current)
     void updateOutdatedNotice();  // shows or hides the banner for powder values that differ from the database record
+    void updateIgnoredNotice();   // shows or hides the banner for data of the original that is not simulated
     void offerPowderUpdate();     // asks whether the load takes the current values of the database record
     void offerPhysicalBurn();     // asks whether the load takes the Physical Model's burn values of its powder
     void onValueEdited(int sectionId, const QString &key, const QString &text);
@@ -221,6 +222,8 @@ private:
     QWidget *m_outdatedNotice;  // orange banner: the powder values of the load differ from the database record of that powder
     QLabel *m_outdatedNoticeText;
     int m_outdatedRecordId{0};
+    QWidget *m_ignoredNotice;  // orange banner: the GRT file has data that is kept but not simulated (gas leakage, custom ladder steps)
+    QLabel *m_ignoredNoticeText;
     // the powder section as the opened *.grtload had it, and whether the database values replaced it since: a save to *.grtload
     // keeps the original's values (the original program must keep calculating with the values the file came with)
     csr::EntryList m_grtPowder;

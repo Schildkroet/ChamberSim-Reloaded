@@ -105,13 +105,62 @@ void copyChildren(QXmlStreamReader &r, QXmlStreamWriter &w)
     }
 }
 
+// Copies the current element with its content to the writer.
+void copyElement(QXmlStreamReader &r, QXmlStreamWriter &w)
+{
+    w.writeStartElement(r.name().toString());
+    w.writeAttributes(r.attributes());
+    copyChildren(r, w);
+    w.writeEndElement();
+}
+
+// The entries of a section; its other elements are kept as they are (EntryList::extraXml).
 void readList(QXmlStreamReader &r, EntryList &list, QStringView childTag)
 {
+    QByteArray extra;
+    QXmlStreamWriter w(&extra);
     while (r.readNextStartElement())
     {
-        if (r.name() == childTag) list.entries().push_back(readEntry(r.attributes()));
-        r.skipCurrentElement();
+        if (r.name() == childTag)
+        {
+            list.entries().push_back(readEntry(r.attributes()));
+            r.skipCurrentElement();
+        }
+        else copyElement(r, w);
     }
+    if (!extra.isEmpty()) list.setExtraXml(list.extraXml() + QString::fromUtf8(extra));
+}
+
+// Calls `visit(reader)` at the start of every top-level element of `xml` (it may read the element; the rest is skipped).
+template <class Visit>
+void forEachElement(const QString &xml, Visit visit)
+{
+    if (xml.isEmpty()) return;
+    QXmlStreamReader r(u"<a>"_s + xml + u"</a>"_s);
+    r.readNextStartElement();
+    while (r.readNextStartElement()) visit(r);
+}
+
+[[nodiscard]] bool isNamed(QStringView name, QStringView wanted)
+{
+    return name.compare(wanted, Qt::CaseInsensitive) == 0;
+}
+
+// True if an element `tag` of the section's other elements has a child `child` (an empty group says nothing).
+[[nodiscard]] bool hasGroupWith(const EntryList &list, QStringView tag, QStringView child)
+{
+    bool found = false;
+    forEachElement(list.extraXml(),
+                   [&](QXmlStreamReader &r)
+                   {
+                       const bool group = isNamed(r.name(), tag);
+                       while (r.readNextStartElement())
+                       {
+                           found |= group && isNamed(r.name(), child);
+                           r.skipCurrentElement();
+                       }
+                   });
+    return found;
 }
 
 // The data this program adds to the original's sections: the physical model's burn values of the propellant (physBa, physA0, ...) and
@@ -147,6 +196,8 @@ void writeList(QXmlStreamWriter &w, const QString &tag, const EntryList &list, c
     w.writeStartElement(tag);
     for (const Entry &e : list.entries())
         if (wanted(e)) writeEntry(w, childTag, e);
+    // the sections of this program's own data (`optional`) share their list with the original's section, which has the other elements
+    if (!optional) forEachElement(list.extraXml(), [&](QXmlStreamReader &r) { copyElement(r, w); });
     w.writeEndElement();
 }
 
@@ -371,6 +422,31 @@ bool LoadFile::write(const QString &path, QString *error) const
         return false;
     }
     return true;
+}
+
+bool hasGasLeakage(const LoadFile &load)
+{
+    return hasGroupWith(load.gun, u"leakagegroup", u"leakage");
+}
+
+bool hasCustomLadderSteps(const LoadFile &load)
+{
+    // an element, or (older files) an input with the encoded steps
+    return hasGroupWith(load.propellant, u"laddersteps", u"var") || load.propellant.text(u"laddersteps").contains(u"mcstep");
+}
+
+void removeCustomLadderSteps(LoadFile &load)
+{
+    QByteArray kept;
+    QXmlStreamWriter w(&kept);
+    forEachElement(load.propellant.extraXml(),
+                   [&](QXmlStreamReader &r)
+                   {
+                       if (isNamed(r.name(), u"laddersteps")) r.skipCurrentElement();
+                       else copyElement(r, w);
+                   });
+    load.propellant.setExtraXml(QString::fromUtf8(kept));
+    std::erase_if(load.propellant.entries(), [](const Entry &e) { return e.name == u"laddersteps"; });
 }
 
 }  // namespace csr

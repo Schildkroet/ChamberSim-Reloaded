@@ -71,6 +71,11 @@ A `.grtload` file is read completely, including the measurements, notes
 and pictures of its appendix. Because the program saves only in its own
 format, Save on such a load works like Save as…: it suggests the same
 name with the extension `.csrload`. The original file is never changed.
+Two things such a file can have are kept but not simulated, and an
+orange banner says so: openings in the barrel (gas leakage), and a
+charge difference of its own for each ladder step. The program uses the
+same charge step for the whole ladder; changing it removes the custom
+steps.
 
 Record export in the database (Export…) likewise adds `.json` to a name
 without a suffix.
