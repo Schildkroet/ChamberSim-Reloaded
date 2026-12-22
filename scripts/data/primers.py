@@ -1,6 +1,6 @@
 """Primer types of the program and the primer products of the published load tables.
 
-The program knows the primer by type (src/core/primer.h): SP, SPM, LP, LPM (small / large pistol, magnum), SR, SRM, LR, LRM (rifle) and
+The program knows the primer by type (src/core/ballistics/primer.h): SP, SPM, LP, LPM (small / large pistol, magnum), SR, SRM, LR, LRM (rifle) and
 BMG (.50 BMG). classify() maps the texts of the load tables ("CCI 450", "FED 205M, SR Match", "Large Rifle Magnum, Federal 215",
 "REM 9 1/2") to a type, or None. Federal's suffix M is Match (GM210M is a standard large rifle primer), not magnum.
 """

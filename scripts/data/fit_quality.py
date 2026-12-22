@@ -1,6 +1,6 @@
 """Quality (0..1, the propellant column Qlty) of a powder model fitted to published load data.
 
-Same scale as the original database (steps of 0.05, 0 = unknown). C++ twin: powderfit::fitQuality (src/core/powderfit.cpp).
+Same scale as the original database (steps of 0.05, 0 = unknown). C++ twin: powderfit::fitQuality (src/core/ballistics/powderfit.cpp).
 """
 
 

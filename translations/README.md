@@ -8,7 +8,7 @@ Translations: German (`de_DE`), French (`fr_FR`), Italian (`it_IT`), Spanish (`e
 Norwegian Bokmål (`nb_NO`; also chosen for the system languages `no` and `nn`).
 
 The labels of the input panels come from the load files (`descr="case volume"`). The known descriptions are
-translatable in the context `grt::fields` (src/core/fieldnames.cpp); there the translation is the finished label
+translatable in the context `grt::fields` (src/core/load/fieldnames.cpp); there the translation is the finished label
 (capitalised as the language needs, a part in brackets becomes the tooltip). Without a translation the English
 description is shown in title case.
 
@@ -28,7 +28,7 @@ translations and marks changed ones unfinished).
 
 ## How the language is chosen
 
-`translation::install()` (src/app/translation.cpp) picks, in order: the `--language` command-line
+`translation::install()` (src/app/preferences/translation.cpp) picks, in order: the `--language` command-line
 option, the saved choice from View > Language, the system UI languages. The first one with a
 translation wins (`de_AT` falls back to `de_DE`); otherwise `en_US`. The default `QLocale` follows the
 chosen language, so number formats match. The language menu applies after a restart.

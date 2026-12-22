@@ -17,7 +17,7 @@ Long form: `translations/README.md`.
 - File formats, XML/JSON keys, units inside `.csrload`/`.grtload`/`.db` stay untranslated and use `.` decimals.
 - Property names in panels are capitalised (Title Case); labels readable, not abbreviations nobody knows.
 - Input-panel labels come from the load files' `descr` attribute; their translations are in the context
-  `grt::fields` (`src/core/fieldnames.cpp`): there the translation is the finished label, a part in brackets becomes
+  `grt::fields` (`src/core/load/fieldnames.cpp`): there the translation is the finished label, a part in brackets becomes
   the tooltip.
 
 ## After changing strings
@@ -36,4 +36,4 @@ headless with `--language de_DE` (German is usually the longest: labels must sti
 ## Adding a language
 
 `CSR_LANGUAGES` in `CMakeLists.txt`, copy `ChamberSimReloaded_en_US.ts` with the new `language="xx_YY"` header, run
-`update_translations`, translate. The language appears in View > Language by itself (`src/app/translation.cpp`).
+`update_translations`, translate. The language appears in View > Language by itself (`src/app/preferences/translation.cpp`).

@@ -100,7 +100,7 @@ peak pressure    p_breech = p + mc * a / (4 A)                           (Lagran
 - **Heat loss:** turbulent pipe flow (Dittus-Boelter) over the chamber and the bore behind the bullet.
 
 The burn values of the powders come from fits to published loads, see [docs/SOLVER.md](docs/SOLVER.md); the code is in
-[src/core/solver.cpp](src/core/solver.cpp). **GRT Original** and **GRT Tuned** keep the structure of the model in the original program's documentation (Resal energy balance, vivacity burn law, Sebert's mass) with constants fitted to its results or to published loads; they are not the original's own algorithm.
+[src/core/ballistics/solver.cpp](src/core/ballistics/solver.cpp). **GRT Original** and **GRT Tuned** keep the structure of the model in the original program's documentation (Resal energy balance, vivacity burn law, Sebert's mass) with constants fitted to its results or to published loads; they are not the original's own algorithm.
 
 ## 🛠️ Building
 
@@ -114,7 +114,7 @@ cmake --preset release && cmake --build --preset release --parallel
 ctest --preset release
 ```
 
-All other commands (tests, screenshots, data tools, powder fits, calibration, release): [CHEATSHEET.md](docs/CHEATSHEET.md).
+Where things are: [project structure](docs/CONTRIBUTING.md#project-structure). All other commands (tests, screenshots, data tools, powder fits, calibration, release): [CHEATSHEET.md](docs/CHEATSHEET.md).
 
 
 The build runs `clang-format -i` (see `.clang-format`: Allman braces, 140 columns) on the sources before it

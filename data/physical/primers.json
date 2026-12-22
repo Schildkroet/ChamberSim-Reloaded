@@ -1,5 +1,5 @@
 {
- "note": "Start pressure [bar] of the primer types (src/core/primer.h), fitted with analysis/fit_primers.py to published loads that name their primer (velocities and pressures, physical model, powders' burn values kept). A load's start pressure is this plus its additional start pressure. Anchor LR=250. Generated - do not edit by hand.",
+ "note": "Start pressure [bar] of the primer types (src/core/ballistics/primer.h), fitted with analysis/fit_primers.py to published loads that name their primer (velocities and pressures, physical model, powders' burn values kept). A load's start pressure is this plus its additional start pressure. Anchor LR=250. Generated - do not edit by hand.",
  "primers": {
   "SP": 446.4,
   "SPM": 299.4,

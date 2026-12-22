@@ -376,7 +376,7 @@ H4831 / H4895 / Hybrid 100V / Varget, IMR 3031 / 4350 / 4895 / 7828, W760; 5449 
 | published (in the program) | 9.4 / 10.1 / 10.2 % | 3.4 / 3.5 / 3.4 % | 27 / 4.8 % |
 
 Several constants sit at their limits (kinetic factor 1.5, intrusion 0.3, initial gas 1.2) and the covolume and solid-volume terms go to zero: the
-profile is empirical. `calibrationFor(CalibrationProfile::Published)` in `src/core/solver.cpp` holds the values.
+profile is empirical. `calibrationFor(CalibrationProfile::Published)` in `src/core/ballistics/solver.cpp` holds the values.
 
 ### Powders with less data
 
@@ -442,7 +442,7 @@ cartridges and get records (`published_fit.py --maker Alliant --no-pressure --mi
 
 Every record written by `vv_to_json.py`, `published_fit.py` and `csr_fitpowder --out` gets the propellant column `Qlty` (the original's
 "Model quality", 0..1 in steps of 0.05, 0 = unknown): `(1 - velocity rms / 15 %)`, with pressures averaged with `(1 - pressure rms / 30 %)`,
-times `min(1, loads / 100)`. `scripts/data/fit_quality.py` and `powderfit::fitQuality` (`src/core/powderfit.cpp`) are the two implementations.
+times `min(1, loads / 100)`. `scripts/data/fit_quality.py` and `powderfit::fitQuality` (`src/core/ballistics/powderfit.cpp`) are the two implementations.
 The existing records were graded from the numbers in their descriptions (N150: 0.55-0.7, the Lovex powders with 20 loads and 7 % error: 0.05-0.2).
 
 ### Handgun start pressure (2026-10-08)

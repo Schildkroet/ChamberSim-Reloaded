@@ -20,7 +20,8 @@ cmake --preset debug && cmake --build --preset debug --parallel $(nproc)
 - The build runs clang-format on `src/`, `tests/`, `tools/*.cpp` first (`-DCSR_FORMAT_ON_BUILD=OFF` skips it). A
   diff that contains only formatting of code you did not touch: revert it.
 - Must compile with Qt 6.4.2 (see AGENTS.md); `-DCSR_UNITY_BUILD=ON` speeds up full builds.
-- New source files go into the source list of `src/core/CMakeLists.txt` or `src/app/CMakeLists.txt` (relative paths).
+- New source files go into the source list of `src/core/CMakeLists.txt` or `src/app/CMakeLists.txt` (relative paths,
+  in the subfolder they belong to; a new subfolder also goes into `CSR_CORE_DIRS` / `CSR_APP_DIRS`).
 
 ## Tests
 

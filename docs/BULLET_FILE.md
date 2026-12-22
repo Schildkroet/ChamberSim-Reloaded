@@ -82,4 +82,4 @@ shows the problems with the bullet's position in the file before anything is imp
 manufacturer, name and lot) are left out.
 
 Programs can write such a file with `csr::projectdata::toBulletFile` and read it with `readBulletFile`
-(`src/core/projectdata.h`); `scripts/data/bulletdata/bul_to_json.py` converts QuickLOAD bullet files to the record format.
+(`src/core/database/projectdata.h`); `scripts/data/bulletdata/bul_to_json.py` converts QuickLOAD bullet files to the record format.

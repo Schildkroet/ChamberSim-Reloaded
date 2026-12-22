@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fits the start pressure of every primer type (data/physical/primers.json, src/core/primer.h) to published loads that name their primer.
+"""Fits the start pressure of every primer type (data/physical/primers.json, src/core/ballistics/primer.h) to published loads that name their primer.
 
     fit_primers.py <csr_eval> samples.csv [samples2.csv ...] [--anchor LR=250] [--size none|volume] [--split train|all] [--write]
 
@@ -151,7 +151,7 @@ if test:
     report("all types at the anchor", test_parts, base, 0.0)
     report("fitted", test_parts, values, k)
 if args.write:
-    out = {"note": "Start pressure [bar] of the primer types (src/core/primer.h), fitted with analysis/fit_primers.py to published loads that name their "
+    out = {"note": "Start pressure [bar] of the primer types (src/core/ballistics/primer.h), fitted with analysis/fit_primers.py to published loads that name their "
                    "primer (velocities and pressures, physical model, powders' burn values kept). A load's start pressure is this plus its additional "
                    f"start pressure. Anchor {args.anchor}. Generated - do not edit by hand.",
            "primers": {t: round(v, 1) for t, v in values.items()}, "volumeExponent": round(k, 4), "referenceVolume_cm3": 3.0}

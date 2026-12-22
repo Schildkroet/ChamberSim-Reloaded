@@ -43,7 +43,9 @@ ctest --preset debug                   # core, gui (offscreen), projectdata, sim
 
 ## Layout
 
-- `src/core` — static lib `csrcore`, no widgets: `loadfile` (own `.csrload` = `<ChamberSimReloaded format="2"><load>`;
+Folder tree: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md#project-structure). Headers are included by name alone, so file names are unique.
+
+- `src/core` (`ballistics`, `load`, `database`, `report`, `common`) — static lib `csrcore`, no widgets: `loadfile` (own `.csrload` = `<ChamberSimReloaded format="2"><load>`;
   `.grtload` read, and written only as an export chosen by suffix, `formatForPath`; appendix kept verbatim),
   `chronograph` (files of chronographs and pressure systems), `measurement` (`<Measurement>` blocks: kg, m/s, bar),
   `simconfig` (`SimInput::fromLoad`), `solver` (profiles Original / Published / Physical, `Calibration` constants,
@@ -51,7 +53,8 @@ ctest --preset debug                   # core, gui (offscreen), projectdata, sim
   read-write DB ids >= 10,000,000; project records from `data/*/*.json` built in as `:/data`, ids 1,000,000..; the
   original's plain DB ATTACHed read-only, ids < 1,000,000; TEMP views = UNION ALL; writes touch only the own DB),
   `projectdata`, `powderfit`, `powdersearch`, `burnfactors`, `units`, `report`/`wiki`/`reportformat`, `reference`, `language`.
-- `src/app` — static lib `csrui` + executable: `MainWindow`, `LoadView`, `PropertyPanel`, charts, `MeasurementView`,
+- `src/app` (`mainwindow`, `load`, `charts`, `drawings`, `database`, `dialogs`, `preferences`, `style`, `common`) — static lib
+  `csrui` + executable: `MainWindow`, `LoadView`, `PropertyPanel`, charts, `MeasurementView`,
   `CartridgeView`/`ChamberView`, `ReportView`, dialogs, `theme`, `unitprefs`, `translation`, `TitleBar` (own title
   bar on Linux: use `MainWindow::mainMenu()`, not `menuBar()`).
 - `tools/*.cpp` — CLIs (`csr_sim`, `csr_fitpowder`, `csr_datacheck`, `csr_eval`, `grt_compare`, ...);

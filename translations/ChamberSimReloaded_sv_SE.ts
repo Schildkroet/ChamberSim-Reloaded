@@ -4,7 +4,7 @@
 <context>
     <name>BurnRateDialog</name>
     <message>
-        <location filename="../src/app/burnratedialog.cpp" line="+97"/>
+        <location filename="../src/app/dialogs/burnratedialog.cpp" line="+97"/>
         <source>All lots</source>
         <translation>Alla partier</translation>
     </message>
@@ -95,7 +95,7 @@
 <context>
     <name>CartridgeView</name>
     <message>
-        <location filename="../src/app/cartridgeview.cpp" line="+471"/>
+        <location filename="../src/app/drawings/cartridgeview.cpp" line="+471"/>
         <source>No cartridge data</source>
         <translation>Inga patrondata</translation>
     </message>
@@ -123,7 +123,7 @@
 <context>
     <name>ChamberView</name>
     <message>
-        <location filename="../src/app/chamberview.cpp" line="+182"/>
+        <location filename="../src/app/drawings/chamberview.cpp" line="+182"/>
         <source>No chamber data</source>
         <translation>Inga data för patronläget</translation>
     </message>
@@ -142,7 +142,7 @@
 <context>
     <name>ChargeView</name>
     <message>
-        <location filename="../src/app/chargeview.cpp" line="+103"/>
+        <location filename="../src/app/load/chargeview.cpp" line="+103"/>
         <source>1 (no ladder)</source>
         <translation>1 (ingen stege)</translation>
     </message>
@@ -223,7 +223,7 @@
 <context>
     <name>ChronographImportDialog</name>
     <message>
-        <location filename="../src/app/chronographimportdialog.cpp" line="+74"/>
+        <location filename="../src/app/dialogs/chronographimportdialog.cpp" line="+74"/>
         <source>Import chronograph file</source>
         <translation>Importera kronograffil</translation>
     </message>
@@ -285,7 +285,7 @@
 <context>
     <name>CurveChart</name>
     <message>
-        <location filename="../src/app/curvechart.cpp" line="+88"/>
+        <location filename="../src/app/charts/curvechart.cpp" line="+88"/>
         <source>Pressure</source>
         <translation>Tryck</translation>
     </message>
@@ -373,7 +373,7 @@
 <context>
     <name>DialogTitleBar</name>
     <message>
-        <location filename="../src/app/dialogframe.cpp" line="+114"/>
+        <location filename="../src/app/style/dialogframe.cpp" line="+114"/>
         <source>Close</source>
         <translation>Stäng</translation>
     </message>
@@ -381,7 +381,7 @@
 <context>
     <name>Disclaimer</name>
     <message>
-        <location filename="../src/app/disclaimer.cpp" line="+53"/>
+        <location filename="../src/app/mainwindow/disclaimer.cpp" line="+53"/>
         <source>Safety notice</source>
         <translation>Säkerhetsmeddelande</translation>
     </message>
@@ -414,7 +414,7 @@
 <context>
     <name>LadderTable</name>
     <message>
-        <location filename="../src/app/laddercells.h" line="+38"/>
+        <location filename="../src/app/load/laddercells.h" line="+38"/>
         <source>charge too high</source>
         <translation>för hög krutmängd</translation>
     </message>
@@ -437,30 +437,30 @@
 <context>
     <name>LoadView</name>
     <message>
-        <location filename="../src/app/loadview.cpp" line="+288"/>
-        <location line="+1233"/>
+        <location filename="../src/app/load/loadview.cpp" line="+288"/>
+        <location line="+1240"/>
         <source>Maximum pressure</source>
         <translation>Maxtryck</translation>
     </message>
     <message>
-        <location line="-1226"/>
-        <location line="+1227"/>
+        <location line="-1233"/>
+        <location line="+1234"/>
         <source>Muzzle pressure</source>
         <translation>Mynningstryck</translation>
     </message>
     <message>
-        <location line="-1234"/>
+        <location line="-1241"/>
         <source>Projectile energy</source>
         <translation>Kulans energi</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+1235"/>
+        <location line="+1242"/>
         <source>Muzzle velocity</source>
         <translation>Utgångshastighet</translation>
     </message>
     <message>
-        <location line="-1235"/>
+        <location line="-1242"/>
         <source>Barrel time (BT)</source>
         <translation>Tid i pipan (BT)</translation>
     </message>
@@ -513,12 +513,12 @@
     <message>
         <location line="+101"/>
         <location line="+84"/>
-        <location line="+862"/>
+        <location line="+869"/>
         <source>Charge</source>
         <translation>Krutmängd</translation>
     </message>
     <message>
-        <location line="-946"/>
+        <location line="-953"/>
         <source>Max. pressure</source>
         <translation>Max. tryck</translation>
     </message>
@@ -555,21 +555,21 @@
     <message>
         <location line="-158"/>
         <location line="+158"/>
-        <location line="+232"/>
+        <location line="+239"/>
         <location line="+658"/>
         <source>Projectile</source>
         <translation>Projektil</translation>
     </message>
     <message>
-        <location line="-1047"/>
+        <location line="-1054"/>
         <location line="+157"/>
-        <location line="+233"/>
+        <location line="+240"/>
         <location line="+658"/>
         <source>Propellant</source>
         <translation>Krut</translation>
     </message>
     <message>
-        <location line="-1108"/>
+        <location line="-1115"/>
         <location line="+218"/>
         <source>Select Caliber</source>
         <translation>Välj kaliber</translation>
@@ -588,12 +588,12 @@
     </message>
     <message>
         <location line="+14"/>
-        <location line="+252"/>
+        <location line="+259"/>
         <source>No database available</source>
         <translation>Ingen databas tillgänglig</translation>
     </message>
     <message>
-        <location line="-230"/>
+        <location line="-237"/>
         <source>Cartridge</source>
         <translation>Patron</translation>
     </message>
@@ -614,17 +614,17 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+748"/>
+        <location line="+755"/>
         <source>Measurements</source>
         <translation>Mätningar</translation>
     </message>
     <message>
-        <location line="-747"/>
+        <location line="-754"/>
         <source>Report</source>
         <translation>Rapport</translation>
     </message>
     <message>
-        <location line="+178"/>
+        <location line="+185"/>
         <source>Caliber / cartridge</source>
         <translation>Kaliber / patron</translation>
     </message>
@@ -675,7 +675,7 @@
         <translation>Sätt även pipans längd, sättdjup och krutmängd till den nya kaliberns standardvärden</translation>
     </message>
     <message>
-        <location line="-702"/>
+        <location line="-709"/>
         <source>%1 (C!)</source>
         <translation>%1 (C!)</translation>
     </message>
@@ -695,7 +695,7 @@
         <translation>Pipa</translation>
     </message>
     <message>
-        <location line="+511"/>
+        <location line="+518"/>
         <source>Show only bullets that fit the caliber</source>
         <translation>Visa bara kulor som passar kalibern</translation>
     </message>
@@ -970,13 +970,13 @@ Förbränningshastighet %2, formfunktion a0 %3, z1 %4, z2 %5. De ersätter den f
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/app/mainwindow.ui" line="+14"/>
-        <location filename="../src/app/mainwindow.cpp" line="+429"/>
+        <location filename="../src/app/mainwindow/mainwindow.ui" line="+14"/>
+        <location filename="../src/app/mainwindow/mainwindow.cpp" line="+429"/>
         <source>ChamberSim Reloaded</source>
         <translation>ChamberSim Reloaded</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="-337"/>
+        <location filename="../src/app/mainwindow/mainwindow.cpp" line="-337"/>
         <source>Calibers</source>
         <translation>Kalibrar</translation>
     </message>
@@ -1583,7 +1583,7 @@ Exportera den ändå?</translation>
 <context>
     <name>MeasurementChart</name>
     <message>
-        <location filename="../src/app/measurementchart.cpp" line="+79"/>
+        <location filename="../src/app/charts/measurementchart.cpp" line="+79"/>
         <source>Velocity (sim.)</source>
         <translation>Hastighet (sim.)</translation>
     </message>
@@ -1674,7 +1674,7 @@ Exportera den ändå?</translation>
 <context>
     <name>MeasurementView</name>
     <message>
-        <location filename="../src/app/measurementview.cpp" line="+149"/>
+        <location filename="../src/app/load/measurementview.cpp" line="+149"/>
         <source>New series</source>
         <translation>Ny serie</translation>
     </message>
@@ -2013,7 +2013,7 @@ Exportera den ändå?</translation>
 <context>
     <name>NewLoadDialog</name>
     <message>
-        <location filename="../src/app/newloaddialog.cpp" line="+89"/>
+        <location filename="../src/app/dialogs/newloaddialog.cpp" line="+89"/>
         <source>Show only bullets that fit the caliber</source>
         <translation>Visa bara kulor som passar kalibern</translation>
     </message>
@@ -2127,7 +2127,7 @@ Exportera den ändå?</translation>
 <context>
     <name>PhotoView</name>
     <message>
-        <location filename="../src/app/photoview.cpp" line="+41"/>
+        <location filename="../src/app/load/photoview.cpp" line="+41"/>
         <source>Overview</source>
         <translation>Översikt</translation>
     </message>
@@ -2165,7 +2165,7 @@ Exportera den ändå?</translation>
 <context>
     <name>PowderFitDialog</name>
     <message>
-        <location filename="../src/app/powderfitdialog.cpp" line="+65"/>
+        <location filename="../src/app/dialogs/powderfitdialog.cpp" line="+65"/>
         <source>Fit</source>
         <translation>Anpassa</translation>
     </message>
@@ -2331,7 +2331,7 @@ tryck Δ</translation>
 <context>
     <name>PowderSearchDialog</name>
     <message>
-        <location filename="../src/app/powdersearchdialog.cpp" line="+124"/>
+        <location filename="../src/app/dialogs/powdersearchdialog.cpp" line="+124"/>
         <source>Muzzle velocity:</source>
         <translation>Utgångshastighet:</translation>
     </message>
@@ -2490,7 +2490,7 @@ tryck Δ</translation>
 <context>
     <name>PropertyPanel</name>
     <message>
-        <location filename="../src/app/propertypanel.cpp" line="+73"/>
+        <location filename="../src/app/load/propertypanel.cpp" line="+73"/>
         <source>not specified (average)</source>
         <translation>inte angivet (medelvärde)</translation>
     </message>
@@ -2584,7 +2584,7 @@ tryck Δ</translation>
 <context>
     <name>QualityRow</name>
     <message>
-        <location filename="../src/app/qualityrow.cpp" line="+37"/>
+        <location filename="../src/app/database/qualityrow.cpp" line="+37"/>
         <source>Model quality:</source>
         <translation>Modellkvalitet:</translation>
     </message>
@@ -2603,7 +2603,7 @@ tryck Δ</translation>
 <context>
     <name>RecordDialog</name>
     <message>
-        <location filename="../src/app/recorddialog.cpp" line="+98"/>
+        <location filename="../src/app/database/recorddialog.cpp" line="+98"/>
         <source>caliber</source>
         <translation>kaliber</translation>
     </message>
@@ -2634,19 +2634,19 @@ tryck Δ</translation>
     </message>
     <message>
         <location line="+29"/>
-        <location filename="../src/app/recordviewdialog.cpp" line="+70"/>
+        <location filename="../src/app/database/recordviewdialog.cpp" line="+70"/>
         <source>flat base</source>
         <translation>plan bas</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/app/recordviewdialog.cpp" line="-2"/>
+        <location filename="../src/app/database/recordviewdialog.cpp" line="-2"/>
         <source>hollow base</source>
         <translation>hålbas</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/app/recordviewdialog.cpp" line="+1"/>
+        <location filename="../src/app/database/recordviewdialog.cpp" line="+1"/>
         <source>boat tail</source>
         <translation>boattail</translation>
     </message>
@@ -2774,7 +2774,7 @@ tryck Δ</translation>
 <context>
     <name>RecordViewDialog</name>
     <message>
-        <location filename="../src/app/recordviewdialog.cpp" line="+26"/>
+        <location filename="../src/app/database/recordviewdialog.cpp" line="+26"/>
         <source>Caliber</source>
         <translation>Kaliber</translation>
     </message>
@@ -2817,7 +2817,7 @@ tryck Δ</translation>
 <context>
     <name>ReportTemplateDialog</name>
     <message>
-        <location filename="../src/app/reporttemplatedialog.cpp" line="+47"/>
+        <location filename="../src/app/dialogs/reporttemplatedialog.cpp" line="+47"/>
         <source>Edit report template</source>
         <translation>Redigera rapportmall</translation>
     </message>
@@ -2840,7 +2840,7 @@ tryck Δ</translation>
 <context>
     <name>ReportView</name>
     <message>
-        <location filename="../src/app/reportview.cpp" line="+63"/>
+        <location filename="../src/app/load/reportview.cpp" line="+63"/>
         <source>Size of the report: scales text, tables and images (on screen and in print, preview and PDF)</source>
         <translation>Rapportens storlek: skalar text, tabeller och bilder (på skärmen och vid utskrift, förhandsgranskning och PDF)</translation>
     </message>
@@ -2886,7 +2886,7 @@ tryck Δ</translation>
 <context>
     <name>SaveFile</name>
     <message>
-        <location filename="../src/app/savefile.h" line="+34"/>
+        <location filename="../src/app/common/savefile.h" line="+34"/>
         <source>%1 already exists. Replace it?</source>
         <translation>%1 finns redan. Ersätta den?</translation>
     </message>
@@ -2894,7 +2894,7 @@ tryck Δ</translation>
 <context>
     <name>SettingsDialog</name>
     <message>
-        <location filename="../src/app/settingsdialog.cpp" line="+56"/>
+        <location filename="../src/app/dialogs/settingsdialog.cpp" line="+56"/>
         <source>Open the loads of the last session at start</source>
         <translation>Öppna laddningarna från förra sessionen vid start</translation>
     </message>
@@ -3087,7 +3087,7 @@ tryck Δ</translation>
 <context>
     <name>SolverPreferences</name>
     <message>
-        <location filename="../src/app/solverprefs.cpp" line="+77"/>
+        <location filename="../src/app/preferences/solverprefs.cpp" line="+77"/>
         <source>GRT Original</source>
         <translation>GRT Original</translation>
     </message>
@@ -3120,7 +3120,7 @@ tryck Δ</translation>
 <context>
     <name>TableBrowser</name>
     <message>
-        <location filename="../src/app/tablebrowser.cpp" line="+51"/>
+        <location filename="../src/app/database/tablebrowser.cpp" line="+51"/>
         <source>Your own record (can be changed)</source>
         <translation>Egen post (kan ändras)</translation>
     </message>
@@ -3194,7 +3194,7 @@ tryck Δ</translation>
 <context>
     <name>TitleBar</name>
     <message>
-        <location filename="../src/app/titlebar.cpp" line="+125"/>
+        <location filename="../src/app/style/titlebar.cpp" line="+125"/>
         <source>Minimize</source>
         <translation>Minimera</translation>
     </message>
@@ -3217,7 +3217,7 @@ tryck Δ</translation>
 <context>
     <name>UnitConverterDialog</name>
     <message>
-        <location filename="../src/app/unitconverterdialog.cpp" line="+45"/>
+        <location filename="../src/app/dialogs/unitconverterdialog.cpp" line="+45"/>
         <source>Length</source>
         <translation>Längd</translation>
     </message>
@@ -3311,7 +3311,7 @@ tryck Δ</translation>
 <context>
     <name>VivacityChart</name>
     <message>
-        <location filename="../src/app/vivacitychart.cpp" line="+41"/>
+        <location filename="../src/app/charts/vivacitychart.cpp" line="+41"/>
         <source>Burn rate Ba·φ(z)</source>
         <translation>Förbränningshastighet Ba·φ(z)</translation>
     </message>
@@ -3324,7 +3324,7 @@ tryck Δ</translation>
 <context>
     <name>about</name>
     <message numerus="yes">
-        <location filename="../src/app/about.cpp" line="+49"/>
+        <location filename="../src/app/mainwindow/about.cpp" line="+49"/>
         <source>%Ln caliber(s)</source>
         <translation>
             <numerusform>%Ln kaliber</numerusform>
@@ -3421,7 +3421,7 @@ tryck Δ</translation>
 <context>
     <name>csr</name>
     <message>
-        <location filename="../src/core/chronograph.cpp" line="+112"/>
+        <location filename="../src/core/load/chronograph.cpp" line="+112"/>
         <location line="+560"/>
         <source>Series %1</source>
         <translation>Serie %1</translation>
@@ -3487,7 +3487,7 @@ tryck Δ</translation>
 <context>
     <name>csr::LoadFile</name>
     <message>
-        <location filename="../src/core/loadfile.cpp" line="+276"/>
+        <location filename="../src/core/load/loadfile.cpp" line="+276"/>
         <source>Not a ChamberSim Reloaded or GRT load file</source>
         <translation>Inte en laddningsfil från ChamberSim Reloaded eller GRT</translation>
     </message>
@@ -3500,7 +3500,7 @@ tryck Δ</translation>
 <context>
     <name>csr::dbfields</name>
     <message>
-        <location filename="../src/core/dbfields.cpp" line="+55"/>
+        <location filename="../src/core/database/dbfields.cpp" line="+55"/>
         <location line="+52"/>
         <location line="+22"/>
         <source>Name</source>
@@ -3877,7 +3877,7 @@ tryck Δ</translation>
 <context>
     <name>csr::fieldhelp</name>
     <message>
-        <location filename="../src/core/fieldnames.cpp" line="+118"/>
+        <location filename="../src/core/load/fieldnames.cpp" line="+118"/>
         <source>Name of the cartridge.</source>
         <translation>Patronens namn.</translation>
     </message>
@@ -4588,7 +4588,7 @@ tryck Δ</translation>
 <context>
     <name>csr::primer</name>
     <message>
-        <location filename="../src/core/primer.cpp" line="+42"/>
+        <location filename="../src/core/ballistics/primer.cpp" line="+42"/>
         <source>Small Pistol</source>
         <translation>Small Pistol</translation>
     </message>
@@ -4636,7 +4636,7 @@ tryck Δ</translation>
 <context>
     <name>csr::reference</name>
     <message>
-        <location filename="../src/core/reference.cpp" line="+56"/>
+        <location filename="../src/core/load/reference.cpp" line="+56"/>
         <source>not a reference run (a JSON object with &quot;points&quot; is expected)</source>
         <translation>ingen referenskörning (ett JSON-objekt med &quot;points&quot; förväntas)</translation>
     </message>
@@ -4649,7 +4649,7 @@ tryck Δ</translation>
 <context>
     <name>csr::units</name>
     <message>
-        <location filename="../src/core/units.cpp" line="+173"/>
+        <location filename="../src/core/common/units.cpp" line="+173"/>
         <source>Metric (mm, g, bar, m/s)</source>
         <translation>Metriskt (mm, g, bar, m/s)</translation>
     </message>

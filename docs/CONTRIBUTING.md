@@ -25,6 +25,40 @@ By opening a pull request you agree that your records are published under
 Pull requests for the program are welcome as well. Please keep to the style of the surrounding code (C++20, Qt 6),
 add tests for new behavior (`tests/`), and run `ctest` before submitting.
 
+### Project structure
+
+```
+src/
+├── core/               library without widgets (csrcore)
+│   ├── ballistics/     solver, powder and primer models, powder fit and search
+│   ├── load/           load files, building a load, measurements, chronograph imports
+│   ├── database/       database access, project records
+│   ├── report/         report templates
+│   └── common/         units, numbers, dates, language, log
+└── app/                user interface (csrui) and main.cpp
+    ├── mainwindow/     main window, start-up, session
+    ├── load/           the tabs of an opened load: input, results, measurements, report
+    ├── charts/         diagrams
+    ├── drawings/       cartridge and chamber drawings
+    ├── database/       lists and forms of the database records
+    ├── dialogs/        new load, settings, powder search and fit, import, ...
+    ├── preferences/    units, solver and language chosen by the user
+    ├── style/          theme, fonts, buttons, title bar
+    └── common/         small helpers used by several views
+tests/                  tst_core.cpp, tst_gui.cpp, fixtures/
+tools/                  command line tools (csr_*.cpp), build script
+data/                   project records: calibers, projectiles, propellants, ...
+analysis/               calibration and powder fits (Python)
+scripts/data/           pipelines that make the records in data/
+translations/           .ts files
+resources/              icons and flags
+packaging/              desktop files for Linux
+docs/                   manual, solver, accuracy, data sources
+```
+
+New source files go into the fitting folder and into the list in `src/core/CMakeLists.txt` or `src/app/CMakeLists.txt`.
+Headers are included by their name alone (`#include "solver.h"`), so a file name may exist only once.
+
 ## Add data to the project database
 
 The project database is in the folder `data/`. All users get this data with the program. You can add calibers,

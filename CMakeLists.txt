@@ -118,11 +118,13 @@ list(TRANSFORM CSR_APP_SOURCES PREPEND "${CMAKE_SOURCE_DIR}/src/app/")
 list(APPEND CSR_APP_SOURCES src/app/main.cpp)
 get_target_property(CSR_CORE_SOURCES csrcore SOURCES)
 list(TRANSFORM CSR_CORE_SOURCES PREPEND "${CMAKE_SOURCE_DIR}/src/core/")
+get_target_property(CSR_APP_INCLUDES csrui INCLUDE_DIRECTORIES)
+get_target_property(CSR_CORE_INCLUDES csrcore INCLUDE_DIRECTORIES)
 qt_add_translations(ChamberSimReloaded
     TS_FILES ${CSR_TS_FILES}
     SOURCES ${CSR_APP_SOURCES} ${CSR_CORE_SOURCES}
     RESOURCE_PREFIX /i18n
-    INCLUDE_DIRECTORIES ${CMAKE_SOURCE_DIR}/src/core ${CMAKE_SOURCE_DIR}/src/app
+    INCLUDE_DIRECTORIES ${CSR_CORE_INCLUDES} ${CSR_APP_INCLUDES}
     LUPDATE_OPTIONS -source-language en_US -locations relative -no-obsolete
 )
 

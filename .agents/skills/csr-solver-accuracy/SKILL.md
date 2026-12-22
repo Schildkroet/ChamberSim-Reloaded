@@ -1,6 +1,6 @@
 ---
 name: csr-solver-accuracy
-description: "Use when changing the interior-ballistics solver (src/core/solver*), its Calibration constants, the physical powder or caliber values, the analysis/*.py calibration scripts, or docs/ACCURACY.md / docs/SOLVER.md."
+description: "Use when changing the interior-ballistics solver (src/core/ballistics/solver*), its Calibration constants, the physical powder or caliber values, the analysis/*.py calibration scripts, or docs/ACCURACY.md / docs/SOLVER.md."
 ---
 
 # Solver, calibration and accuracy
