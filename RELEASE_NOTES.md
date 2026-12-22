@@ -7,6 +7,9 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
 
 ### Added and changed
 
+- **More chronograph files.** *Import chronograph file…* also reads Athlon Rangecraft (`.xlsx`), Caldwell, ProChrono and FX Connect
+  (CSV) files, and velocity and peak pressure from PressureTrace II (`.ptc`) and GRTrace (`.grtrace`) files. A GRTrace file also
+  brings its powder charges.
 - **Open loads by drag and drop.** Drop one or several `*.csrload` or `*.grtload` files anywhere on the window.
 - **One program window.** Opening a load file while the program is running (double click, second start) shows it in the running
   program instead of starting another one. `--new-instance`, or any other command line option, still starts a second one.

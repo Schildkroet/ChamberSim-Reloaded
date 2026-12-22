@@ -40,6 +40,7 @@ inline constexpr double kMmPerInch = 25.4;
 inline constexpr double kMetersPerFoot = 0.3048;
 inline constexpr double kFeetPerMeter = 1.0 / kMetersPerFoot;
 inline constexpr double kPaPerBar = 1.0e5;
+inline constexpr double kBarPerPsi = 0.0689475729316836;
 inline constexpr double kKelvinOffset = 273.15;  // 0 degC in K
 // The temperature the powder data (Ba, ...) and the loads' defaults refer to.
 inline constexpr double kPowderReferenceTemperature_C = 21.0;

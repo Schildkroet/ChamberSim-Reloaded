@@ -23,6 +23,7 @@
 
 #include <QDialog>
 
+class QComboBox;
 class QLabel;
 class QTableWidget;
 
@@ -33,7 +34,7 @@ struct ImportedCharge
     double charge_g{};
 };
 
-// "Import chronograph file": lists the series of a MagnetoSpeed / Labradar file with their statistics. The files
+// "Import chronograph file": lists the series of a MagnetoSpeed / Labradar file with their statistics. Most files
 // do not know the powder charge, so it is entered here (default: the load's charge) and every ticked series
 // becomes a charge with its shots in the Measurements tab.
 class ChronographImportDialog : public QDialog
@@ -51,5 +52,9 @@ public:
 private:
     csr::ChronographFile m_file;
     double m_default;
+    QComboBox *m_unit{nullptr};  // velocity unit of a file that does not name it
+    void fillVelocities();
+    [[nodiscard]] csr::ChronographFile fileInChosenUnit() const;
+    [[nodiscard]] double chargeOf(int row) const;  // of the file, else the default
     QTableWidget *m_table;
 };

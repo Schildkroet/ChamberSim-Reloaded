@@ -40,11 +40,32 @@ holds rifle, chronograph and conditions.
 
 ## Importing chronograph files
 
-Import chronograph file… reads **Garmin Xero** files (the `.fit` file of
-the C1 Pro, or the CSV exported by the Garmin Xero app, in any language
-of the app), **MagnetoSpeed** CSV files and **Labradar** `Report.csv`
-files. Missed shots (speed 0) are left out. These files do not contain
-the powder charge; type it for each series in the import dialog.
+Import chronograph file… reads the files of these devices and programs.
+Missed shots (speed 0) are left out.
+
+- **Garmin Xero**: the `.fit` file of the C1 Pro, or the CSV or Excel file
+  exported by the Garmin app, in any language of the app.
+
+- **MagnetoSpeed**: CSV files.
+
+- **Labradar**: the `Report.csv` of a series, not the track files.
+
+- **Athlon Rangecraft**: the Excel file (`.xlsx`) of the app.
+
+- **Caldwell**: CSV files. Readings of 100 or less are false triggers and
+  are left out.
+
+- **ProChrono**: CSV files. They do not name the velocity unit; choose
+  ft/s or m/s in the import dialog.
+
+- **FX Chronograph**: the CSV file of the FX Connect app. Shots excluded
+  in the app are imported as ignored shots.
+
+- **PressureTrace II** (`.ptc`) and **GRTrace** (`.grtrace`): velocity and
+  peak pressure of each shot, not the pressure curve.
+
+Only GRTrace files contain the powder charge; for all others, type it for
+each series in the import dialog.
 
 ## Statistics and chart
 

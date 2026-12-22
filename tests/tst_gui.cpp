@@ -187,6 +187,7 @@ private slots:
     void measurementShotsAreIgnoredAndRemarked();
     void measurementSeriesAreEditedAndSaved();
     void chronographImportAddsCharges();
+    void pressureFilesKeepChargeAndPressure();
     void propellantPhotoIsShown();
     void ignoredInputsAreNamed();
     void recordDialogDatesAndWidth();
@@ -2695,6 +2696,32 @@ void GuiTest::chronographImportAddsCharges()
     QCOMPARE(m->measurement().charges.size(), std::size_t{1});
     QCOMPARE(csr::velocityStatistics(m->measurement().charges[0]).count, 2);
     QVERIFY(view.isModified());
+}
+
+// A GRTrace file brings its charges, pressures; a ProChrono file is read in the unit chosen in the dialog.
+void GuiTest::pressureFilesKeepChargeAndPressure()
+{
+    LoadView view;
+    QVERIFY(view.load(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload")));
+    const auto traces = csr::readChronograph(
+        R"({"Traces":[{"PowderCharge":"42","Velocity":"800","pmax_bar":"3500"},{"PowderCharge":"43","Velocity":"810","pmax_bar":"3600"}]})");
+    QVERIFY(traces);
+    ChronographImportDialog dialog(*traces, 3.0);
+    const auto picked = dialog.selected();
+    QCOMPARE(picked.size(), std::size_t{2});
+    QCOMPARE_LT(std::abs(picked[1].charge_g - 43 * csr::kGrainToGram), 1e-9);
+    QCOMPARE(view.measurements()->importCharges(picked), 2);
+    const auto &charges = view.measurements()->measurement().charges;
+    QCOMPARE(csr::pressureStatistics(charges[0]).mean, 3500.0);
+
+    const auto pro = csr::readChronograph("name,A\r\nShot List,Index,velocity,Temperature\r\n,1,300,20\r\n");
+    QVERIFY(pro);
+    ChronographImportDialog unitDialog(*pro, 3.0);
+    QCOMPARE_LT(std::abs(unitDialog.selected()[0].series.shots[0].velocity_ms - 300 * 0.3048), 1e-9);
+    auto *unit = unitDialog.findChild<QComboBox *>(u"velocityUnit"_s);
+    QVERIFY(unit);
+    unit->setCurrentIndex(1);
+    QCOMPARE_LT(std::abs(unitDialog.selected()[0].series.shots[0].velocity_ms - 300.0), 1e-9);
 }
 
 void GuiTest::measurementSeriesAreEditedAndSaved()

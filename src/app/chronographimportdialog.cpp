@@ -24,7 +24,9 @@
 #include "displayformat.h"
 #include "unitprefs.h"
 
+#include <QComboBox>
 #include <QDialogButtonBox>
+#include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
 #include <QPushButton>
@@ -43,6 +45,7 @@ enum Column
     Shots,
     Mean,
     Sd,
+    Pressure,
     Charge,
     ColumnCount
 };
@@ -70,30 +73,33 @@ ChronographImportDialog::ChronographImportDialog(csr::ChronographFile file, doub
 {
     setWindowTitle(tr("Import chronograph file"));
     const QString chargeUnit = QString::fromUtf8(unitOf(Quantity::BulletMass).symbol);
-    m_table->setHorizontalHeaderLabels({tr("Import"), tr("Series"), tr("Shots"),
-                                        tr("Velocity [%1]").arg(QString::fromUtf8(unitOf(Quantity::Velocity).symbol)), tr("SD"),
-                                        tr("Charge [%1]").arg(chargeUnit)});
-    m_table->horizontalHeaderItem(Charge)->setToolTip(tr("The powder charge of this series (the file does not contain it)"));
+    m_table->setHorizontalHeaderLabels(
+        {tr("Import"), tr("Series"), tr("Shots"), tr("Velocity [%1]").arg(QString::fromUtf8(unitOf(Quantity::Velocity).symbol)), tr("SD"),
+         tr("Pressure [%1]").arg(QString::fromUtf8(unitOf(Quantity::Pressure).symbol)), tr("Charge [%1]").arg(chargeUnit)});
+    m_table->horizontalHeaderItem(Charge)->setToolTip(tr("The powder charge of this series (most files do not contain it)"));
     m_table->verticalHeader()->hide();
     m_table->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
     m_table->horizontalHeader()->setSectionResizeMode(Name, QHeaderView::Stretch);
     for (int row = 0; row < m_table->rowCount(); ++row)
     {
         const auto &s = m_file.series[static_cast<std::size_t>(row)];
-        const csr::ShotStatistics st = csr::statistics(s.velocities_ms);
         auto *use = new QTableWidgetItem;
         use->setFlags((use->flags() | Qt::ItemIsUserCheckable) & ~Qt::ItemIsEditable);
         use->setCheckState(Qt::Checked);
         m_table->setItem(row, Use, use);
         m_table->setItem(row, Name, readOnly(s.name));
         m_table->item(row, Name)->setTextAlignment(Qt::AlignLeft | Qt::AlignVCenter);
-        m_table->setItem(row, Shots, readOnly(QString::number(s.velocities_ms.size())));
-        m_table->setItem(row, Mean, readOnly(csr::units::format(st.mean, unitOf(Quantity::Velocity), 1)));
-        m_table->setItem(row, Sd, readOnly(st.count > 1 ? csr::units::format(st.sd, unitOf(Quantity::Velocity), 1) : noValueText()));
-        auto *charge = new QTableWidgetItem(csr::units::format(m_default, unitOf(Quantity::BulletMass)));
+        m_table->setItem(row, Shots, readOnly(QString::number(s.shots.size())));
+        auto *charge = new QTableWidgetItem(csr::units::format(chargeOf(row), unitOf(Quantity::BulletMass)));
         charge->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
         m_table->setItem(row, Charge, charge);
     }
+
+    fillVelocities();
+    m_table->setColumnHidden(
+        Pressure,
+        std::ranges::all_of(m_file.series, [](const csr::ChronographSeries &s)
+                            { return std::ranges::all_of(s.shots, [](const csr::Shot &shot) { return shot.pressure_bar <= 0.0; }); }));
 
     auto *intro = new QLabel(
         tr("%1 file with %n series. Every ticked series becomes a charge with its shots.", nullptr, static_cast<int>(m_file.series.size()))
@@ -106,23 +112,64 @@ ChronographImportDialog::ChronographImportDialog(csr::ChronographFile file, doub
 
     auto *layout = new QVBoxLayout(this);
     layout->addWidget(intro);
+    if (m_file.unitUnknown)
+    {
+        m_unit = new QComboBox;
+        m_unit->setObjectName(QStringLiteral("velocityUnit"));
+        m_unit->addItems({QStringLiteral("ft/s"), QStringLiteral("m/s")});
+        connect(m_unit, &QComboBox::currentIndexChanged, this, &ChronographImportDialog::fillVelocities);
+        auto *unitRow = new QHBoxLayout;
+        unitRow->addWidget(new QLabel(tr("The file does not name the velocity unit. It is:")));
+        unitRow->addWidget(m_unit);
+        unitRow->addStretch(1);
+        layout->addLayout(unitRow);
+    }
     layout->addWidget(m_table, 1);
     layout->addWidget(buttons);
     resizeWithinScreen(this, {640, 360});
 }
 
+double ChronographImportDialog::chargeOf(int row) const
+{
+    return m_file.series[static_cast<std::size_t>(row)].charge_g.value_or(m_default);
+}
+
+// The velocity and pressure columns, in the unit chosen for a file that does not name it.
+void ChronographImportDialog::fillVelocities()
+{
+    const csr::ChronographFile file = fileInChosenUnit();
+    for (int row = 0; row < m_table->rowCount(); ++row)
+    {
+        const csr::MeasuredCharge charge{.shots = file.series[static_cast<std::size_t>(row)].shots};
+        const csr::ShotStatistics v = csr::velocityStatistics(charge), p = csr::pressureStatistics(charge);
+        const auto text = [](double value, Quantity q, int decimals, bool known)
+        { return readOnly(known ? csr::units::format(value, unitOf(q), decimals) : noValueText()); };
+        m_table->setItem(row, Mean, text(v.mean, Quantity::Velocity, 1, v.count > 0));
+        m_table->setItem(row, Sd, text(v.sd, Quantity::Velocity, 1, v.count > 1));
+        m_table->setItem(row, Pressure, text(p.mean, Quantity::Pressure, 0, p.count > 0));
+    }
+}
+
+csr::ChronographFile ChronographImportDialog::fileInChosenUnit() const
+{
+    csr::ChronographFile file = m_file;
+    if (m_unit && m_unit->currentIndex() == 1) csr::velocitiesAreMetric(file);
+    return file;
+}
+
 std::vector<ImportedCharge> ChronographImportDialog::selected() const
 {
+    const csr::ChronographFile file = fileInChosenUnit();
     std::vector<ImportedCharge> out;
     for (int row = 0; row < m_table->rowCount(); ++row)
     {
         if (m_table->item(row, Use)->checkState() != Qt::Checked) continue;
         // the shown text is rounded: an untouched charge keeps its exact value
         const QString text = m_table->item(row, Charge)->text();
-        const auto g = text == csr::units::format(m_default, unitOf(Quantity::BulletMass))
+        const auto g = text == csr::units::format(chargeOf(row), unitOf(Quantity::BulletMass))
                            ? std::nullopt
                            : csr::units::parseToBase(text, unitOf(Quantity::BulletMass));
-        out.push_back({.series = m_file.series[static_cast<std::size_t>(row)], .charge_g = g && *g > 0.0 ? *g : m_default});
+        out.push_back({.series = file.series[static_cast<std::size_t>(row)], .charge_g = g && *g > 0.0 ? *g : chargeOf(row)});
     }
     return out;
 }

@@ -45,7 +45,7 @@ ctest --preset debug                   # core, gui (offscreen), projectdata, sim
 
 - `src/core` — static lib `csrcore`, no widgets: `loadfile` (own `.csrload` = `<ChamberSimReloaded format="2"><load>`;
   `.grtload` read, and written only as an export chosen by suffix, `formatForPath`; appendix kept verbatim),
-  `chronograph` (MagnetoSpeed CSV / Labradar Report.csv), `measurement` (`<Measurement>` blocks: kg, m/s, bar),
+  `chronograph` (files of chronographs and pressure systems), `measurement` (`<Measurement>` blocks: kg, m/s, bar),
   `simconfig` (`SimInput::fromLoad`), `solver` (profiles Original / Published / Physical, `Calibration` constants,
   ladder), `physicalpowders` (`data/physical/propellants.json`, `calibers.json`), `loadbuilder`, `database` (own
   read-write DB ids >= 10,000,000; project records from `data/*/*.json` built in as `:/data`, ids 1,000,000..; the
@@ -66,7 +66,7 @@ ctest --preset debug                   # core, gui (offscreen), projectdata, sim
 
 ## Open work
 
-Measurement tab extras (Caldwell and Labradar `.lbr` import; the report shows only the selected series), ladder
+Measurement tab extras (Labradar track files, pressure curves; the report shows only the selected series), ladder
 semantics, remaining tools of the original (unit calculator, shot group analysis, OBT, black powder calculator,
 cartridge designer, parametric powder search, plugin API), hollow-base drawing, notes/files tabs.
 

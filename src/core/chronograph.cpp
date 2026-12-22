@@ -24,16 +24,22 @@
 
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLocale>
 #include <QRegularExpression>
 #include <QXmlStreamReader>
 #include <QStringList>
+#include <QUrl>
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstdint>
 #include <cstring>
 #include <map>
+#include <utility>
 
 using namespace Qt::StringLiterals;
 
@@ -81,6 +87,20 @@ QString tr(const char *text)
     return QCoreApplication::translate("csr::chronograph", text);
 }
 
+QString unknownFile()
+{
+    return tr("Not a file of a chronograph or pressure system this program knows.");
+}
+
+// The file if it has shots; series without any are dropped.
+std::optional<ChronographFile> withShots(ChronographFile file, QString *error)
+{
+    std::erase_if(file.series, [](const ChronographSeries &s) { return s.shots.empty(); });
+    if (!file.series.empty()) return file;
+    if (error) *error = tr("The file contains no shots.");
+    return std::nullopt;
+}
+
 std::optional<ChronographFile> readMagnetoSpeed(const QStringList &lines, QString *error)
 {
     ChronographFile file{.format = ChronographFormat::MagnetoSpeed, .series = {}};
@@ -89,7 +109,7 @@ std::optional<ChronographFile> readMagnetoSpeed(const QStringList &lines, QStrin
         const QStringList f = splitLine(line, u',');
         if (f.size() >= 4 && f[0].compare(u"Series", Qt::CaseInsensitive) == 0 && f[2].compare(u"Shots:", Qt::CaseInsensitive) == 0)
         {
-            file.series.push_back({.name = tr("Series %1").arg(f[1]), .velocities_ms = {}});
+            file.series.push_back({.name = tr("Series %1").arg(f[1]), .shots = {}});
             continue;
         }
         if (f.size() < 4 || file.series.empty()) continue;  // statistics, headers, the "----" end mark
@@ -99,9 +119,9 @@ std::optional<ChronographFile> readMagnetoSpeed(const QStringList &lines, QStrin
         const auto v = number(f[2]);
         const double factor = velocityFactor(f[3]);
         if (!seriesOk || !shotOk || !v || factor <= 0.0) continue;
-        if (*v > 0.0) file.series.back().velocities_ms.push_back(*v * factor);
+        if (*v > 0.0) file.series.back().shots.push_back({.velocity_ms = *v * factor});
     }
-    std::erase_if(file.series, [](const ChronographSeries &s) { return s.velocities_ms.empty(); });
+    std::erase_if(file.series, [](const ChronographSeries &s) { return s.shots.empty(); });
     if (file.series.empty())
     {
         if (error) *error = tr("The file contains no shots.");
@@ -198,9 +218,9 @@ std::optional<ChronographFile> readLabradar(const QStringList &lines, QChar sepa
             }
         }
         if (v0 >= f.size()) continue;
-        if (const auto v = number(f[v0]); v && *v > 0.0) series.velocities_ms.push_back(*v * factor);
+        if (const auto v = number(f[v0]); v && *v > 0.0) series.shots.push_back({.velocity_ms = *v * factor});
     }
-    if (series.velocities_ms.empty())
+    if (series.shots.empty())
     {
         if (error) *error = tr("The file contains no shots.");
         return std::nullopt;
@@ -332,20 +352,27 @@ std::optional<ChronographFile> readGarminFit(const QByteArray &data, QString *er
     series.name = tr("Series");
     if (startTime)
         series.name = u"Xero "_s + QLocale().toString(QDateTime::fromSecsSinceEpoch(kFitEpochOffset + *startTime), QLocale::ShortFormat);
-    for (std::size_t i : order) series.velocities_ms.push_back(speeds[i]);
+    for (std::size_t i : order) series.shots.push_back({.velocity_ms = speeds[i]});
     return ChronographFile{.format = ChronographFormat::GarminXero, .series = {std::move(series)}};
 }
 
-// A CSV line split at the commas outside double quotes (the app quotes numbers that have a decimal comma: "696,7"); quotes removed.
-QStringList splitQuoted(const QString &line)
+// A CSV line split at the commas outside double quotes (the app quotes numbers that have a decimal comma: "696,7"); quotes removed, a
+// doubled one inside a quoted field is a quote.
+QStringList splitQuoted(const QString &line, QChar separator = u',')
 {
     QStringList fields;
     QString current;
     bool quoted = false;
-    for (const QChar c : line)
+    for (qsizetype i = 0; i < line.size(); ++i)
     {
-        if (c == u'"') quoted = !quoted;
-        else if (c == u',' && !quoted)
+        const QChar c = line[i];
+        if (quoted && c == u'"' && i + 1 < line.size() && line[i + 1] == u'"')
+        {
+            current += c;
+            ++i;
+        }
+        else if (c == u'"') quoted = !quoted;
+        else if (c == separator && !quoted)
         {
             fields << current.trimmed();
             current.clear();
@@ -386,14 +413,14 @@ std::optional<ChronographFile> readGarminCsv(const QStringList &lines, QString *
         bool numberOk = false;
         f[0].toInt(&numberOk);
         const auto v = f.size() > 1 ? number(f[1]) : std::nullopt;
-        if (numberOk && v && *v > 0.0) series.velocities_ms.push_back(*v * factor);
+        if (numberOk && v && *v > 0.0) series.shots.push_back({.velocity_ms = *v * factor});
     }
     if (factor <= 0.0)
     {
         if (error) *error = tr("The velocity unit of the file is unknown.");
         return std::nullopt;
     }
-    if (series.velocities_ms.empty())
+    if (series.shots.empty())
     {
         if (error) *error = tr("The file contains no shots.");
         return std::nullopt;
@@ -507,7 +534,22 @@ SheetCells xlsxSheetCells(const QByteArray &xml, const QStringList &strings)
     return cells;
 }
 
-std::optional<ChronographSeries> xlsxSession(const SheetCells &cells, const QString &sheetName)
+// The title of an Athlon Rangecraft session: above the shot table are rows "label | value" (the last one without a value when the shooter
+// wrote no note), above those a row with the title alone. Empty if there is none ("Temperature:" is a label).
+QString athlonTitle(const SheetCells &cells, SheetCells::const_iterator header)
+{
+    std::vector<const std::map<int, QString> *> above;
+    for (auto it = cells.begin(); it != header; ++it) above.push_back(&it->second);
+    std::size_t n = above.size();
+    if (n > 1 && above[n - 1]->size() == 1 && above[n - 2]->size() == 2) --n;
+    while (n > 0 && above[n - 1]->size() == 2) --n;
+    if (n == 0 || above[n - 1]->size() != 1) return {};
+    const QString title = above[n - 1]->begin()->second.section(u'\n', 0, 0).trimmed();
+    return title.endsWith(u':') ? QString() : title;
+}
+
+// `athlon` is set for a sheet of the Athlon Rangecraft app ("SHOT #", in any language) instead of the Garmin's ("#").
+std::optional<ChronographSeries> xlsxSession(const SheetCells &cells, const QString &sheetName, bool &athlon)
 {
     const auto cell = [&](int row, int column) -> QString
     {
@@ -523,8 +565,9 @@ std::optional<ChronographSeries> xlsxSession(const SheetCells &cells, const QStr
     {
         const QString speed = cell(row, 1);
         const qsizetype open = speed.indexOf(u'('), close = speed.indexOf(u')');
-        if (cell(row, 0) == u"#" && open >= 0 && close > open)
+        if (cell(row, 0).endsWith(u'#') && open >= 0 && close > open)
         {
+            athlon = cell(row, 0).size() > 1;
             factor = velocityFactor(speed.mid(open + 1, close - open - 1));
             headerRow = row;
             break;
@@ -534,12 +577,17 @@ std::optional<ChronographSeries> xlsxSession(const SheetCells &cells, const QStr
     ChronographSeries series;
     for (auto it = cells.upper_bound(headerRow); it != cells.end(); ++it)
     {
-        bool numberOk = false;
-        cell(it->first, 0).toInt(&numberOk);
-        if (!numberOk) break;  // the end of the shot table (a blank line, then the statistics)
-        if (const auto v = number(cell(it->first, 1)); v && *v > 0.0) series.velocities_ms.push_back(*v * factor);
+        if (!number(cell(it->first, 0))) break;  // the end of the shot table (a blank line, then the statistics)
+        if (const auto v = number(cell(it->first, 1)); v && *v > 0.0)
+            series.shots.push_back({.name = athlon ? cell(it->first, 8) : QString(), .velocity_ms = *v * factor});
     }
-    if (series.velocities_ms.empty()) return std::nullopt;
+    if (series.shots.empty()) return std::nullopt;
+    if (athlon)
+    {
+        series.name = athlonTitle(cells, cells.find(headerRow));
+        if (series.name.isEmpty()) series.name = sheetName;
+        return series;
+    }
     // "Rifle session started at 11:45" + the date of the sheet name ("..._2026-10-31_11-45_1")
     series.name = cell(1, 0);
     if (series.name.isEmpty()) series.name = sheetName;
@@ -548,7 +596,7 @@ std::optional<ChronographSeries> xlsxSession(const SheetCells &cells, const QStr
     return series;
 }
 
-std::optional<ChronographFile> readGarminXlsx(const QByteArray &data, QString *error)
+std::optional<ChronographFile> readXlsx(const QByteArray &data, QString *error)
 {
     const auto fail = [&](const QString &message) -> std::optional<ChronographFile>
     {
@@ -556,7 +604,7 @@ std::optional<ChronographFile> readGarminXlsx(const QByteArray &data, QString *e
         return std::nullopt;
     };
     const auto workbook = zipEntry(data, u"xl/workbook.xml"_s);
-    if (!workbook) return fail(tr("Not a Garmin Xero, MagnetoSpeed or Labradar file."));
+    if (!workbook) return fail(unknownFile());
 
     // sheet name and relationship id, in the order of the workbook
     std::vector<std::pair<QString, QString>> sheets;
@@ -585,13 +633,205 @@ std::optional<ChronographFile> readGarminXlsx(const QByteArray &data, QString *e
         const auto target = targets.find(id);
         const auto xml = target != targets.end() ? zipEntry(data, target->second) : std::nullopt;
         if (!xml) continue;
-        if (auto session = xlsxSession(xlsxSheetCells(*xml, strings), name)) file.series.push_back(std::move(*session));
+        bool athlon = false;
+        if (auto session = xlsxSession(xlsxSheetCells(*xml, strings), name, athlon))
+        {
+            file.series.push_back(std::move(*session));
+            if (athlon) file.format = ChronographFormat::Athlon;
+        }
     }
     if (file.series.empty()) return fail(tr("The file contains no shots."));
     return file;
 }
 
+// ---- Caldwell, ProChrono, FX Connect --------------------------------------------------------------------------------------------------
+
+bool same(const QString &a, QLatin1StringView b)
+{
+    return a.compare(b, Qt::CaseInsensitive) == 0;
+}
+
+// The factor of a Caldwell table header ("#","FPS","Time"); 0 for any other line.
+double caldwellFactor(const QStringList &f)
+{
+    return f.size() >= 3 && f[0] == u"#" ? velocityFactor(f[1]) : 0.0;
+}
+
+// Caldwell: every table header starts a series, its AVG line ends it. A reading of 100 or less is a false trigger (as in the original).
+std::optional<ChronographFile> readCaldwell(const QStringList &lines, QString *error)
+{
+    ChronographFile file{.format = ChronographFormat::Caldwell, .series = {}};
+    double factor = 0.0;
+    for (const QString &line : lines)
+    {
+        const QStringList f = splitQuoted(line);
+        if (f.size() < 3) continue;
+        if (f[0] == u"#")
+        {
+            factor = caldwellFactor(f);
+            if (factor > 0.0) file.series.push_back({.name = tr("Series %1").arg(file.series.size() + 1), .shots = {}});
+        }
+        else if (same(f[0], "AVG"_L1)) factor = 0.0;
+        else if (const auto v = number(f[1]); factor > 0.0 && number(f[0]).value_or(0.0) > 0.0 && v && *v > 100.0)
+            file.series.back().shots.push_back({.velocity_ms = *v * factor});
+    }
+    return withShots(std::move(file), error);
+}
+
+bool isProChronoHeader(const QStringList &f)
+{
+    return f.size() >= 3 && same(f[0], "Shot List"_L1) && same(f[1], "Index"_L1) && same(f[2], "velocity"_L1);
+}
+
+// ProChrono: "name,<title>", then "Shot List,Index,velocity,Temperature,Pressure,Weight,Energy,PF,Note" tables. No velocity unit.
+std::optional<ChronographFile> readProChrono(const QStringList &lines, QString *error)
+{
+    ChronographFile file{.format = ChronographFormat::ProChrono, .series = {}, .unitUnknown = true};
+    QString title;
+    for (const QString &line : lines)
+    {
+        const QStringList f = splitQuoted(line);
+        if (f.size() >= 2 && file.series.empty() && same(f[0], "name"_L1)) title = f[1];
+        else if (isProChronoHeader(f)) file.series.push_back({.name = title.isEmpty() ? tr("Series") : title, .shots = {}});
+        else if (f.size() >= 3 && !file.series.empty() && f[1].toInt() > 0)
+            if (const auto v = number(f[2]); v && *v > 0.0)
+                file.series.back().shots.push_back({.name = f.value(8), .velocity_ms = *v * kMetersPerFoot});
+    }
+    return withShots(std::move(file), error);
+}
+
+// The columns of an FX Connect file by name (lower case); empty if the line is not its header. `separator` is ',' or ';'.
+std::map<QString, qsizetype> fxColumns(const QString &header, QChar &separator)
+{
+    for (const QChar s : {u',', u';'})
+    {
+        std::map<QString, qsizetype> columns;
+        const QStringList f = splitQuoted(header, s);
+        for (qsizetype i = 0; i < f.size(); ++i) columns.try_emplace(f[i].toLower(), i);
+        if (columns.contains(u"string_id"_s) && columns.contains(u"shot"_s) && (columns.contains(u"mps"_s) || columns.contains(u"fps"_s)))
+        {
+            separator = s;
+            return columns;
+        }
+    }
+    return {};
+}
+
+// FX Chronograph Pro (FX Connect app): one line per shot, a series is a string_id; "excluded" shots are kept as ignored.
+std::optional<ChronographFile> readFxConnect(const QStringList &lines, QString *error)
+{
+    ChronographFile file{.format = ChronographFormat::FxChronograph, .series = {}};
+    std::map<QString, qsizetype> columns;
+    std::map<QString, std::size_t> seriesOf;  // string_id -> index
+    QChar separator = u',';
+    for (const QString &line : lines)
+    {
+        if (columns.empty())
+        {
+            columns = fxColumns(line, separator);
+            continue;
+        }
+        const QStringList f = splitQuoted(line, separator);
+        const auto text = [&](const QString &column)
+        {
+            const auto it = columns.find(column);
+            return it == columns.end() ? QString() : f.value(it->second);
+        };
+        const double metric = number(text(u"mps"_s)).value_or(0.0);
+        const double velocity = metric > 0.0 ? metric : number(text(u"fps"_s)).value_or(0.0) * kMetersPerFoot;
+        if (!(velocity > 0.0)) continue;
+        const auto [it, added] = seriesOf.try_emplace(text(u"string_id"_s), file.series.size());
+        if (added)
+        {
+            QStringList name{text(u"ammo"_s), text(u"string"_s)};  // the same ammunition can have several strings
+            name.removeAll(QString());
+            file.series.push_back({.name = name.isEmpty() ? tr("Series") : name.join(u", "_s), .shots = {}});
+        }
+        const QString excluded = text(u"excluded"_s).toLower();
+        QStringList remark{text(u"tag"_s), text(u"exclude_reason"_s), text(u"notes"_s)};
+        remark.removeAll(QString());
+        file.series[it->second].shots.push_back({.name = remark.join(u", "_s),
+                                                 .velocity_ms = velocity,
+                                                 .ignored = excluded == u"yes" || excluded == u"true" || excluded == u"1"});
+    }
+    return withShots(std::move(file), error);
+}
+
+// ---- pressure systems -----------------------------------------------------------------------------------------------------------------
+
+// PressureTrace II (*.ptc): "Key = Value" lines, "Shot Number" starts a shot; velocity in ft/s, peak pressure in psi. The points of the
+// curves (lines without '=') are not read; after [End Data] come notes.
+std::optional<ChronographFile> readPressureTrace(const QStringList &lines, QString *error)
+{
+    ChronographSeries series{.name = tr("Series"), .shots = {}};
+    for (const QString &line : lines)
+    {
+        if (line.trimmed().startsWith("[End Data]"_L1, Qt::CaseInsensitive)) break;
+        const qsizetype eq = line.indexOf(u'=');
+        if (eq < 0) continue;
+        const QString key = line.left(eq).trimmed(), value = line.mid(eq + 1).trimmed();
+        if (same(key, "Shot Number"_L1)) series.shots.emplace_back();
+        else if (series.shots.empty())
+        {
+            if (same(key, "Barrel"_L1) && !value.isEmpty()) series.name = value;
+        }
+        else if (same(key, "Muzzle Velocity"_L1))
+            series.shots.back().velocity_ms = std::max(number(value).value_or(0.0), 0.0) * kMetersPerFoot;
+        else if (same(key, "Peak Pressure"_L1)) series.shots.back().pressure_bar = std::max(number(value).value_or(0.0), 0.0) * kBarPerPsi;
+    }
+    std::erase_if(series.shots, [](const Shot &s) { return s.velocity_ms <= 0.0 && s.pressure_bar <= 0.0; });
+    return withShots({.format = ChronographFormat::PressureTrace, .series = {std::move(series)}}, error);
+}
+
+// GRTrace (*.grtrace): JSON with every value a string (percent-encoded texts); one trace per shot with charge [grain], velocity [m/s] and peak
+// pressure [bar]. Consecutive traces with the same charge are one series.
+std::optional<ChronographFile> readGRTrace(const QJsonArray &traces, QString *error)
+{
+    ChronographFile file{.format = ChronographFormat::GRTrace, .series = {}};
+    double last_gr = -1.0;
+    for (const auto &value : traces)
+    {
+        const QJsonObject trace = value.toObject();
+        const auto text = [&](QLatin1StringView key) { return QUrl::fromPercentEncoding(trace.value(key).toString().toUtf8()).trimmed(); };
+        const auto positive = [&](QLatin1StringView key)
+        {
+            const QJsonValue v = trace.value(key);
+            const double d = v.isDouble() ? v.toDouble() : v.toString().toDouble();
+            return std::isfinite(d) && d > 0.0 ? d : 0.0;
+        };
+        const Shot shot{.velocity_ms = positive("Velocity"_L1), .pressure_bar = positive("pmax_bar"_L1)};
+        if (shot.velocity_ms <= 0.0 && shot.pressure_bar <= 0.0) continue;
+        const double charge_gr = positive("PowderCharge"_L1);
+        if (file.series.empty() || charge_gr != last_gr)
+        {
+            last_gr = charge_gr;
+            QString name = text("Name"_L1);
+            if (name.isEmpty()) name = text("Designation"_L1);
+            file.series.push_back({.name = name.isEmpty() ? tr("Series") : name,
+                                   .shots = {},
+                                   .charge_g = charge_gr > 0.0 ? std::optional(charge_gr * kGrainToGram) : std::nullopt});
+        }
+        file.series.back().shots.push_back(shot);
+    }
+    return withShots(std::move(file), error);
+}
+
 }  // namespace
+
+std::vector<double> ChronographSeries::velocities_ms() const
+{
+    std::vector<double> v;
+    v.reserve(shots.size());
+    for (const Shot &s : shots) v.push_back(s.velocity_ms);
+    return v;
+}
+
+void velocitiesAreMetric(ChronographFile &file)
+{
+    if (!std::exchange(file.unitUnknown, false)) return;
+    for (ChronographSeries &s : file.series)
+        for (Shot &shot : s.shots) shot.velocity_ms /= kMetersPerFoot;
+}
 
 QString formatName(ChronographFormat f)
 {
@@ -600,6 +840,12 @@ QString formatName(ChronographFormat f)
     case ChronographFormat::MagnetoSpeed: return u"MagnetoSpeed"_s;
     case ChronographFormat::Labradar: return u"Labradar"_s;
     case ChronographFormat::GarminXero: return u"Garmin Xero"_s;
+    case ChronographFormat::Athlon: return u"Athlon Rangecraft"_s;
+    case ChronographFormat::Caldwell: return u"Caldwell"_s;
+    case ChronographFormat::ProChrono: return u"ProChrono"_s;
+    case ChronographFormat::FxChronograph: return u"FX Chronograph"_s;
+    case ChronographFormat::PressureTrace: return u"PressureTrace II"_s;
+    case ChronographFormat::GRTrace: return u"GRTrace"_s;
     default: return {};
     }
 }
@@ -607,18 +853,28 @@ QString formatName(ChronographFormat f)
 std::optional<ChronographFile> readChronograph(const QByteArray &data, QString *error)
 {
     if (isFit(data)) return readGarminFit(data, error);
-    if (isZip(data)) return readGarminXlsx(data, error);
+    if (isZip(data)) return readXlsx(data, error);
     QByteArray bytes = data;
     bytes.remove(0, bytes.startsWith("\xEF\xBB\xBF") ? 3 : 0);
     bytes.replace('\0', "");  // the Labradar pads its lines with NUL bytes
+    if (bytes.trimmed().startsWith('{'))
+        if (const auto traces = QJsonDocument::fromJson(bytes).object().value("Traces"_L1); traces.isArray())
+            return readGRTrace(traces.toArray(), error);
     const QStringList lines = QString::fromUtf8(bytes).remove(u'\uFEFF').split(u'\n');
     const bool xero = std::ranges::any_of(lines, [](const QString &l) { return xeroHeaderFactor(splitQuoted(l)) > 0.0; });
     if (xero) return readGarminCsv(lines, error);
+    const auto anyLine = [&](auto &&matches) { return std::ranges::any_of(lines, matches); };
+    if (anyLine([](const QString &l) { return caldwellFactor(splitQuoted(l)) > 0.0; })) return readCaldwell(lines, error);
+    if (anyLine([](const QString &l) { return isProChronoHeader(splitQuoted(l)); })) return readProChrono(lines, error);
+    if (QChar s; anyLine([&](const QString &l) { return !fxColumns(l, s).empty(); })) return readFxConnect(lines, error);
+    const auto keyLine = [](QLatin1StringView key)
+    { return [key](const QString &l) { return l.contains(u'=') && same(l.section(u'=', 0, 0).trimmed(), key); }; };
+    if (anyLine(keyLine("Shot Number"_L1)) && anyLine(keyLine("Peak Pressure"_L1))) return readPressureTrace(lines, error);
     if (const QChar separator = labradarSeparator(lines); !separator.isNull()) return readLabradar(lines, separator, error);
     const bool magneto = std::ranges::any_of(lines, [](const QString &l)
                                              { return l.contains(u"Shots:", Qt::CaseInsensitive) && l.trimmed().startsWith(u"Series"); });
     if (magneto) return readMagnetoSpeed(lines, error);
-    if (error) *error = tr("Not a Garmin Xero, MagnetoSpeed or Labradar file.");
+    if (error) *error = unknownFile();
     return std::nullopt;
 }
 

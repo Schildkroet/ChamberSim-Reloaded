@@ -190,7 +190,8 @@ MeasurementView::MeasurementView(QWidget *parent)
     m_paste->setToolTip(tr("Add shots from the clipboard: one shot per line, velocity and optionally the peak "
                            "pressure in the shown units (e.g. copied from a chronograph export or a spreadsheet)"));
     m_import->setToolTip(tr(
-        "Read the shots of a Garmin Xero (FIT, CSV or Excel), MagnetoSpeed or Labradar file (Labradar: the \"Report.csv\" of a series)"));
+        "Read the shots of a file from a Garmin Xero (FIT, CSV or Excel), MagnetoSpeed, Labradar (the \"Report.csv\" of a series), Athlon "
+        "Rangecraft (Excel), Caldwell, ProChrono or FX Chronograph (CSV), PressureTrace II (.ptc) or GRTrace (.grtrace)"));
     markPrimary(m_addCharge);
 
     m_charges->setObjectName(u"charges"_s);
@@ -738,8 +739,9 @@ void MeasurementView::importChronograph()
 {
     QSettings settings;
     const QString dir = settings.value(u"files/importDir"_s).toString();
-    const QString path = QFileDialog::getOpenFileName(this, tr("Import chronograph file"), dir,
-                                                      tr("Chronograph files (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX);;All files (*)"));
+    const QString path = QFileDialog::getOpenFileName(
+        this, tr("Import chronograph file"), dir,
+        tr("Chronograph and pressure files (*.fit *.FIT *.csv *.CSV *.xlsx *.XLSX *.ptc *.PTC *.grtrace);;All files (*)"));
     if (path.isEmpty()) return;
     settings.setValue(u"files/importDir"_s, QFileInfo(path).absolutePath());
     QFile f(path);
@@ -763,7 +765,7 @@ int MeasurementView::importCharges(const std::vector<ImportedCharge> &charges)
     for (const ImportedCharge &c : charges)
     {
         csr::MeasuredCharge charge = csr::MeasuredCharge::create(c.series.name, c.charge_g);
-        for (double v : c.series.velocities_ms) charge.shots.push_back({.velocity_ms = v});
+        charge.shots = c.series.shots;
         data().charges.push_back(std::move(charge));
     }
     if (charges.empty()) return 0;

@@ -83,6 +83,7 @@ private slots:
     void measurementWritesBackWithoutLosingData();
     void measurementSeveralBlocks();
     void chronographFiles();
+    void chronographFilesOfOtherMakers();
     void loggingFiltersByLevel();
     void burnRateCurveIsContinuous();
     void bulletJumpLowersThePressure();
@@ -514,6 +515,109 @@ void CoreTest::measurementSeveralBlocks()
     QCOMPARE(kept[1].title, u"Session 2"_s);
 }
 
+// Caldwell, ProChrono, FX Connect, Athlon Rangecraft, PressureTrace II and GRTrace (own sample data in the layouts of those files).
+void CoreTest::chronographFilesOfOtherMakers()
+{
+    QString error;
+    const auto near = [](double a, double b) { return std::abs(a - b) < 1e-6; };
+
+    // Caldwell: a table header per series, AVG ends it, readings of 100 or less are false triggers
+    const auto c =
+        csr::readChronograph("\"#\",\"FPS\",\"Time\"\r\n\"1\",\"2700\",\"10:01\"\r\n\"2\",\"55\",\"10:02\"\r\n\"3\",\"2710\",\"10:03\"\r\n"
+                             "\"AVG\",\"2705\",\"\"\r\n\"SD\",\"5\",\"\"\r\n\r\n\"#\",\"MPS\",\"Time\"\r\n\"1\",\"820.5\",\"10:11\"\r\n",
+                             &error);
+    QVERIFY2(c, qPrintable(error));
+    QCOMPARE(c->format, csr::ChronographFormat::Caldwell);
+    QCOMPARE(c->series.size(), std::size_t{2});
+    QCOMPARE(c->series[0].shots.size(), std::size_t{2});
+    QVERIFY(near(c->series[0].shots[1].velocity_ms, 2710 * 0.3048));
+    QCOMPARE(c->series[1].velocities_ms(), std::vector<double>{820.5});
+    QVERIFY(!c->unitUnknown);
+
+    // ProChrono: no velocity unit in the file
+    auto p = csr::readChronograph("name,Load A\r\n\r\nShot List,Index,velocity,Temperature,Pressure,Weight,Energy,PF,Note\r\n"
+                                  ",1,1000,20,1013,124,0,0,first\r\n,2,1010,20,1013,124,0,0,\r\n",
+                                  &error);
+    QVERIFY2(p, qPrintable(error));
+    QCOMPARE(p->format, csr::ChronographFormat::ProChrono);
+    QVERIFY(p->unitUnknown);
+    QCOMPARE(p->series[0].name, u"Load A"_s);
+    QCOMPARE(p->series[0].shots[0].name, u"first"_s);
+    QVERIFY(near(p->series[0].shots[1].velocity_ms, 1010 * 0.3048));
+    csr::velocitiesAreMetric(*p);
+    QVERIFY(near(p->series[0].shots[1].velocity_ms, 1010));
+    csr::velocitiesAreMetric(*p);  // only once
+    QVERIFY(near(p->series[0].shots[1].velocity_ms, 1010));
+
+    // FX Connect: columns by name, either separator, mixed strings, excluded shots
+    for (const char separator : {',', ';'})
+    {
+        QByteArray fx =
+            "string_id|string|ammo|shot|fps|mps|excluded|exclude_reason|notes\n"
+            "7|A|\"Bullet \"\"X\"\"\"|1|900|274.5|no||\n8|B|Other|1|910||no||\n7|A|\"Bullet \"\"X\"\"\"|2|905|276|yes|flyer|wind\n";
+        const auto f = csr::readChronograph(fx.replace('|', separator), &error);
+        QVERIFY2(f, qPrintable(error));
+        QCOMPARE(f->format, csr::ChronographFormat::FxChronograph);
+        QCOMPARE(f->series.size(), std::size_t{2});
+        QCOMPARE(f->series[0].name, u"Bullet \"X\", A"_s);
+        QCOMPARE(f->series[0].velocities_ms(), (std::vector<double>{274.5, 276.0}));
+        QVERIFY(!f->series[0].shots[0].ignored);
+        QVERIFY(f->series[0].shots[1].ignored);
+        QCOMPARE(f->series[0].shots[1].name, u"flyer, wind"_s);
+        QVERIFY(near(f->series[1].shots[0].velocity_ms, 910 * 0.3048));
+    }
+
+    // Athlon Rangecraft workbook: title above the labels, remark in the last column, statistics below are not shots
+    QFile athlon(QStringLiteral(CSR_FIXTURE_DIR "/athlon-rangecraft.xlsx"));
+    QVERIFY(athlon.open(QIODevice::ReadOnly));
+    const auto a = csr::readChronograph(athlon.readAll(), &error);
+    QVERIFY2(a, qPrintable(error));
+    QCOMPARE(a->format, csr::ChronographFormat::Athlon);
+    QCOMPARE(a->series.size(), std::size_t{1});
+    QCOMPARE(a->series[0].name, u"Test load 42 gr"_s);
+    QCOMPARE(a->series[0].shots.size(), std::size_t{3});
+    QVERIFY(near(a->series[0].shots[0].velocity_ms, 2650.5 * 0.3048));
+    QCOMPARE(a->series[0].shots[2].name, u"cold barrel"_s);
+
+    // PressureTrace II: velocity and peak pressure per shot, a shot without either is dropped, nothing after [End Data]
+    const auto t =
+        csr::readChronograph("[Header]\r\nBarrel = Test barrel\r\nBullet Weight = 168\r\nShot Number = 1\r\nPeak Pressure = 58000\r\n"
+                             "Muzzle Velocity = 2650\r\n0,1,2\r\nShot Number = 2\r\nPeak Pressure = 0\r\nMuzzle Velocity = 0\r\n"
+                             "Shot Number = 3\r\nPeak Pressure = 59000\r\n[End Data]\r\nShot Number = 9\r\nPeak Pressure = 1000\r\n",
+                             &error);
+    QVERIFY2(t, qPrintable(error));
+    QCOMPARE(t->format, csr::ChronographFormat::PressureTrace);
+    QCOMPARE(t->series[0].name, u"Test barrel"_s);
+    QCOMPARE(t->series[0].shots.size(), std::size_t{2});
+    QVERIFY(near(t->series[0].shots[0].velocity_ms, 2650 * 0.3048));
+    QVERIFY(std::abs(t->series[0].shots[0].pressure_bar - 3998.96) < 0.01);
+    QCOMPARE(t->series[0].shots[1].velocity_ms, 0.0);
+    QVERIFY(!t->series[0].charge_g);
+
+    // GRTrace: a series per charge, which the file knows
+    const auto g = csr::readChronograph(R"({"Traces":[
+        {"Name":"Load%201","PowderCharge":"42.0","Velocity":"800.5","pmax_bar":"3500"},
+        {"Name":"Load%201","PowderCharge":"42.0","Velocity":"803","pmax_bar":"3550"},
+        {"Name":"Load%202","PowderCharge":"42.5","Velocity":"810","pmax_bar":"nan"},
+        {"Name":"empty","PowderCharge":"43","Velocity":"","pmax_bar":""}]})",
+                                        &error);
+    QVERIFY2(g, qPrintable(error));
+    QCOMPARE(g->format, csr::ChronographFormat::GRTrace);
+    QCOMPARE(g->series.size(), std::size_t{2});
+    QCOMPARE(g->series[0].name, u"Load 1"_s);
+    QCOMPARE(g->series[0].shots[1].pressure_bar, 3550.0);
+    QVERIFY(g->series[0].charge_g && near(*g->series[0].charge_g, 42.0 * csr::kGrainToGram));
+    QCOMPARE(g->series[1].shots[0].pressure_bar, 0.0);
+
+    // known layouts without a shot, and foreign files, are refused with a message
+    for (const char *bad : {"\"#\",\"FPS\",\"Time\"\r\n", R"({"Traces":[]})", R"({"other":1})", "a,b,c\r\n1,2,3\r\n"})
+    {
+        error.clear();
+        QVERIFY2(!csr::readChronograph(bad, &error), bad);
+        QVERIFY(!error.isEmpty());
+    }
+}
+
 void CoreTest::chronographFiles()
 {
     const QByteArray ms = "Series,15, Shots:,3\r\nMin,2721, Max,2770  \r\nAvg,2746 ,S-D,10.1  \r\nES ,  49\r\n\r\n"
@@ -525,9 +629,9 @@ void CoreTest::chronographFiles()
     QCOMPARE(m->format, csr::ChronographFormat::MagnetoSpeed);
     QCOMPARE(m->series.size(), std::size_t{2});
     QCOMPARE(m->series[0].name, u"Series 15"_s);
-    QCOMPARE(m->series[0].velocities_ms.size(), std::size_t{3});
-    QCOMPARE_LT(std::abs(m->series[0].velocities_ms[0] - 2721 * 0.3048), 1e-9);
-    QCOMPARE(m->series[1].velocities_ms, std::vector<double>{830.5});  // a 0 is a missed shot
+    QCOMPARE(m->series[0].velocities_ms().size(), std::size_t{3});
+    QCOMPARE_LT(std::abs(m->series[0].velocities_ms()[0] - 2721 * 0.3048), 1e-9);
+    QCOMPARE(m->series[1].velocities_ms(), std::vector<double>{830.5});  // a 0 is a missed shot
 
     // the Labradar report: NUL padded lines, V0 column, unit from the header
     static constexpr char kLabradar[] =
@@ -538,8 +642,8 @@ void CoreTest::chronographFiles()
     QCOMPARE(l->format, csr::ChronographFormat::Labradar);
     QCOMPARE(l->series.size(), std::size_t{1});
     QCOMPARE(l->series[0].name, u"SR0003"_s);
-    QCOMPARE(l->series[0].velocities_ms.size(), std::size_t{2});
-    QCOMPARE_LT(std::abs(l->series[0].velocities_ms[1] - 2754 * 0.3048), 1e-9);
+    QCOMPARE(l->series[0].velocities_ms().size(), std::size_t{2});
+    QCOMPARE_LT(std::abs(l->series[0].velocities_ms()[1] - 2754 * 0.3048), 1e-9);
 
     // the Labradar LX, two variants of the same series: "Series13.csv" with ';' (named series, unit in the row below the table header)
     // and with ',' ("Shot Number", "V0.00m", degree sign in UTF-8); neither has a "Units velocity" line
@@ -585,8 +689,9 @@ void CoreTest::chronographFiles()
         QCOMPARE(lx->format, csr::ChronographFormat::Labradar);
         QCOMPARE(lx->series.size(), std::size_t{1});
         QCOMPARE(lx->series[0].name, name);
-        QCOMPARE(lx->series[0].velocities_ms.size(), lxVelocities.size());
-        for (std::size_t i = 0; i < lxVelocities.size(); ++i) QCOMPARE_LT(std::abs(lx->series[0].velocities_ms[i] - lxVelocities[i]), 1e-9);
+        QCOMPARE(lx->series[0].velocities_ms().size(), lxVelocities.size());
+        for (std::size_t i = 0; i < lxVelocities.size(); ++i)
+            QCOMPARE_LT(std::abs(lx->series[0].velocities_ms()[i] - lxVelocities[i]), 1e-9);
     };
     checkLx(kLabradarLxSemicolon, u"013 G11 7,5x55 42gr N150 L6=75,8 Hornady HPBT168"_s);  // a name given by the shooter has no "SR" prefix
     checkLx(kLabradarLxComma, u"SR13"_s);
@@ -607,16 +712,16 @@ void CoreTest::chronographFiles()
     QCOMPARE(nu->format, csr::ChronographFormat::Labradar);
     QCOMPARE(nu->series.size(), std::size_t{1});
     QCOMPARE(nu->series[0].name, u"45Auto Custom200 5,4 N320"_s);
-    QCOMPARE(nu->series[0].velocities_ms, (std::vector<double>{255.87, 266.58, 253.21, 246.80, 235.66}));
+    QCOMPARE(nu->series[0].velocities_ms(), (std::vector<double>{255.87, 266.58, 253.21, 246.80, 235.66}));
     // ... converted from ft/s ...
     QByteArray feet = kLabradarLxNoUnitRow;
     feet.replace("m/s", "ft/s");
     const auto nf = csr::readChronograph(feet, &error);
     QVERIFY2(nf, qPrintable(error));
     const std::vector<double> feetVelocities{255.87, 266.58, 253.21, 246.80, 235.66};
-    QCOMPARE(nf->series[0].velocities_ms.size(), feetVelocities.size());
+    QCOMPARE(nf->series[0].velocities_ms().size(), feetVelocities.size());
     for (std::size_t i = 0; i < feetVelocities.size(); ++i)
-        QCOMPARE_LT(std::abs(nf->series[0].velocities_ms[i] - feetVelocities[i] * 0.3048), 1e-9);
+        QCOMPARE_LT(std::abs(nf->series[0].velocities_ms()[i] - feetVelocities[i] * 0.3048), 1e-9);
     // ... taken from the last field of a "Stats - " line whose value has a decimal comma (',' file without the unit row) ...
     QByteArray commaStats = kLabradarLxComma;
     commaStats.replace("\r\n,m/s,m/s,J,,,,\r\n", "\r\n").replace("760.57,m/s", "760,57,m/s").replace("762.25,m/s", "762,25,m/s");
@@ -648,8 +753,8 @@ void CoreTest::chronographFiles()
     QCOMPARE(xc->format, csr::ChronographFormat::GarminXero);
     QCOMPARE(xc->series.size(), std::size_t{1});
     QCOMPARE(xc->series[0].name, u"Rifle Cartridge, 150,0 gr"_s);
-    QCOMPARE(xc->series[0].velocities_ms.size(), std::size_t{3});
-    QCOMPARE_LT(std::abs(xc->series[0].velocities_ms[1] - 2670.3 * 0.3048), 1e-9);
+    QCOMPARE(xc->series[0].velocities_ms().size(), std::size_t{3});
+    QCOMPARE_LT(std::abs(xc->series[0].velocities_ms()[1] - 2670.3 * 0.3048), 1e-9);
 
     QFile xeroFit(QStringLiteral(CSR_FIXTURE_DIR "/xero/garmin-xero.fit"));
     QVERIFY(xeroFit.open(QIODevice::ReadOnly));
@@ -659,7 +764,7 @@ void CoreTest::chronographFiles()
     QCOMPARE(xf->format, csr::ChronographFormat::GarminXero);
     QCOMPARE(xf->series.size(), std::size_t{1});
     QVERIFY(xf->series[0].name.startsWith(u"Xero "_s));
-    QCOMPARE(xf->series[0].velocities_ms, (std::vector<double>{812.345, 815.2, 809.8, 811.0, 813.6}));  // the 0 is a missed shot
+    QCOMPARE(xf->series[0].velocities_ms(), (std::vector<double>{812.345, 815.2, 809.8, 811.0, 813.6}));  // the 0 is a missed shot
     // a cut-off or foreign FIT file is refused, not misread
     QVERIFY(!csr::readChronograph(fit.left(fit.size() - 20), &error));
     QVERIFY(!error.isEmpty());
@@ -689,8 +794,8 @@ void CoreTest::chronographFiles()
         QVERIFY2(x, e.file);
         QCOMPARE(x->format, csr::ChronographFormat::GarminXero);
         QCOMPARE(x->series.size(), std::size_t{1});
-        QCOMPARE_EQ(x->series[0].velocities_ms.size(), e.shots);
-        QCOMPARE_LT(std::abs(x->series[0].velocities_ms.front() - e.first_ms), 1e-6);
+        QCOMPARE_EQ(x->series[0].velocities_ms().size(), e.shots);
+        QCOMPARE_LT(std::abs(x->series[0].velocities_ms().front() - e.first_ms), 1e-6);
     }
     QCOMPARE(readFixture("Shotview_a.csv")->series[0].name, u"Marlin,.357, 15,3grs W296, 158,0 gr"_s);
     QVERIFY(!readFixture("broken.fit"));
@@ -701,12 +806,12 @@ void CoreTest::chronographFiles()
     QCOMPARE(xlsx->format, csr::ChronographFormat::GarminXero);
     QCOMPARE(xlsx->series.size(), std::size_t{3});
     QCOMPARE(xlsx->series[0].name, u"Rifle session started at 11:45, 2026-10-31"_s);
-    QCOMPARE(xlsx->series[0].velocities_ms.size(), std::size_t{18});
-    QCOMPARE(xlsx->series[0].velocities_ms.front(), 807.2);
-    QCOMPARE(xlsx->series[0].velocities_ms.back(), 805.2);
-    QCOMPARE(xlsx->series[1].velocities_ms.front(), 806.5);
-    QCOMPARE(xlsx->series[2].velocities_ms.size(), std::size_t{18});
-    QCOMPARE(xlsx->series[2].velocities_ms.back(), 802.0);
+    QCOMPARE(xlsx->series[0].velocities_ms().size(), std::size_t{18});
+    QCOMPARE(xlsx->series[0].velocities_ms().front(), 807.2);
+    QCOMPARE(xlsx->series[0].velocities_ms().back(), 805.2);
+    QCOMPARE(xlsx->series[1].velocities_ms().front(), 806.5);
+    QCOMPARE(xlsx->series[2].velocities_ms().size(), std::size_t{18});
+    QCOMPARE(xlsx->series[2].velocities_ms().back(), 802.0);
     {
         QFile f(QStringLiteral(CSR_FIXTURE_DIR "/xero/Shotview_sessions.xlsx"));
         QVERIFY(f.open(QIODevice::ReadOnly));

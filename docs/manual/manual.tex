@@ -514,9 +514,18 @@ Select a charge and enter the velocity (and pressure, if measured) of each shot.
 (one shot per line, velocity and optionally pressure) help. A note field per charge holds rifle, chronograph and conditions.
 
 \subsection{Importing chronograph files}
-\ui{Import chronograph file\dots} reads \textbf{Garmin Xero} files (the \file{.fit} file of the C1 Pro, or the CSV exported by the Garmin Xero app, in any language of the app), \textbf{MagnetoSpeed} CSV files
-and \textbf{Labradar} \file{Report.csv} files. Missed shots (speed 0) are left out. These files do not contain the powder charge;
-type it for each series in the import dialog.
+\ui{Import chronograph file\dots} reads the files of these devices and programs. Missed shots (speed 0) are left out.
+\begin{itemize}
+  \item \textbf{Garmin Xero}: the \file{.fit} file of the C1 Pro, or the CSV or Excel file exported by the Garmin app, in any language of the app.
+  \item \textbf{MagnetoSpeed}: CSV files.
+  \item \textbf{Labradar}: the \file{Report.csv} of a series, not the track files.
+  \item \textbf{Athlon Rangecraft}: the Excel file (\file{.xlsx}) of the app.
+  \item \textbf{Caldwell}: CSV files. Readings of 100 or less are false triggers and are left out.
+  \item \textbf{ProChrono}: CSV files. They do not name the velocity unit; choose ft/s or m/s in the import dialog.
+  \item \textbf{FX Chronograph}: the CSV file of the FX Connect app. Shots excluded in the app are imported as ignored shots.
+  \item \textbf{PressureTrace II} (\file{.ptc}) and \textbf{GRTrace} (\file{.grtrace}): velocity and peak pressure of each shot, not the pressure curve.
+\end{itemize}
+Only GRTrace files contain the powder charge; for all others, type it for each series in the import dialog.
 
 \subsection{Statistics and chart}
 The program computes the mean, the standard deviation (SD) and the extreme spread (ES, fastest minus slowest) of the velocity. The chart shows the

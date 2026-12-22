@@ -19,6 +19,8 @@
 
 #pragma once
 
+#include "measurement.h"
+
 #include <QByteArray>
 #include <QString>
 
@@ -33,29 +35,45 @@ enum class ChronographFormat
     Unknown,
     MagnetoSpeed,
     Labradar,
-    GarminXero
+    GarminXero,
+    Athlon,
+    Caldwell,
+    ProChrono,
+    FxChronograph,
+    PressureTrace,
+    GRTrace
 };
 
-// One series of a chronograph file: the velocities in m/s in shot order (missed shots are left out).
+// One series of a chronograph or pressure file: the shots in order (missed shots are left out) with what the file knows of them: velocity,
+// peak pressure, remark, left out by the shooter (ignored).
 struct ChronographSeries
 {
     QString name;
-    std::vector<double> velocities_ms;
+    std::vector<Shot> shots;
+    std::optional<double> charge_g{};  // only a GRTrace file knows the powder charge
+
+    [[nodiscard]] std::vector<double> velocities_ms() const;
 };
 
 struct ChronographFile
 {
     ChronographFormat format{ChronographFormat::Unknown};
     std::vector<ChronographSeries> series;
+    bool unitUnknown{false};  // the file does not name the velocity unit: read as ft/s, see velocitiesAreMetric()
 };
+
+// For a file with `unitUnknown`: its velocities are m/s, not ft/s.
+void velocitiesAreMetric(ChronographFile &file);
 
 [[nodiscard]] QString formatName(ChronographFormat f);
 
 // Reads a chronograph export. Recognised: the Garmin Xero C1 Pro's FIT shot session file (binary; chrono shot data messages), the
 // CSV the Garmin Xero app exports ("#,SPEED (MPS),..." table) and its Excel workbook (.xlsx, one sheet = one session = one series), MagnetoSpeed CSV ("Series, n, Shots:, count" blocks with one
 // "series, shot, speed, unit" line per shot; one file can hold several series) and the Labradar "Report.csv"
-// ("Series No", "Units velocity" and a "Shot ID;V0;..." table, V0 = muzzle velocity). nullopt with `error` set if
-// the text is none of them or has no shots.
+// ("Series No", "Units velocity" and a "Shot ID;V0;..." table, V0 = muzzle velocity). Also (layouts as documented by the readers of
+// GRTMultiPlatform, XquiziT Arms): Athlon Rangecraft workbooks, Caldwell, ProChrono and FX Connect CSV files, and the pressure files of
+// PressureTrace II (*.ptc) and GRTrace (*.grtrace), of which velocity and peak pressure are read, not the pressure curves.
+// nullopt with `error` set if the data is none of them or has no shots.
 [[nodiscard]] std::optional<ChronographFile> readChronograph(const QByteArray &data, QString *error = nullptr);
 
 }  // namespace csr

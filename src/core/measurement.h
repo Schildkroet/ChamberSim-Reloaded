@@ -37,7 +37,7 @@ using RawAttributes = std::vector<std::pair<QString, QString>>;
 // left out of the statistics (and of a *.grtload export, the original does not know the flag).
 struct Shot
 {
-    QString name;
+    QString name{};
     double velocity_ms{};
     double pressure_bar{};
     bool ignored{};
