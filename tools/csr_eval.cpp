@@ -27,6 +27,7 @@
 // relative to the 250 bar reference like a bullet record), gfriction (extra bullet friction [bar]), gmaterial (bullet material: "lead" = cast or
 // swaged lead without a jacket, empty = jacketed), primer_type (SP, LRM, ...: the primer of the load;
 // default: the caliber's, primer.h).
+// --burnt adds the burnt fraction at the muzzle as a 4th output column.
 // --primers is the file of the primers' start pressures (default: the project data's).
 // --physical is the file of the physical burn values (default: the project data's); --phys sets those of one powder (fits).
 // --profile chooses the starting constants (and with them the model: physical = the own physical model); --set changes single ones.
@@ -113,6 +114,7 @@ int main(int argc, char *argv[])
          {u"physical"_s, u"physical burn values file"_s, u"file"_s},
          {u"primers"_s, u"start pressures of the primer types (default: <data>/physical/primers.json)"_s, u"file"_s},
          {u"phys"_s, u"physical burn values of a powder: \"Maker Name=Ba,a0,z1,z2\" (repeatable)"_s, u"nv"_s},
+         {u"burnt"_s, u"print the burnt fraction at the muzzle as a 4th column"_s},
          {u"ps-handgun"_s, u"initial gas pressure [bar] of the bullets in pistol and revolver cartridges (C.I.P. table IV)"_s, u"bar"_s},
          {u"list-params"_s, u"print the calibration names and values"_s}});
     cli.process(app);
@@ -324,7 +326,9 @@ int main(int argc, char *argv[])
         }
         const csr::SimResult r = csr::simulate(si, cal, steps);
         if (r.status != csr::SimStatus::Ok) continue;
-        out << n << ',' << QString::asprintf("%.3f,%.1f", r.muzzleVelocity_ms, r.maxPressure_bar) << '\n';
+        out << n << ',' << QString::asprintf("%.3f,%.1f", r.muzzleVelocity_ms, r.maxPressure_bar);
+        if (cli.isSet(u"burnt"_s)) out << QString::asprintf(",%.4f", r.burntFraction);
+        out << '\n';
     }
     return 0;
 }
