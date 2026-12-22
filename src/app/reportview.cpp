@@ -22,6 +22,7 @@
 
 #include "buttonstyle.h"
 #include "reporttemplatedialog.h"
+#include "savefile.h"
 #include "unitprefs.h"
 
 #include <QFileDialog>
@@ -85,13 +86,7 @@ ReportView::ReportView(QWidget *parent)
     connect(edit, &QPushButton::clicked, this, [this] { editTemplate(this); });
     connect(preview, &QPushButton::clicked, this, [this] { showPrintPreview(this); });
     connect(print, &QPushButton::clicked, this, [this] { showPrintDialog(this); });
-    connect(pdf, &QPushButton::clicked, this,
-            [this]
-            {
-                QString path = QFileDialog::getSaveFileName(this, tr("Export PDF"), {}, tr("PDF documents (*.pdf)"));
-                if (!path.isEmpty()) path = withPdfSuffix(path);
-                if (!path.isEmpty() && !exportPdf(path)) QMessageBox::warning(this, tr("Export PDF"), tr("Cannot write %1").arg(path));
-            });
+    connect(pdf, &QPushButton::clicked, this, [this] { showExportDialog(this); });
     connect(m_scale, &QSpinBox::valueChanged, this, [this](int v) { setScale(v); });
     connect(&UnitPreferences::instance(), &UnitPreferences::changed, this, &ReportView::invalidate);
 }
@@ -230,6 +225,16 @@ bool ReportView::exportPdf(const QString &path)
     const bool ok = QFileInfo(path).size() > 0;
     if (!ok) LOG_Warn() << "PDF export produced no file:" << path;
     return ok;
+}
+
+void ReportView::showExportDialog(QWidget *parent)
+{
+    const QString chosen = QFileDialog::getSaveFileName(parent, tr("Export PDF"), {}, tr("PDF documents (*.pdf)"));
+    if (chosen.isEmpty()) return;
+    const QString path = withPdfSuffix(chosen);
+    if (!confirmReplace(parent, tr("Export PDF"), chosen, path)) return;
+    if (exportPdf(path)) LOG_Info() << "Report exported:" << path;
+    else QMessageBox::warning(parent, tr("Export PDF"), tr("Cannot write %1").arg(path));
 }
 
 void ReportView::showPrintPreview(QWidget *parent)

@@ -414,9 +414,9 @@ void summarize(SimResult &res, const SimInput &in, const Calibration &cal, doubl
         const auto it = std::ranges::find_if(pts, [&](const SimPoint &q) { return value(q) >= limit; });
         return it == pts.end() ? pts.size() : static_cast<std::size_t>(it - pts.begin());
     };
-    const bool physicalBurn = cal.model == SolverModel::Physical && in.physicalBurn;
-    res.indexZ1 = firstAtLeast([](const SimPoint &q) { return q.z; }, physicalBurn ? in.physicalBurn->z1 : in.z1);
-    res.indexZ2 = firstAtLeast([](const SimPoint &q) { return q.z; }, physicalBurn ? in.physicalBurn->z2 : in.z2);
+    const auto [z1, z2] = burnLimits(in, cal);
+    res.indexZ1 = firstAtLeast([](const SimPoint &q) { return q.z; }, z1);
+    res.indexZ2 = firstAtLeast([](const SimPoint &q) { return q.z; }, z2);
     res.indexEnergy95 = firstAtLeast([](const SimPoint &q) { return q.e_J; }, 0.95 * last.e_J);
     res.effectiveCaseVolume_cm3 = freeVolume_cm3;
     res.loadRatio = in.charge_g / (in.bulkDensity_kgm3 * 1e-3 * freeVolume_cm3);
@@ -903,18 +903,20 @@ SimResult simulate(const SimInput &in, const Calibration &calibration, int steps
                                              std::isfinite(in.physicalBurn->z1) && std::isfinite(in.physicalBurn->z2));
     const bool inputOk = std::ranges::all_of(all, [](double v) { return std::isfinite(v); }) && burnOk && steps > 1 &&
                          in.boreArea_mm2 > 0.0 && in.bulletMass_g > 0.0 && in.charge_g > 0.0 && in.density_kgm3 > 0.0 &&
-                         in.vivacityBa > 0.0 && in.heatQex_kJkg > 0.0 && in.kappa > 1.0 && in.caseVolume_cm3 > 0.0 && xe > x0;
+                         in.bulkDensity_kgm3 > 0.0 && in.vivacityBa > 0.0 && in.heatQex_kJkg > 0.0 && in.kappa > 1.0 &&
+                         in.caseVolume_cm3 > 0.0 && xe > x0;
     if (!inputOk)
     {
         const auto bad = [](double v) { return !std::isfinite(v) || v <= 0.0; };
-        res.invalidField = bad(in.caseVolume_cm3)                              ? InvalidField::CaseVolume
-                           : bad(in.charge_g)                                  ? InvalidField::Charge
-                           : bad(in.bulletMass_g)                              ? InvalidField::BulletMass
-                           : bad(in.boreArea_mm2) || bad(in.bulletDiameter_mm) ? InvalidField::BulletDiameter
-                           : !std::isfinite(in.barrelLength_mm) || !(xe > x0)  ? InvalidField::BarrelLength
-                           : bad(in.density_kgm3) || bad(in.vivacityBa) || bad(in.heatQex_kJkg) || !(in.kappa > 1.0)
-                               ? InvalidField::Propellant
-                               : InvalidField::Other;
+        res.invalidField =
+            bad(in.caseVolume_cm3)                              ? InvalidField::CaseVolume
+            : bad(in.charge_g)                                  ? InvalidField::Charge
+            : bad(in.bulletMass_g)                              ? InvalidField::BulletMass
+            : bad(in.boreArea_mm2) || bad(in.bulletDiameter_mm) ? InvalidField::BulletDiameter
+            : !std::isfinite(in.barrelLength_mm) || !(xe > x0)  ? InvalidField::BarrelLength
+            : bad(in.density_kgm3) || bad(in.bulkDensity_kgm3) || bad(in.vivacityBa) || bad(in.heatQex_kJkg) || !(in.kappa > 1.0)
+                ? InvalidField::Propellant
+                : InvalidField::Other;
         return res;
     }
 
@@ -1070,6 +1072,13 @@ std::vector<LadderStep> simulateLadder(const SimInput &in, const Calibration &ca
     }
     if (out.empty()) out.push_back({.charge_g = in.charge_g, .result = simulate(in, cal, steps)});
     return out;
+}
+
+std::pair<double, double> burnLimits(const SimInput &in, const Calibration &calibration)
+{
+    const Calibration &cal = effectiveCalibration(in, calibration);
+    if (cal.model == SolverModel::Physical && !in.shotshell && in.physicalBurn) return {in.physicalBurn->z1, in.physicalBurn->z2};
+    return {in.z1, in.z2};
 }
 
 std::vector<double> vivacityCurve(const SimInput &in, const Calibration &calibration, int n)

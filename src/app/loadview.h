@@ -155,6 +155,7 @@ private:
     void restore(const csr::LoadFile &file);
     void applyChartUnits();
     void updateLadderUi();
+    void showBurnRate(VivacityChart &chart) const;  // the burn-rate curve of the model in use
     void setFocus(int index);
     void chooseRecord(Component component);
     void updateHeaders();

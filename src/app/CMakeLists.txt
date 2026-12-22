@@ -64,6 +64,10 @@ add_library(csrui STATIC
     settingsdialog.h
     settingsdialog.cpp
     theme.h
+    chartcursor.h
+    laddercells.h
+    roundedcard.h
+    savefile.h
     titlebar.h
     windowborder.h
     dialogframe.h

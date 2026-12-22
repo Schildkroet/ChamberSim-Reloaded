@@ -59,6 +59,8 @@ SettingsDialog::SettingsDialog(QWidget *parent)
     , m_calibration(new QComboBox)
     , m_calibrationInfo(new QLabel)
     , m_forceModelForGrtFiles(new QCheckBox(tr("Force the selected model for GRT files (*.grtload)")))
+    , m_originalProfile(SolverPreferences::instance().profile())
+    , m_originalForceModel(SolverPreferences::instance().forceModelForGrtFiles())
     , m_logLevel(new QComboBox)
     , m_logConsole(new QCheckBox(tr("Write to the console (stderr)")))
     , m_logFile(new QCheckBox(tr("Write to the log file")))
@@ -258,24 +260,7 @@ SettingsDialog::SettingsDialog(QWidget *parent)
                 apply();
                 accept();
             });
-    connect(buttons, &QDialogButtonBox::rejected, this,
-            [this]
-            {
-                // undo what Apply has done
-                appfont::apply(*qobject_cast<QApplication *>(QCoreApplication::instance()), m_originalSize);
-                appfont::storeSize(m_originalSize);
-                UnitPreferences::instance().setSystem(static_cast<csr::units::System>(m_originalSystem));
-                csr::log::setConfig(m_originalLog);
-                csr::log::storeConfig(m_originalLog);
-                session::setReopen(m_originalReopen);
-                DialogFrame::storeRounded(m_originalRounded);
-                if (TitleBar::stored() != m_originalTitleBar)
-                {
-                    TitleBar::store(m_originalTitleBar);
-                    emit customTitleBarChanged(m_originalTitleBar);
-                }
-                reject();
-            });
+    connect(buttons, &QDialogButtonBox::rejected, this, &SettingsDialog::reject);
     auto *layout = new QVBoxLayout(this);
     layout->setSpacing(12);
     layout->addWidget(appearance);
@@ -319,6 +304,7 @@ void SettingsDialog::resizeEvent(QResizeEvent *event)
 
 void SettingsDialog::setOriginalDatabase(const QString &path, const QString &summary)
 {
+    if (!m_applied) m_originalDatabase = path;
     m_databasePath = path;
     m_database->setText(path);
     m_databaseInfo->setText(tr("<small>%1<br>New records are stored in the program's own database:<br>%2</small>")
@@ -328,6 +314,34 @@ void SettingsDialog::setOriginalDatabase(const QString &path, const QString &sum
 QString SettingsDialog::originalDatabase() const
 {
     return m_database->text().trimmed();
+}
+
+// Cancel, Esc and the window's close button: undoes what Apply has done.
+void SettingsDialog::reject()
+{
+    if (m_applied)
+    {
+        appfont::apply(*qobject_cast<QApplication *>(QCoreApplication::instance()), m_originalSize);
+        appfont::storeSize(m_originalSize);
+        UnitPreferences::instance().setSystem(static_cast<csr::units::System>(m_originalSystem));
+        SolverPreferences::instance().setProfile(m_originalProfile);
+        SolverPreferences::instance().setForceModelForGrtFiles(m_originalForceModel);
+        csr::log::setConfig(m_originalLog);
+        csr::log::storeConfig(m_originalLog);
+        session::setReopen(m_originalReopen);
+        DialogFrame::storeRounded(m_originalRounded);
+        if (TitleBar::stored() != m_originalTitleBar)
+        {
+            TitleBar::store(m_originalTitleBar);
+            emit customTitleBarChanged(m_originalTitleBar);
+        }
+        if (m_databasePath != m_originalDatabase)
+        {
+            m_databasePath = m_originalDatabase;
+            emit originalDatabaseChosen(m_originalDatabase);
+        }
+    }
+    QDialog::reject();
 }
 
 int SettingsDialog::fontSize() const
@@ -346,6 +360,7 @@ csr::log::Config SettingsDialog::logConfig() const
 
 void SettingsDialog::apply()
 {
+    m_applied = true;
     const csr::log::Config log = logConfig();
     csr::log::setConfig(log);
     csr::log::storeConfig(log);

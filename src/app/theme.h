@@ -41,9 +41,11 @@ enum class Mode
 };
 
 // Status colors that read on light and dark backgrounds (CSS hex).
-inline constexpr auto kGoodColor = "#2ea043";  // valid value
-inline constexpr auto kBadColor = "#d1242f";   // invalid value
-inline constexpr auto kBadFill = "#f6c6c6";    // background of an invalid input (with black text)
+inline constexpr auto kGoodColor = "#2ea043";         // valid value
+inline constexpr auto kBadColor = "#d1242f";          // invalid value
+inline constexpr auto kBadFill = "#f6c6c6";           // background of an invalid input (with black text)
+inline constexpr auto kOverpressureFill = "#c42b1c";  // background of a pressure above the permitted one (with white text)
+inline constexpr auto kOrangeFill = "#ffb347";        // background of the notice boxes (with kTextOnOrange)
 inline constexpr auto kOverpressureColor = "#e0453a";
 inline constexpr auto kWarningColor = "#c0392b";  // fit warnings
 inline constexpr auto kTextOnOrange = "#2b1a00";  // links on the orange notice boxes

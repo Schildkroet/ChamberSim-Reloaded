@@ -39,7 +39,7 @@ class PowderFitDialog : public QDialog
 {
     Q_OBJECT
 public:
-    PowderFitDialog(std::vector<csr::powderfit::Sample> samples, QStringList warnings, QWidget *parent = nullptr);
+    PowderFitDialog(std::vector<csr::powderfit::Sample> samples, const QStringList &warnings, QWidget *parent = nullptr);
 
     // Called by "Save as own propellant…" with the original model's result (the dialog stays open); none: the button is hidden.
     void setSaveHandler(std::function<bool(const csr::powderfit::Result &)> handler);

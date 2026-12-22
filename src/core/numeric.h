@@ -21,6 +21,7 @@
 
 #include <QLocale>
 #include <QString>
+#include <QVariant>
 
 #include <cmath>
 #include <optional>
@@ -49,6 +50,14 @@ inline constexpr double kPowderReferenceTemperature_C = 21.0;
 {
     bool ok = false;
     const double v = text.toDouble(&ok);
+    return ok && std::isfinite(v) ? std::optional(v) : std::nullopt;
+}
+
+// The same for a value of a database record.
+[[nodiscard]] inline std::optional<double> finiteNumber(const QVariant &value)
+{
+    bool ok = false;
+    const double v = value.toDouble(&ok);
     return ok && std::isfinite(v) ? std::optional(v) : std::nullopt;
 }
 

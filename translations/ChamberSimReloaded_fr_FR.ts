@@ -84,7 +84,7 @@
         <translation>Ce tableau donne seulement un aperçu approximatif de la comparaison des poudres de différents fabricants. Il ne dit rien du comportement d&apos;une poudre dans la courbe de pression d&apos;une charge donnée : des poudres au même niveau ne sont pas des substituts 1:1.</translation>
     </message>
     <message numerus="yes">
-        <location line="+152"/>
+        <location line="+154"/>
         <source>%n propellants</source>
         <translation>
             <numerusform>%n poudre</numerusform>
@@ -100,7 +100,7 @@
         <translation>Aucune donnée de cartouche</translation>
     </message>
     <message>
-        <location line="+92"/>
+        <location line="+91"/>
         <source>Overall length</source>
         <translation>Longueur totale</translation>
     </message>
@@ -142,7 +142,7 @@
 <context>
     <name>ChargeView</name>
     <message>
-        <location filename="../src/app/chargeview.cpp" line="+117"/>
+        <location filename="../src/app/chargeview.cpp" line="+103"/>
         <source>1 (no ladder)</source>
         <translation>1 (pas d’échelle)</translation>
     </message>
@@ -219,16 +219,6 @@
         <source>No ladder: only the charge above is simulated.</source>
         <translation>Pas d’échelle : seule la charge ci-dessus est simulée.</translation>
     </message>
-    <message>
-        <location line="+35"/>
-        <source>Above the permitted maximum pressure %1</source>
-        <translation>Au-dessus de la pression maximale admissible %1</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>charge too high</source>
-        <translation>charge trop élevée</translation>
-    </message>
 </context>
 <context>
     <name>ChronographImportDialog</name>
@@ -285,7 +275,7 @@
 <context>
     <name>CurveChart</name>
     <message>
-        <location filename="../src/app/curvechart.cpp" line="+86"/>
+        <location filename="../src/app/curvechart.cpp" line="+88"/>
         <source>Pressure</source>
         <translation>Pression</translation>
     </message>
@@ -330,7 +320,7 @@
         <translation>75–85 % de la pression maximale</translation>
     </message>
     <message>
-        <location line="+127"/>
+        <location line="+120"/>
         <source>Time: %1 ms</source>
         <translation>Temps : %1 ms</translation>
     </message>
@@ -340,12 +330,12 @@
         <translation>Course de la balle: %1 %2</translation>
     </message>
     <message>
-        <location line="+223"/>
+        <location line="+200"/>
         <source>Bullet travel [%1]</source>
         <translation>Course de la balle [%1]</translation>
     </message>
     <message>
-        <location line="-222"/>
+        <location line="-199"/>
         <source>Pressure: %1 %2</source>
         <translation>Pression : %1 %2</translation>
     </message>
@@ -365,7 +355,7 @@
         <translation>Poudre brûlée : %1 %</translation>
     </message>
     <message>
-        <location line="+219"/>
+        <location line="+196"/>
         <source>ms</source>
         <translation>ms</translation>
     </message>
@@ -412,32 +402,55 @@
     </message>
 </context>
 <context>
+    <name>LadderTable</name>
+    <message>
+        <location filename="../src/app/laddercells.h" line="+38"/>
+        <source>charge too high</source>
+        <translation>charge trop élevée</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>bullet stuck</source>
+        <translation>projectile bloqué</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>invalid input</source>
+        <translation>saisie invalide</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Above the permitted maximum pressure %1</source>
+        <translation>Au-dessus de la pression maximale admissible %1</translation>
+    </message>
+</context>
+<context>
     <name>LoadView</name>
     <message>
-        <location filename="../src/app/loadview.cpp" line="+306"/>
-        <location line="+1173"/>
+        <location filename="../src/app/loadview.cpp" line="+285"/>
+        <location line="+1179"/>
         <source>Maximum pressure</source>
         <translation>Pression maximale</translation>
     </message>
     <message>
-        <location line="-1165"/>
-        <location line="+1166"/>
+        <location line="-1172"/>
+        <location line="+1173"/>
         <source>Muzzle pressure</source>
         <translation>Pression à la bouche</translation>
     </message>
     <message>
-        <location line="-1173"/>
+        <location line="-1180"/>
         <source>Projectile energy</source>
         <translation>Énergie du projectile</translation>
     </message>
     <message>
-        <location line="-1"/>
-        <location line="+1175"/>
+        <location line="+0"/>
+        <location line="+1181"/>
         <source>Muzzle velocity</source>
         <translation>Vitesse à la bouche</translation>
     </message>
     <message>
-        <location line="-1174"/>
+        <location line="-1181"/>
         <source>Barrel time (BT)</source>
         <translation>Temps de canon (BT)</translation>
     </message>
@@ -490,12 +503,12 @@
     <message>
         <location line="+96"/>
         <location line="+84"/>
-        <location line="+807"/>
+        <location line="+814"/>
         <source>Charge</source>
         <translation>Charge</translation>
     </message>
     <message>
-        <location line="-891"/>
+        <location line="-898"/>
         <source>Max. pressure</source>
         <translation>Pression max.</translation>
     </message>
@@ -532,45 +545,45 @@
     <message>
         <location line="-153"/>
         <location line="+153"/>
-        <location line="+229"/>
-        <location line="+606"/>
+        <location line="+230"/>
+        <location line="+612"/>
         <source>Projectile</source>
         <translation>Projectile</translation>
     </message>
     <message>
-        <location line="-987"/>
+        <location line="-994"/>
         <location line="+152"/>
-        <location line="+230"/>
-        <location line="+606"/>
+        <location line="+231"/>
+        <location line="+612"/>
         <source>Propellant</source>
         <translation>Poudre</translation>
     </message>
     <message>
-        <location line="-1052"/>
-        <location line="+217"/>
+        <location line="-1053"/>
+        <location line="+211"/>
         <source>Select Caliber</source>
         <translation>Choisir le calibre</translation>
     </message>
     <message>
-        <location line="-217"/>
-        <location line="+217"/>
+        <location line="-211"/>
+        <location line="+211"/>
         <source>Select Projectile</source>
         <translation>Choisir le projectile</translation>
     </message>
     <message>
-        <location line="-217"/>
-        <location line="+217"/>
+        <location line="-211"/>
+        <location line="+211"/>
         <source>Select Propellant</source>
         <translation>Choisir la poudre</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location line="+249"/>
+        <location line="+250"/>
         <source>No database available</source>
         <translation>Aucune base de données disponible</translation>
     </message>
     <message>
-        <location line="-227"/>
+        <location line="-228"/>
         <source>Cartridge</source>
         <translation>Cartouche</translation>
     </message>
@@ -591,17 +604,17 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+693"/>
+        <location line="+700"/>
         <source>Measurements</source>
         <translation>Mesures</translation>
     </message>
     <message>
-        <location line="-692"/>
+        <location line="-699"/>
         <source>Report</source>
         <translation>Rapport</translation>
     </message>
     <message>
-        <location line="+175"/>
+        <location line="+176"/>
         <source>Caliber / cartridge</source>
         <translation>Calibre / cartouche</translation>
     </message>
@@ -616,7 +629,7 @@
         <translation>Remplacer ce composant par un autre enregistrement de la base de données</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+86"/>
         <source>Set default seating depth (maximum cartridge length)</source>
         <translation>Régler la profondeur d&apos;enfoncement sur la valeur par défaut (longueur maximale de la cartouche)</translation>
     </message>
@@ -652,12 +665,12 @@
         <translation>Régler aussi la longueur du canon, la profondeur d&apos;enfoncement et la charge sur les valeurs par défaut du nouveau calibre</translation>
     </message>
     <message>
-        <location line="-709"/>
+        <location line="-693"/>
         <source>%1 (C!)</source>
         <translation>%1 (C!)</translation>
     </message>
     <message>
-        <location line="+217"/>
+        <location line="+194"/>
         <source>Bullet lead time (BLT)</source>
         <translation>Temps d&apos;avance du projectile (BLT)</translation>
     </message>
@@ -672,7 +685,7 @@
         <translation>Canon</translation>
     </message>
     <message>
-        <location line="+497"/>
+        <location line="+504"/>
         <source>Show only bullets that fit the caliber</source>
         <translation>Afficher uniquement les balles adaptées au calibre</translation>
     </message>
@@ -697,7 +710,7 @@
         <translation>Modifier la valeur</translation>
     </message>
     <message>
-        <location line="+107"/>
+        <location line="+113"/>
         <location line="+18"/>
         <source>Fit to measurements</source>
         <translation>Ajuster aux mesures</translation>
@@ -753,17 +766,7 @@ Vivacité %2, fonction de forme a0 %3, z1 %4, z2 %5. Elles remplacent la vivacit
         <translation>Modifier les mesures</translation>
     </message>
     <message>
-        <location line="+54"/>
-        <source>Above the permitted maximum pressure %1</source>
-        <translation>Au-dessus de la pression maximale admissible %1</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>charge too high</source>
-        <translation>charge trop élevée</translation>
-    </message>
-    <message>
-        <location line="+63"/>
+        <location line="+119"/>
         <source>^ Charge ^ Name ^ Shots ^ Velocity ^ SD ^ ES ^ Simulated ^ Δ ^ Pressure ^ Simulated ^ Δ ^</source>
         <translation>^ Charge ^ Nom ^ Tirs ^ Vitesse ^ Écart type ^ Dispersion ^ Simulé ^ Δ ^ Pression ^ Simulé ^ Δ ^</translation>
     </message>
@@ -935,12 +938,12 @@ Vivacité %2, fonction de forme a0 %3, z1 %4, z2 %5. Elles remplacent la vivacit
     <name>MainWindow</name>
     <message>
         <location filename="../src/app/mainwindow.ui" line="+14"/>
-        <location filename="../src/app/mainwindow.cpp" line="+428"/>
+        <location filename="../src/app/mainwindow.cpp" line="+418"/>
         <source>ChamberSim Reloaded</source>
         <translation>ChamberSim Reloaded</translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="-341"/>
+        <location filename="../src/app/mainwindow.cpp" line="-329"/>
         <source>Calibers</source>
         <translation>Calibres</translation>
     </message>
@@ -996,7 +999,7 @@ Vivacité %2, fonction de forme a0 %3, z1 %4, z2 %5. Elles remplacent la vivacit
     </message>
     <message>
         <location line="+41"/>
-        <location line="+349"/>
+        <location line="+339"/>
         <location line="+179"/>
         <location line="+14"/>
         <location line="+26"/>
@@ -1004,7 +1007,7 @@ Vivacité %2, fonction de forme a0 %3, z1 %4, z2 %5. Elles remplacent la vivacit
         <translation>Base de données</translation>
     </message>
     <message>
-        <location line="-529"/>
+        <location line="-519"/>
         <source>&amp;File</source>
         <translation>&amp;Fichier</translation>
     </message>
@@ -1020,8 +1023,8 @@ Vivacité %2, fonction de forme a0 %3, z1 %4, z2 %5. Elles remplacent la vivacit
     </message>
     <message>
         <location line="-70"/>
-        <location line="+355"/>
-        <location line="+431"/>
+        <location line="+345"/>
+        <location line="+433"/>
         <source>Open load</source>
         <translation>Ouvrir un chargement</translation>
     </message>
@@ -1045,13 +1048,13 @@ Vivacité %2, fonction de forme a0 %3, z1 %4, z2 %5. Elles remplacent la vivacit
         <translation>Chargements (*.csrload *.grtload);;Chargements ChamberSim Reloaded (*.csrload);;Chargements GRT originaux (*.grtload);;Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location line="-716"/>
+        <location line="-708"/>
         <source>&amp;Save</source>
         <translation>&amp;Enregistrer</translation>
     </message>
     <message>
         <location line="-93"/>
-        <location line="+666"/>
+        <location line="+658"/>
         <location line="+7"/>
         <location line="+38"/>
         <location line="+3"/>
@@ -1061,18 +1064,18 @@ Vivacité %2, fonction de forme a0 %3, z1 %4, z2 %5. Elles remplacent la vivacit
         <translation>Importer des projectiles</translation>
     </message>
     <message>
-        <location line="-736"/>
+        <location line="-728"/>
         <source>Add the bullets of a manufacturer&apos;s bullet file (*.%1) to your own records</source>
         <translation>Ajouter les projectiles d&apos;un fichier de projectiles de fabricant (*.%1) à vos propres enregistrements</translation>
     </message>
     <message>
         <location line="+16"/>
-        <location line="+800"/>
+        <location line="+792"/>
         <source>New load</source>
         <translation>Nouveau chargement</translation>
     </message>
     <message>
-        <location line="-798"/>
+        <location line="-790"/>
         <source>Create a load from a caliber, a projectile and a propellant (%1)</source>
         <translation>Créer un chargement à partir d&apos;un calibre, d&apos;un projectile et d&apos;une poudre (%1)</translation>
     </message>
@@ -1107,24 +1110,12 @@ Vivacité %2, fonction de forme a0 %3, z1 %4, z2 %5. Elles remplacent la vivacit
         <translation>Exporter le rapport en P&amp;DF…</translation>
     </message>
     <message>
-        <location line="+5"/>
-        <location line="+10"/>
-        <source>Export PDF</source>
-        <translation>Exporter en PDF</translation>
-    </message>
-    <message>
-        <location line="-10"/>
-        <source>PDF documents (*.pdf)</source>
-        <translation>Documents PDF (*.pdf)</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <location line="+502"/>
+        <location line="+509"/>
         <source>Cannot write %1</source>
         <translation>Impossible d&apos;écrire %1</translation>
     </message>
     <message>
-        <location line="-498"/>
+        <location line="-502"/>
         <source>Overlay &amp;reference result…</source>
         <translation>Superposer un &amp;résultat de référence…</translation>
     </message>
@@ -1303,15 +1294,15 @@ Vivacité %2, fonction de forme a0 %3, z1 %4, z2 %5. Elles remplacent la vivacit
         <translation>&amp;Rétablir : %1</translation>
     </message>
     <message>
-        <location line="+40"/>
-        <location line="+397"/>
+        <location line="+42"/>
+        <location line="+399"/>
         <source>Cannot read %1:
 %2</source>
         <translation>Impossible de lire %1 :
 %2</translation>
     </message>
     <message>
-        <location line="-380"/>
+        <location line="-382"/>
         <source>Cannot open the database %1:
 %2</source>
         <translation>Impossible d&apos;ouvrir la base de données %1 :
@@ -1401,12 +1392,13 @@ Les fichiers de chargement qui l&apos;utilisent gardent leurs valeurs.</translat
     <message>
         <location line="+23"/>
         <location line="+7"/>
-        <location line="+8"/>
+        <location line="+6"/>
+        <location line="+4"/>
         <source>Export record</source>
         <translation>Exporter l&apos;enregistrement</translation>
     </message>
     <message>
-        <location line="-14"/>
+        <location line="-16"/>
         <source>This record is not complete for the project&apos;s database:
 %1
 
@@ -1422,7 +1414,7 @@ L&apos;exporter quand même ?</translation>
         <translation>Fichiers d&apos;enregistrement (*.json)</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+12"/>
         <source>Saved %1: add it to data/%2/ in the project to contribute it.</source>
         <translation>%1 enregistré : ajoutez-le à data/%2/ dans le projet pour le proposer.</translation>
     </message>
@@ -1522,17 +1514,18 @@ L&apos;exporter quand même ?</translation>
     </message>
     <message>
         <location line="+56"/>
-        <location line="+10"/>
+        <location line="+7"/>
+        <location line="+5"/>
         <source>Save load</source>
         <translation>Enregistrer le chargement</translation>
     </message>
     <message>
-        <location line="-9"/>
+        <location line="-11"/>
         <source>ChamberSim Reloaded loads (*.csrload);;Original GRT loads, without the data of ChamberSim Reloaded (*.grtload)</source>
         <translation>Chargements ChamberSim Reloaded (*.csrload);;Chargements GRT originaux, sans les données de ChamberSim Reloaded (*.grtload)</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+11"/>
         <source>Cannot write %1:
 %2</source>
         <translation>Impossible d&apos;écrire %1 :
@@ -1552,7 +1545,7 @@ L&apos;exporter quand même ?</translation>
 <context>
     <name>MeasurementChart</name>
     <message>
-        <location filename="../src/app/measurementchart.cpp" line="+76"/>
+        <location filename="../src/app/measurementchart.cpp" line="+79"/>
         <source>Velocity (sim.)</source>
         <translation>Vitesse (sim.)</translation>
     </message>
@@ -1598,12 +1591,12 @@ L&apos;exporter quand même ?</translation>
         <translation>Pression maximale [%1]</translation>
     </message>
     <message>
-        <location line="+103"/>
+        <location line="+104"/>
         <source>Charge: %1 %2</source>
         <translation>Charge : %1 %2</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+4"/>
         <source>Velocity (sim.): %1 %2</source>
         <translation>Vitesse (sim.) : %1 %2</translation>
     </message>
@@ -1643,7 +1636,7 @@ L&apos;exporter quand même ?</translation>
 <context>
     <name>MeasurementView</name>
     <message>
-        <location filename="../src/app/measurementview.cpp" line="+133"/>
+        <location filename="../src/app/measurementview.cpp" line="+149"/>
         <source>New series</source>
         <translation>Nouvelle série</translation>
     </message>
@@ -1689,13 +1682,13 @@ L&apos;exporter quand même ?</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+569"/>
+        <location line="+574"/>
         <location line="+12"/>
         <source>Import chronograph file</source>
         <translation>Importer un fichier de chronographe</translation>
     </message>
     <message>
-        <location line="-580"/>
+        <location line="-585"/>
         <source>Fit to measurements</source>
         <translation>Ajuster aux mesures</translation>
     </message>
@@ -1837,7 +1830,7 @@ L&apos;exporter quand même ?</translation>
         <translation>Pression de l&apos;air [%1] :</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+38"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
@@ -2063,7 +2056,7 @@ L&apos;exporter quand même ?</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+66"/>
+        <location line="+68"/>
         <source>Next &gt;</source>
         <translation>Suivant &gt;</translation>
     </message>
@@ -2637,7 +2630,7 @@ pression Δ</translation>
         <translation>Insérer une valeur</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+15"/>
         <source>Reset to default</source>
         <translation>Rétablir la valeur par défaut</translation>
     </message>
@@ -2650,7 +2643,7 @@ pression Δ</translation>
 <context>
     <name>ReportView</name>
     <message>
-        <location filename="../src/app/reportview.cpp" line="+62"/>
+        <location filename="../src/app/reportview.cpp" line="+63"/>
         <source>Size of the report: scales text, tables and images (on screen and in print, preview and PDF)</source>
         <translation>Taille du rapport : met à l&apos;échelle le texte, les tableaux et les images (à l&apos;écran et à l&apos;impression, dans l&apos;aperçu et le PDF)</translation>
     </message>
@@ -2671,25 +2664,34 @@ pression Δ</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+21"/>
+        <location line="+161"/>
+        <location line="+3"/>
         <location line="+2"/>
         <source>Export PDF</source>
         <translation>Exporter en PDF</translation>
     </message>
     <message>
-        <location line="-19"/>
+        <location line="-162"/>
         <source>Scale</source>
         <translation>Échelle</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+157"/>
         <source>PDF documents (*.pdf)</source>
         <translation>Documents PDF (*.pdf)</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Cannot write %1</source>
         <translation>Impossible d&apos;écrire %1</translation>
+    </message>
+</context>
+<context>
+    <name>SaveFile</name>
+    <message>
+        <location filename="../src/app/savefile.h" line="+34"/>
+        <source>%1 already exists. Replace it?</source>
+        <translation>%1 existe déjà. Le remplacer ?</translation>
     </message>
 </context>
 <context>
@@ -2705,7 +2707,7 @@ pression Δ</translation>
         <translation>Forcer le modèle sélectionné pour les fichiers GRT (*.grtload)</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Write to the console (stderr)</source>
         <translation>Écrire dans la console (stderr)</translation>
     </message>
@@ -2880,7 +2882,7 @@ pression Δ</translation>
         <translation>Vider le fichier journal</translation>
     </message>
     <message>
-        <location line="+106"/>
+        <location line="+90"/>
         <source>&lt;small&gt;%1&lt;br&gt;New records are stored in the program&apos;s own database:&lt;br&gt;%2&lt;/small&gt;</source>
         <translation>&lt;small&gt;%1&lt;br&gt;Les nouveaux enregistrements sont stockés dans la base propre du programme :&lt;br&gt;%2&lt;/small&gt;</translation>
     </message>
@@ -4384,7 +4386,7 @@ pression Δ</translation>
 <context>
     <name>csr::primer</name>
     <message>
-        <location filename="../src/core/primer.cpp" line="+41"/>
+        <location filename="../src/core/primer.cpp" line="+42"/>
         <source>Small Pistol</source>
         <translation>Pistolet petite</translation>
     </message>

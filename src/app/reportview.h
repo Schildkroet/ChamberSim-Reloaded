@@ -70,6 +70,7 @@ public:
     // The path with ".pdf" added when it has another or no suffix (a name typed without one in the save dialog).
     [[nodiscard]] static QString withPdfSuffix(const QString &path);
     void print(QPrinter *printer);
+    void showExportDialog(QWidget *parent);  // asks for the file and writes the PDF
     void showPrintPreview(QWidget *parent);
     void showPrintDialog(QWidget *parent);
     void editTemplate(QWidget *parent);

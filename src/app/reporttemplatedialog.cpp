@@ -63,10 +63,8 @@ ReportTemplateDialog::ReportTemplateDialog(csr::report::Data data, const QString
     {
         const QString source = key.section(u'.', 0, 0);
         if (!groups.contains(source)) groups.insert(source, menu->addMenu(source));
-        const bool image = m_data.find(key)->kind == csr::report::Value::Kind::Image;
         QAction *a = groups[source]->addAction(key.section(u'.', 1));
-        connect(a, &QAction::triggered, this,
-                [this, key, image] { insertAtCursor(image ? QStringLiteral("~~%1~~").arg(key) : QStringLiteral("~~%1~~").arg(key)); });
+        connect(a, &QAction::triggered, this, [this, key] { insertAtCursor(QStringLiteral("~~%1~~").arg(key)); });
     }
     insert->setMenu(menu);
 

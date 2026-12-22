@@ -57,7 +57,7 @@ QTableWidgetItem *cell(const QString &text)
 
 }  // namespace
 
-PowderFitDialog::PowderFitDialog(std::vector<csr::powderfit::Sample> samples, QStringList warnings, QWidget *parent)
+PowderFitDialog::PowderFitDialog(std::vector<csr::powderfit::Sample> samples, const QStringList &warnings, QWidget *parent)
     : QDialog(parent)
     , m_samples(std::move(samples))
     , m_table(new QTableWidget(0, 10))

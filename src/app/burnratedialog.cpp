@@ -188,13 +188,15 @@ BurnRateDialog::BurnRateDialog(const csr::Database &db, QWidget *parent)
     m_allLots->blockSignals(true);
     m_allLots->setChecked(settings.value(QStringLiteral("burnrate/allLots"), false).toBool());
     m_allLots->blockSignals(false);
+    const int factor = std::clamp(settings.value(QStringLiteral("burnrate/factor"), Progressivity).toInt(), int(Brisance), int(Combined));
+    m_factor = static_cast<Factor>(factor);  // before load(), which sorts by it and stores it
     load(db);
     m_view->setColumnWidth(Manufacturer, 140);
     m_view->setColumnWidth(Name, 140);
     m_view->setColumnWidth(Lot, 90);
     for (const int c : {Ba, Br, Bp, Brp}) m_view->setColumnWidth(c, 115);
     m_view->setColumnWidth(Quality, 100);
-    setFactor(static_cast<Factor>(settings.value(QStringLiteral("burnrate/factor"), Progressivity).toInt()));
+    setFactor(m_factor);
 }
 
 BurnRateDialog::~BurnRateDialog()

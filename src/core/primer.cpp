@@ -20,6 +20,7 @@
 #include "primer.h"
 
 #include "lazyfile.h"
+#include "numeric.h"
 
 #include <QCoreApplication>
 #include <QRegularExpression>
@@ -74,9 +75,7 @@ LazyFile<Primers> &primers()
 
 double number(const QVariantMap &m, const char *key)
 {
-    bool ok = false;
-    const double v = m.value(QLatin1String(key)).toDouble(&ok);
-    return ok && std::isfinite(v) ? v : 0.0;
+    return finiteNumber(m.value(QLatin1String(key))).value_or(0.0);
 }
 
 }  // namespace

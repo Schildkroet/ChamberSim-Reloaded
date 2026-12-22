@@ -20,6 +20,7 @@
 #pragma once
 
 #include "log.h"
+#include "solver.h"
 
 #include <QDialog>
 
@@ -42,6 +43,8 @@ public:
     void setOriginalDatabase(const QString &path, const QString &summary);
     [[nodiscard]] QString originalDatabase() const;
 
+    void reject() override;
+
 signals:
     // OK or Apply with another original database file (empty: none).
     void originalDatabaseChosen(const QString &path);
@@ -61,15 +64,17 @@ private:
 
     QSpinBox *m_fontSize;
     QCheckBox *m_titleBar;
-    QCheckBox *m_reopen;
-    bool m_originalReopen;
     bool m_originalTitleBar;
     QCheckBox *m_rounded;
     bool m_originalRounded;
+    QCheckBox *m_reopen;
+    bool m_originalReopen;
     QComboBox *m_unitSystem;
     QComboBox *m_calibration;
     QLabel *m_calibrationInfo;
     QCheckBox *m_forceModelForGrtFiles;
+    csr::CalibrationProfile m_originalProfile;
+    bool m_originalForceModel;
     QComboBox *m_logLevel;
     QCheckBox *m_logConsole;
     QCheckBox *m_logFile;
@@ -77,6 +82,8 @@ private:
     QLineEdit *m_database;
     QLabel *m_databaseInfo;
     QString m_databasePath;
+    QString m_originalDatabase;
     int m_originalSize;
     int m_originalSystem;
+    bool m_applied{};  // Apply or OK was used: reject() has something to undo
 };

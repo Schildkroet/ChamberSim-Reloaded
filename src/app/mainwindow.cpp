@@ -39,6 +39,7 @@
 #include "titlebar.h"
 #include "translation.h"
 #include "recentfiles.h"
+#include "savefile.h"
 #include "unitprefs.h"
 
 #include <QAction>
@@ -61,6 +62,7 @@
 #include <QMessageBox>
 #include <QScopeGuard>
 #include <QSet>
+#include <QSaveFile>
 #include <QSettings>
 #include <QSqlDatabase>
 #include <QSqlError>
@@ -240,19 +242,7 @@ void MainWindow::createActions()
                                 [this]
                                 {
                                     auto *v = currentLoad();
-                                    if (!v) return;
-                                    QString path = QFileDialog::getSaveFileName(this, tr("Export PDF"), {}, tr("PDF documents (*.pdf)"));
-                                    if (path.isEmpty()) return;
-                                    path = ReportView::withPdfSuffix(path);
-                                    if (v->report()->exportPdf(path))
-                                    {
-                                        LOG_Info() << "Report exported:" << path;
-                                    }
-                                    else
-                                    {
-                                        LOG_Error() << "Cannot write PDF" << path;
-                                        QMessageBox::warning(this, tr("Export PDF"), tr("Cannot write %1").arg(path));
-                                    }
+                                    if (v) v->report()->showExportDialog(this);
                                 }));
     file->addSeparator();
     m_loadActions.push_back(add(tr("Overlay &reference result…"), QKeySequence(Qt::CTRL | Qt::Key_R),
@@ -463,8 +453,10 @@ void MainWindow::updateRecentActions()
     m_recentMenu->setEnabled(!files.isEmpty());
 }
 
-bool MainWindow::openLoad(const QString &path)
+bool MainWindow::openLoad(const QString &file)
 {
+    const QString path =
+        QFileInfo(file).absoluteFilePath();  // a relative one (command line) is of no use to the session and the recent files
     for (int i = 0; i < m_tabs->count(); ++i)
     {  // already open: just activate
         if (auto *v = qobject_cast<LoadView *>(m_tabs->widget(i)); v && v->path() == path)
@@ -749,9 +741,11 @@ bool MainWindow::exportRecord(const QString &path)
                                             tr("Record files (*.json)"));
     if (file.isEmpty()) return false;
     // a name typed without the suffix ("9.3x62" has the suffix "3x62")
+    const QString chosen = file;
     if (QFileInfo(file).suffix().compare(u"json"_s, Qt::CaseInsensitive) != 0) file += u".json"_s;
-    QFile out(file);
-    if (!out.open(QIODevice::WriteOnly) || out.write(csr::projectdata::toJson(*record, schema)) < 0)
+    if (path.isEmpty() && !confirmReplace(this, tr("Export record"), chosen, file)) return false;
+    QSaveFile out(file);  // an existing file is only replaced by a complete one
+    if (!out.open(QIODevice::WriteOnly) || out.write(csr::projectdata::toJson(*record, schema)) < 0 || !out.commit())
     {
         QMessageBox::warning(this, tr("Export record"), tr("Cannot write %1").arg(file));
         return false;
@@ -987,8 +981,10 @@ bool MainWindow::saveLoad(LoadView *view, bool saveAs)
             tr("ChamberSim Reloaded loads (*.csrload);;Original GRT loads, without the data of ChamberSim Reloaded (*.grtload)"),
             &selected);
         if (path.isEmpty()) return false;
+        const QString chosen = path;
         if (QFileInfo(path).suffix().isEmpty() && selected.contains(QStringLiteral("*.grtload"))) path += QStringLiteral(".grtload");
         path = withLoadExtension(path);
+        if (!confirmReplace(this, tr("Save load"), chosen, path)) return false;
     }
     QString error;
     if (!view->save(path, &error))

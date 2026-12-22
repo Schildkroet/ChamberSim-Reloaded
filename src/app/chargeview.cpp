@@ -19,6 +19,8 @@
 
 #include "chargeview.h"
 #include "displayformat.h"
+#include "laddercells.h"
+#include "roundedcard.h"
 #include "unitprefs.h"
 #include <QButtonGroup>
 #include <QDoubleSpinBox>
@@ -27,7 +29,6 @@
 #include <QGridLayout>
 #include <QHeaderView>
 #include <QLabel>
-#include <QPainter>
 #include <QPushButton>
 #include <QSignalBlocker>
 #include <QSpinBox>
@@ -44,22 +45,7 @@ namespace
 const QString kChargeField = QStringLiteral("propellant/mc");
 const QString kStepField = QStringLiteral("propellant/laddermc");
 
-// A rounded panel painted from the current palette (like the result cards of the load view).
-class Card : public QFrame
-{
-public:
-    using QFrame::QFrame;
-
-protected:
-    void paintEvent(QPaintEvent *) override
-    {
-        QPainter p(this);
-        p.setRenderHint(QPainter::Antialiasing);
-        p.setBrush(palette().brush(QPalette::AlternateBase));
-        p.setPen(palette().color(QPalette::Mid));
-        p.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), 8, 8);
-    }
-};
+constexpr double kCardRadius = 8.0;
 
 // A small bold heading in capitals, like the groups of the results.
 QLabel *caption(const QString &text)
@@ -162,7 +148,7 @@ ChargeView::ChargeView(QWidget *parent)
     m_unitGroup->setExclusive(true);
 
     // the charge: one big field and its value in the other unit
-    auto *chargeCard = new Card;
+    auto *chargeCard = new RoundedCard(kCardRadius);
     auto *cc = new QVBoxLayout(chargeCard);
     cc->setContentsMargins(16, 12, 16, 14);
     cc->setSpacing(6);
@@ -174,7 +160,7 @@ ChargeView::ChargeView(QWidget *parent)
     cc->addWidget(m_chargeOther);
 
     // the ladder: number of steps and the powder removed per step
-    auto *ladderCard = new Card;
+    auto *ladderCard = new RoundedCard(kCardRadius);
     auto *lc = new QVBoxLayout(ladderCard);
     lc->setContentsMargins(16, 12, 16, 14);
     lc->setSpacing(6);
@@ -190,7 +176,7 @@ ChargeView::ChargeView(QWidget *parent)
     lc->addLayout(fields);
     lc->addWidget(m_ladderSummary);
 
-    auto *tableCard = new Card;
+    auto *tableCard = new RoundedCard(kCardRadius);
     auto *tc = new QVBoxLayout(tableCard);
     tc->setContentsMargins(10, 10, 10, 8);
     tc->setSpacing(4);
@@ -307,22 +293,15 @@ void ChargeView::setLadder(const std::vector<csr::LadderStep> &ladder, int focus
             m_table->setItem(row, col, item);
             return item;
         };
-        cell(0, shown(s.charge_g, Quantity::BulletMass));
+        cell(0, shown(s.charge_g, Quantity::BulletMass, kChargeField));
         if (s.result.ok())
         {
-            QTableWidgetItem *p = cell(1, shown(s.result.maxPressure_bar, Quantity::Pressure));
-            if (maxPressure_bar > 0.0 && s.result.maxPressure_bar > maxPressure_bar)
-            {
-                p->setForeground(Qt::white);
-                p->setBackground(QColor(0xc4, 0x2b, 0x1c));
-                p->setText(QStringLiteral("⚠ ") + p->text());
-                p->setToolTip(tr("Above the permitted maximum pressure %1").arg(shown(maxPressure_bar, Quantity::Pressure)));
-            }
+            markOverpressure(cell(1, shown(s.result.maxPressure_bar, Quantity::Pressure)), s.result.maxPressure_bar, maxPressure_bar);
             cell(2, shown(s.result.muzzleVelocity_ms, Quantity::Velocity));
         }
         else
         {
-            cell(1, tr("charge too high"));
+            cell(1, ladderFailureText(s.result.status));
             cell(2, noValueText());
         }
     }

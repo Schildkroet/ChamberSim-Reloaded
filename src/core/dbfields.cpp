@@ -207,7 +207,8 @@ Field describe(Table t, const QString &column, const QString &sqlType)
         const QString type = sqlType.toUpper();
         f.kind = type == u"FLOAT" || type == u"INTEGER" ? Kind::Number : Kind::Text;
         // the remaining dimensions of the CIP drawings are lengths in mm (angles, counts and forces are not)
-        static const QStringList notLengths{u"f"_s, u"c_alpha"_s, u"c_alpha1"_s, u"c_delta"_s, u"c_Fe"_s, u"c_Fe_proof"_s, u"c_Fe_auto"_s};
+        static const QStringList notLengths{u"f"_s,    u"c_alpha"_s, u"c_alpha1"_s,   u"c_delta"_s,
+                                            u"c_i_"_s, u"c_Fe"_s,    u"c_Fe_proof"_s, u"c_Fe_auto"_s};
         if (t == Table::Caliber && f.kind == Kind::Number && !notLengths.contains(column)) f.quantity = Quantity::Length;
         if (column.startsWith(u"image"_s))
         {

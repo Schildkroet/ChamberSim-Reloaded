@@ -125,6 +125,22 @@ bool isListed(const csr::Measurement &m, double charge_g)
     return std::ranges::any_of(m.charges, [&](const csr::MeasuredCharge &c) { return std::abs(c.charge_g() - charge_g) < 1e-6; });
 }
 
+// The recorded conditions as their fields show them (empty: not recorded).
+QString temperatureText(std::optional<double> celsius)
+{
+    return celsius ? shownValue(*celsius, Quantity::Temperature, 1) : QString();
+}
+
+QString airPressureText(std::optional<double> bar)
+{
+    return bar ? shownValue(*bar, Quantity::Pressure, 3) : QString();
+}
+
+QString humidityText(std::optional<double> percent)
+{
+    return percent ? QString::number(*percent, 'f', 0) : QString();
+}
+
 }  // namespace
 
 MeasurementView::MeasurementView(QWidget *parent)
@@ -442,26 +458,31 @@ void MeasurementView::refreshConditions()
     m_useSeries->setChecked(!m.ignored);
     m_temperatureLabel->setText(tr("Temperature [%1]:").arg(symbol(Quantity::Temperature)));
     m_airPressureLabel->setText(tr("Air pressure [%1]:").arg(symbol(Quantity::Pressure)));
-    m_temperature->setText(m.temperature_c ? shownValue(*m.temperature_c, Quantity::Temperature, 1) : QString());
-    m_airPressure->setText(m.airPressure_bar ? shownValue(*m.airPressure_bar, Quantity::Pressure, 3) : QString());
-    m_humidity->setText(m.humidity_percent ? QString::number(*m.humidity_percent, 'f', 0) : QString());
+    m_temperature->setText(temperatureText(m.temperature_c));
+    m_airPressure->setText(airPressureText(m.airPressure_bar));
+    m_humidity->setText(humidityText(m.humidity_percent));
 }
 
 void MeasurementView::onConditionEdited()
 {
     if (m_updating) return;
-    const auto read = [](QLineEdit *e, Quantity q) -> std::optional<double>
-    {
-        if (e->text().trimmed().isEmpty()) return std::nullopt;
-        return csr::units::parseToBase(e->text(), unitOf(q));
-    };
     csr::Measurement &m = data();
-    const auto temperature = read(m_temperature, Quantity::Temperature);
-    const auto pressure = read(m_airPressure, Quantity::Pressure);
-    std::optional<double> humidity;
-    bool ok = false;
-    const double h = QLocale().toDouble(m_humidity->text().trimmed().remove(u'%'), &ok);
-    if (ok && h >= 0.0 && h <= 100.0) humidity = h;
+    // the shown text is rounded: a field that still shows its value keeps it exactly
+    const auto read = [](const QLineEdit *e, std::optional<double> stored, const auto &textOf, const auto &parse)
+    {
+        const QString text = e->text().trimmed();
+        if (text == textOf(stored).trimmed()) return stored;
+        return text.isEmpty() ? std::nullopt : parse(text);
+    };
+    const auto inUnit = [](Quantity q) { return [q](const QString &t) { return csr::units::parseToBase(t, unitOf(q)); }; };
+    const auto temperature = read(m_temperature, m.temperature_c, temperatureText, inUnit(Quantity::Temperature));
+    const auto pressure = read(m_airPressure, m.airPressure_bar, airPressureText, inUnit(Quantity::Pressure));
+    const auto humidity = read(m_humidity, m.humidity_percent, humidityText,
+                               [](QString t)
+                               {
+                                   const auto h = csr::parseFiniteLocale(t.remove(u'%'));
+                                   return h && *h >= 0.0 && *h <= 100.0 ? h : std::nullopt;
+                               });
     const bool same = temperature == m.temperature_c && pressure == m.airPressure_bar && humidity == m.humidity_percent;
     m.temperature_c = temperature;
     m.airPressure_bar = pressure;

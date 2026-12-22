@@ -51,7 +51,7 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
 
-    bool openLoad(const QString &path);
+    bool openLoad(const QString &file);
     // The loads of the last session: their files are remembered when the program is closed (saveSession), reopened at the next start
     // when the option is set (restoreSession: files that are gone are skipped, the tab that was shown is shown again).
     void saveSession() const;

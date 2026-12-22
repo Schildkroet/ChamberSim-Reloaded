@@ -42,7 +42,7 @@ class NewLoadDialog : public QDialog
 {
     Q_OBJECT
 public:
-    NewLoadDialog(const csr::Database &db, QWidget *parent = nullptr);
+    explicit NewLoadDialog(const csr::Database &db, QWidget *parent = nullptr);
 
     [[nodiscard]] csr::LoadFile result() const;
 

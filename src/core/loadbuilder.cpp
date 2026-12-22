@@ -41,10 +41,7 @@ namespace
 
 double num(const QVariantMap &m, const char *key, double fallback = 0.0)
 {
-    const QVariant v = m.value(QLatin1String(key));
-    bool ok = false;
-    const double d = v.toDouble(&ok);
-    return ok && std::isfinite(d) ? d : fallback;
+    return finiteNumber(m.value(QLatin1String(key))).value_or(fallback);
 }
 
 QString str(const QVariantMap &m, const char *key)
@@ -63,16 +60,18 @@ QString textOf(const QVariant &v)
     return v.toString();
 }
 
+Entry entryOf(const spec::Field &f, const QString &value = {})
+{
+    return {.name = QString::fromLatin1(f.name),
+            .value = value,
+            .unit = QString::fromLatin1(f.unit),
+            .type = QString::fromLatin1(f.type),
+            .descr = QString::fromLatin1(f.descr)};
+}
+
 void fill(EntryList &list, std::span<const spec::Field> fields, const QVariantMap &values)
 {
-    for (const spec::Field &f : fields)
-    {
-        list.entries().push_back({.name = QString::fromLatin1(f.name),
-                                  .value = values.value(QString::fromLatin1(f.name)).toString(),
-                                  .unit = QString::fromLatin1(f.unit),
-                                  .type = QString::fromLatin1(f.type),
-                                  .descr = QString::fromLatin1(f.descr)});
-    }
+    for (const spec::Field &f : fields) list.entries().push_back(entryOf(f, values.value(QString::fromLatin1(f.name)).toString()));
 }
 
 }  // namespace
@@ -146,8 +145,9 @@ void fillCaliberFile(LoadFile &lf, const QVariantMap &caliber, const QStringList
     const QStringList columns = !caliberColumns.isEmpty() ? caliberColumns : QStringList(caliber.keys());
     for (const QString &col : columns)
     {
-        // the block is the original's record: columns this project added to the table (PmaxSAAMI, primer) stay out
-        if (col == u"id" || col == u"geloescht" || col == u"PmaxSAAMI" || col == u"primer" || !caliber.contains(col)) continue;
+        // the block is the original's record: columns this project added to the table (PmaxSAAMI, primer) or its views (source) stay out
+        if (col == u"id" || col == u"geloescht" || col == u"PmaxSAAMI" || col == u"primer" || col == u"source" || !caliber.contains(col))
+            continue;
         lf.caliberFile.entries().push_back({.name = col, .value = textOf(caliber.value(col)), .unit = {}, .type = {}, .descr = {}});
     }
 }
@@ -329,11 +329,7 @@ bool ensurePrimer(LoadFile &lf)
 bool ensureBulletMaterial(LoadFile &lf)
 {
     const auto it = std::ranges::find_if(spec::kProjectile, [](const spec::Field &f) { return QLatin1String(f.name) == u"gmaterial"; });
-    const Entry spec{.name = QString::fromLatin1(it->name),
-                     .value = {},
-                     .unit = QString::fromLatin1(it->unit),
-                     .type = QString::fromLatin1(it->type),
-                     .descr = QString::fromLatin1(it->descr)};
+    const Entry spec = entryOf(*it);
     if (Entry *e =
             lf.projectile.find(spec.name))  // set by a replaced bullet (EntryList::set): unit, type and description of the specification
     {

@@ -34,6 +34,7 @@
 #include "dates.h"
 #include "log.h"
 #include "database.h"
+#include "dbfields.h"
 #include "language.h"
 #include "loadbuilder.h"
 #include "loadfile.h"
@@ -98,6 +99,11 @@ private slots:
     void sebertDefault();
     void saamiColumnMigration();
     void powderFitPhysicalValues();
+    void powderFitKeepsTheGrainAndTheOrderOfZ();
+    void missingBulkDensityIsInvalidInput();
+    void throatAngleIsNoLength();
+    void caliberRecordLeavesTheSourceOut();
+    void reportNamesALateBurnout();
     void bulletFile();
     void physicalCaliberScale();
     void measurementStatistics();
@@ -3029,6 +3035,128 @@ void CoreTest::powderFitPhysicalValues()
     csr::powderfit::apply(lf->propellant, physOnly);
     QVERIFY(csr::readPhysicalBurn(lf->propellant));
     QCOMPARE_LT(physOnly.velocityRmsAfter, 0.01);  // another form function (the load's a0, z1, z2): Ba alone gets close, not exact
+}
+
+// A fit changes four values of the physical model: the grain geometry stays, so the load gives what the fit found; when only the original's
+// values improve, the physical ones still apply. A fitted z1 or z2 respects the other one, which is not fitted.
+void CoreTest::powderFitKeepsTheGrainAndTheOrderOfZ()
+{
+    using csr::powderfit::Param;
+    auto lf = csr::LoadFile::read(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"));
+    QVERIFY(lf);
+    const csr::PhysicalBurn truth{.Ba = 1.3,
+                                  .a0 = 0.5,
+                                  .z1 = 0.3,
+                                  .z2 = 0.7,
+                                  .grain = csr::GrainShape::Cylinder,
+                                  .grainLd = 2.0,
+                                  .grainHole = 0.2,
+                                  .grainAmplitude = 0.9};
+    const csr::Calibration physical = csr::calibrationFor(csr::CalibrationProfile::Physical);
+    const auto measured = [&](const csr::PhysicalBurn &burn)
+    {
+        csr::writePhysicalBurn(lf->propellant, burn);
+        csr::SimInput in = csr::SimInput::fromLoad(*lf);
+        std::vector<csr::powderfit::Sample> samples;
+        for (const double g : {2.4, 2.6, 2.75})
+        {
+            in.charge_g = g;
+            const csr::SimResult r = csr::simulate(in, physical);
+            samples.push_back({.source = u"t"_s, .input = in, .charge_g = g, .shots = 3, .velocity_ms = r.muzzleVelocity_ms});
+        }
+        return samples;
+    };
+    auto samples = measured(truth);
+    csr::PhysicalBurn start = truth;
+    start.Ba = 1.1;
+    csr::writePhysicalBurn(lf->propellant, start);
+    for (auto &s : samples) s.input = csr::SimInput::fromLoad(*lf);
+    auto results = csr::powderfit::fitAll(samples, {.params = {Param::Ba}});
+    QVERIFY(results[0].improved && results[1].improved);
+    const auto check = [&](const csr::powderfit::Result &fitted)
+    {
+        const auto burn = csr::readPhysicalBurn(lf->propellant);
+        QVERIFY(burn);
+        QCOMPARE(burn->grain, truth.grain);
+        QCOMPARE(burn->grainLd, truth.grainLd);
+        QCOMPARE(burn->grainHole, truth.grainHole);
+        QCOMPARE(burn->grainAmplitude, truth.grainAmplitude);
+        csr::SimInput in = csr::SimInput::fromLoad(*lf);
+        in.charge_g = 2.6;
+        QCOMPARE_LT(std::abs(csr::simulate(in, physical).muzzleVelocity_ms - fitted.samples[1].velocityAfter), 0.01);
+    };
+    csr::EntryList before = lf->propellant;
+    csr::powderfit::apply(lf->propellant, results);
+    check(results[1]);
+
+    // the physical values fit already: only the original's change
+    lf->propellant = before;
+    samples = measured(truth);
+    results = csr::powderfit::fitAll(samples, {.params = {Param::Ba}});
+    QVERIFY(results[0].improved);
+    results[1].improved = false;
+    csr::powderfit::apply(lf->propellant, results);
+    check(results[1]);
+
+    // velocities far below what z1 alone can give push it upwards: it stays below the load's z2 (and the other way round)
+    for (const Param p : {Param::Z1, Param::Z2})
+        for (const double factor : {0.6, 1.6})
+        {
+            auto far = samples;
+            for (auto &s : far) s.velocity_ms *= factor;
+            for (const auto model : {csr::powderfit::Model::Original, csr::powderfit::Model::Physical})
+            {
+                const auto r = csr::powderfit::fit(far, {.params = {p}, .model = model});
+                const auto &in = far.front().input;
+                const bool phys = model == csr::powderfit::Model::Physical;
+                const double z1 = p == Param::Z1 ? r.after[0] : phys ? in.physicalBurn->z1 : in.z1;
+                const double z2 = p == Param::Z2 ? r.after[0] : phys ? in.physicalBurn->z2 : in.z2;
+                QVERIFY2(z1 < z2, qPrintable(u"z1 %1, z2 %2"_s.arg(z1).arg(z2)));
+            }
+        }
+}
+
+// A powder without bulk density is invalid input, not a charge that is too high.
+void CoreTest::missingBulkDensityIsInvalidInput()
+{
+    const auto lf = csr::LoadFile::read(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"));
+    QVERIFY(lf);
+    csr::SimInput in = csr::SimInput::fromLoad(*lf);
+    in.bulkDensity_kgm3 = 0.0;
+    const csr::SimResult r = csr::simulate(in);
+    QCOMPARE(r.status, csr::SimStatus::InvalidInput);
+    QCOMPARE(r.invalidField, csr::InvalidField::Propellant);
+}
+
+// The angle i of the throat is shown as a number, not converted like the lengths of the C.I.P. drawing.
+void CoreTest::throatAngleIsNoLength()
+{
+    using csr::units::Quantity;
+    QCOMPARE(csr::dbfields::describe(csr::Table::Caliber, u"c_i_"_s, u"FLOAT"_s).quantity, Quantity::None);
+    QCOMPARE(csr::dbfields::describe(csr::Table::Caliber, u"c_s_"_s, u"FLOAT"_s).quantity, Quantity::Length);
+}
+
+// The column "source" exists only in the database's views: it does not get into the load's copy of the caliber record.
+void CoreTest::caliberRecordLeavesTheSourceOut()
+{
+    csr::LoadFile lf;
+    QVERIFY(csr::attachCaliberRecord(lf, {{u"cipname"_s, u"8 x 57 IS"_s}, {u"source"_s, u"project"_s}}));
+    QCOMPARE(lf.caliberFile.text(u"cipname"), u"8 x 57 IS"_s);
+    QVERIFY(!lf.caliberFile.find(u"source"));
+}
+
+// The powder is not burnt out at the muzzle: the report has a dash for time and place, not the red mark of an unknown value.
+void CoreTest::reportNamesALateBurnout()
+{
+    const auto lf = csr::LoadFile::read(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"));
+    QVERIFY(lf);
+    csr::SimInput in = csr::SimInput::fromLoad(*lf);
+    in.barrelLength_mm = 150.0;
+    const csr::SimResult r = csr::simulate(in);
+    QVERIFY(r.ok() && !r.burnoutInBarrel);
+    const auto data = csr::report::buildData(*lf, in, r, {});
+    QVERIFY(data.find(u"result.BurnOutTime"_s));
+    QVERIFY(data.find(u"result.BurnOutPos"_s));
 }
 
 // The primer of a load (primer.h, loadbuilder.h): the caliber's usual one; start pressure = 250 bar + additional, the physical model adds the

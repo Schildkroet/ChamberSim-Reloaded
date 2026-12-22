@@ -39,6 +39,12 @@ namespace csr::projectdata
 namespace
 {
 
+// JSON text of one value ("..." with escapes, or a number)
+QByteArray encode(const QJsonValue &v)
+{
+    return QJsonDocument(QJsonArray{v}).toJson(QJsonDocument::Compact).mid(1).chopped(1);
+}
+
 bool isNumeric(const QString &sqlType)
 {
     return sqlType == u"FLOAT" || sqlType == u"INTEGER";
@@ -187,8 +193,6 @@ QVariantMap asWritten(QVariantMap record, const Schema &schema)
 
 QByteArray toJson(const QVariantMap &record, const Schema &schema)
 {
-    // JSON text of one value ("..." with escapes, or a number)
-    const auto encode = [](const QJsonValue &v) { return QJsonDocument(QJsonArray{v}).toJson(QJsonDocument::Compact).mid(1).chopped(1); };
     // written line by line to keep the schema order (QJsonObject would sort the keys)
     QByteArrayList lines;
     for (const auto &[column, type] : schema)
@@ -284,7 +288,6 @@ BulletFile readBulletFile(const QByteArray &json, const Schema &schema)
 
 QByteArray toBulletFile(const BulletFile &file, const Schema &schema)
 {
-    const auto encode = [](const QString &v) { return QJsonDocument(QJsonArray{v}).toJson(QJsonDocument::Compact).mid(1).chopped(1); };
     QByteArray out = "{\n  \"format\": " + encode(QLatin1String(kBulletFileFormat)) +
                      ",\n  \"version\": " + QByteArray::number(kBulletFileVersion) + ",\n  \"manufacturer\": " + encode(file.manufacturer) +
                      ",\n  \"source\": " + encode(file.source) + ",\n  \"date\": " + encode(file.date) + ",\n  \"bullets\": [";

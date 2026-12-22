@@ -24,6 +24,7 @@
 #include <array>
 #include <cstddef>
 #include <limits>
+#include <utility>
 #include <vector>
 
 namespace csr
@@ -303,6 +304,9 @@ struct NamedParameter
 
 // Burn-rate coefficient Ba * phi(z) for n values of z in [0, 1] (the "vivacity" curve).
 [[nodiscard]] std::vector<double> vivacityCurve(const SimInput &in, const Calibration &cal = activeCalibration(), int n = 101);
+
+// The limits z1, z2 of the burn law that this model uses: the physical burn values' own, else the load's.
+[[nodiscard]] std::pair<double, double> burnLimits(const SimInput &in, const Calibration &cal = activeCalibration());
 
 // Volume of the bullet's part inside the case [m^3] (cylinder minus the boat-tail frustum).
 [[nodiscard]] double bulletIntrusion_m3(const SimInput &in);

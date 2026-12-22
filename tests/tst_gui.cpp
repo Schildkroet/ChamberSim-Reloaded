@@ -77,6 +77,7 @@
 #include "windowborder.h"
 #include "appfont.h"
 #include "cartridgeview.h"
+#include "chargeview.h"
 #include "chamberview.h"
 #include "curvechart.h"
 #include "photoview.h"
@@ -99,6 +100,7 @@
 #include "qualityrow.h"
 #include "screenfit.h"
 #include "selectrecorddialog.h"
+#include "savefile.h"
 #include "session.h"
 #include "settingsdialog.h"
 #include "solverprefs.h"
@@ -144,6 +146,12 @@ private slots:
     void perFieldUnitOverridesTheSystem();
     void resultsFollowTheUnitSystem();
     void ladderCurvesAndFocus();
+    void failedLadderStepsNameTheReason();
+    void ladderTableFollowsTheChargeUnit();
+    void settingsAreUndoneWithoutOk();
+    void untouchedConditionsKeepTheirValues();
+    void relativePathOpensTheSameTab();
+    void addedSuffixDoesNotReplaceAFileSilently();
     void fontSizeIsLimitedAndStored();
     void fontSizeAppliesToTheWholeApplication();
     void settingsDialogChangesAndRevertsTheFont();
@@ -292,6 +300,14 @@ void GuiTest::burnRateTableSortsAndFilters()
         QCOMPARE(dialog.factor(), f);
         QVERIFY(sortedDescending(f));
     }
+    // the choice is remembered
+    dialog.setFactor(BurnRateDialog::Brisance);
+    {
+        BurnRateDialog next(m_db);
+        QCOMPARE(next.factor(), BurnRateDialog::Brisance);
+        QVERIFY(sortedDescending(BurnRateDialog::Brisance));
+    }
+    QSettings().remove(u"burnrate/factor"_s);
     // the project's records are in the table with derived factors, one row per powder
     QStringList names;
     for (int i = 0; i < all; ++i) names << dialog.powderAt(i);
@@ -1005,6 +1021,151 @@ void GuiTest::resultsFollowTheUnitSystem()
     QVERIFY(imperial.contains(u" ft·lbf"_s));
     QVERIFY(!imperial.contains(QRegularExpression(u"\\bbar\\b"_s)));  // not "barrel"
     UnitPreferences::instance().setSystem(System::Original);
+}
+
+// A ladder step that cannot be simulated says why: a stuck bullet is not a charge that is too high.
+void GuiTest::failedLadderStepsNameTheReason()
+{
+    ChargeView view;
+    std::vector<csr::LadderStep> steps(3);
+    steps[0].charge_g = 9.0;
+    steps[0].result.status = csr::SimStatus::ChargeTooHigh;
+    steps[1].charge_g = 0.1;
+    steps[1].result.status = csr::SimStatus::BulletStuck;
+    steps[2].charge_g = 0.0;
+    steps[2].result.status = csr::SimStatus::InvalidInput;
+    view.setLadder(steps, 0, 0.0);
+    const auto *table = view.findChild<QTableWidget *>();
+    QVERIFY(table && table->rowCount() == 3);
+    QCOMPARE(table->item(0, 1)->text(), u"charge too high"_s);
+    QCOMPARE(table->item(1, 1)->text(), u"bullet stuck"_s);
+    QCOMPARE(table->item(2, 1)->text(), u"invalid input"_s);
+}
+
+// The ladder in the Charge tab uses the unit chosen there (grain / gram), also right after switching it.
+void GuiTest::ladderTableFollowsTheChargeUnit()
+{
+    QTemporaryDir dir;
+    auto lf = csr::LoadFile::read(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload"));
+    QVERIFY(lf);
+    lf->propellant.set(u"laddercnt", 3.0);
+    lf->propellant.set(u"laddermc", 0.1);
+    const QString path = dir.filePath(u"ladder.grtload"_s);
+    QVERIFY(lf->write(path));
+    LoadView view;
+    QVERIFY(view.load(path));
+    auto *charge = view.findChild<ChargeView *>();
+    QVERIFY(charge);
+    auto &prefs = UnitPreferences::instance();
+    const auto restore = qScopeGuard([&] { prefs.resetFieldUnits(); });
+    for (const auto &[id, symbol] : {std::pair{u"g"_s, u" g"_s}, std::pair{u"grain"_s, u" gr"_s}})
+    {
+        prefs.setFieldUnit(u"propellant/mc"_s, csr::units::Quantity::BulletMass, id);
+        const auto *table = charge->findChild<QTableWidget *>();
+        QCOMPARE(table->rowCount(), 3);
+        QVERIFY2(table->item(0, 0)->text().contains(symbol) && table->item(0, 0)->text().endsWith(u'g') == (id == u"g"),
+                 qPrintable(table->item(0, 0)->text()));
+    }
+}
+
+// Leaving the settings without OK (Cancel, Esc, the window's close button) undoes what Apply did, the solver included.
+void GuiTest::settingsAreUndoneWithoutOk()
+{
+    auto &prefs = SolverPreferences::instance();
+    const auto profile = prefs.profile();
+    const bool force = prefs.forceModelForGrtFiles();
+    const auto restore = qScopeGuard(
+        [&]
+        {
+            prefs.setProfile(profile);
+            prefs.setForceModelForGrtFiles(force);
+        });
+    prefs.setProfile(csr::CalibrationProfile::Physical);
+    const int size = appfont::storedSize();
+    SettingsDialog dlg;
+    dlg.setOriginalDatabase(u"first.db"_s, {});
+    QSignalSpy database(&dlg, &SettingsDialog::originalDatabaseChosen);
+    dlg.show();
+    for (auto *c : dlg.findChildren<QComboBox *>())
+        if (const int i = c->findText(SolverPreferences::name(csr::CalibrationProfile::Original)); i >= 0) c->setCurrentIndex(i);
+    dlg.findChild<QCheckBox *>(u"forceModelForGrtFiles"_s)->setChecked(!force);
+    dlg.findChild<QLineEdit *>(u"originalDatabase"_s)->setText(u"second.db"_s);
+    dlg.findChild<QSpinBox *>()->setValue(size + 2);
+    dlg.findChild<QDialogButtonBox *>()->button(QDialogButtonBox::Apply)->click();
+    QCOMPARE(prefs.profile(), csr::CalibrationProfile::Original);
+    QCOMPARE(appfont::storedSize(), size + 2);
+    QTest::keyClick(&dlg, Qt::Key_Escape);
+    QVERIFY(!dlg.isVisible());
+    QCOMPARE(prefs.profile(), csr::CalibrationProfile::Physical);
+    QCOMPARE(prefs.forceModelForGrtFiles(), force);
+    QCOMPARE(appfont::storedSize(), size);
+    QCOMPARE(database.count(), 2);
+    QCOMPARE(database.last().front().toString(), u"first.db"_s);
+}
+
+// Leaving a condition's field without changing it keeps the stored value (the shown one is rounded) and does not modify the load.
+void GuiTest::untouchedConditionsKeepTheirValues()
+{
+    MeasurementView view;
+    csr::Measurement m{.title = u"M"_s, .charges = {}, .attributes = {}};
+    m.temperature_c = 21.2345;
+    m.airPressure_bar = 1.0132549;
+    m.humidity_percent = 45.6;
+    view.setMeasurements({m}, 0);
+    QSignalSpy edited(&view, &MeasurementView::edited);
+    QLineEdit *humidity = nullptr;
+    for (QLineEdit *e : view.findChildren<QLineEdit *>())
+    {
+        if (e->text() == u"46"_s) humidity = e;
+        emit e->editingFinished();
+    }
+    QCOMPARE(edited.count(), 0);
+    QCOMPARE(*view.measurement().temperature_c, 21.2345);
+    QCOMPARE(*view.measurement().airPressure_bar, 1.0132549);
+    QCOMPARE(*view.measurement().humidity_percent, 45.6);
+    QVERIFY(humidity);
+    humidity->setText(u"50 %"_s);
+    emit humidity->editingFinished();
+    QCOMPARE(edited.count(), 1);
+    QCOMPARE(*view.measurement().humidity_percent, 50.0);
+    QCOMPARE(*view.measurement().temperature_c, 21.2345);
+}
+
+// A load given with a relative path (command line) is the same file as with the absolute one; the session stores the absolute path.
+void GuiTest::relativePathOpensTheSameTab()
+{
+    MainWindow w;
+    const QString path = QFileInfo(QStringLiteral(CSR_FIXTURE_DIR "/8x57is.grtload")).absoluteFilePath();
+    QVERIFY(w.openLoad(QDir::current().relativeFilePath(path)));
+    QVERIFY(w.openLoad(path));
+    const auto views = w.findChildren<LoadView *>();
+    QCOMPARE(views.size(), 1);
+    QCOMPARE(views.front()->path(), path);
+    recentfiles::store({});
+}
+
+// "load" typed in the file dialog becomes load.csrload: when that file exists, the program asks before it is replaced.
+void GuiTest::addedSuffixDoesNotReplaceAFileSilently()
+{
+    QTemporaryDir dir;
+    const QString typed = dir.filePath(u"load"_s), path = withLoadExtension(typed);
+    QVERIFY(path.endsWith(u".csrload"_s));
+    QVERIFY(confirmReplace(nullptr, u"Save"_s, typed, path));  // no such file: no question
+    QFile file(path);
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    file.close();
+    QVERIFY(confirmReplace(nullptr, u"Save"_s, path, path));  // the file dialog has asked already
+    for (const auto button : {QMessageBox::No, QMessageBox::Yes})
+    {
+        QTimer::singleShot(0,
+                           [button]
+                           {
+                               auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+                               QVERIFY(box);
+                               box->button(button)->click();
+                           });
+        QCOMPARE(confirmReplace(nullptr, u"Save"_s, typed, path), button == QMessageBox::Yes);
+    }
 }
 
 void GuiTest::ladderCurvesAndFocus()

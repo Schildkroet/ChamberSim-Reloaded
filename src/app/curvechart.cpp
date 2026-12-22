@@ -19,6 +19,8 @@
 
 #include "curvechart.h"
 
+#include "chartcursor.h"
+
 #include <QAreaSeries>
 #include <QChart>
 #include <QEvent>
@@ -268,10 +270,7 @@ void CurveChart::drawForeground(QPainter *painter, const QRectF &rect)
     const double x = scene(0.0, m_pressure).x();
     painter->save();
     painter->setRenderHint(QPainter::Antialiasing);
-    QColor lineColor = palette().color(QPalette::Text);
-    lineColor.setAlpha(140);
-    painter->setPen(QPen(lineColor, 1.0, Qt::DashLine));
-    painter->drawLine(QPointF(x, plot.top()), QPointF(x, plot.bottom()));
+    chartcursor::drawLine(*painter, plot, x, palette());
     const struct
     {
         QLineSeries *series;
@@ -280,45 +279,18 @@ void CurveChart::drawForeground(QPainter *painter, const QRectF &rect)
     } dots[] = {{m_pressure, csr::units::toDisplay(pt->p_bar, *m_pressureUnit), kPressure},
                 {m_energy, csr::units::toDisplay(pt->e_J, *m_energyUnit), kEnergy},
                 {m_velocity, csr::units::toDisplay(pt->v_ms, *m_velocityUnit), kVelocity}};
-    for (const auto &d : dots)
-    {
-        painter->setPen(QPen(palette().color(QPalette::Base), 1.5));
-        painter->setBrush(d.color);
-        painter->drawEllipse(scene(d.value, d.series), 4.0, 4.0);
-    }
+    for (const auto &d : dots) chartcursor::drawDot(*painter, scene(d.value, d.series), d.color, palette());
 
     const auto unit = [](const csr::units::Unit &u) { return QString::fromUtf8(u.symbol); };
-    const QString lines[] = {
-        tr("Time: %1 ms").arg(QLocale().toString(pt->t_ms, 'f', 3)),
-        tr("Bullet travel: %1 %2").arg(format(pt->x_mm - startMm(), *m_lengthUnit), unit(*m_lengthUnit)),
-        tr("Pressure: %1 %2").arg(format(pt->p_bar, *m_pressureUnit), unit(*m_pressureUnit)),
-        tr("Velocity: %1 %2").arg(format(pt->v_ms, *m_velocityUnit), unit(*m_velocityUnit)),
-        tr("Energy: %1 %2").arg(format(pt->e_J, *m_energyUnit), unit(*m_energyUnit)),
-        tr("Burnt propellant: %1 %").arg(QLocale().toString(100.0 * pt->z, 'f', 1)),
-    };
-    const QColor colors[] = {palette().color(QPalette::Text), palette().color(QPalette::Text), kPressure, kVelocity, kEnergy,
-                             palette().color(QPalette::Text)};
-    QFont f = font();
-    f.setPointSizeF(f.pointSizeF() * 0.9);
-    painter->setFont(f);
-    const QFontMetricsF fm(f);
-    double w = 0.0;
-    for (const QString &l : lines) w = std::max(w, fm.horizontalAdvance(l));
-    const double pad = 6.0, h = std::size(lines) * fm.height() + 2 * pad;
-    w += 2 * pad;
-    // right of the line, on the left near the right edge
-    QRectF box(x + 10.0, plot.top() + 6.0, w, h);
-    if (box.right() > plot.right()) box.moveRight(x - 10.0);
-    QColor bg = palette().color(QPalette::Base);
-    bg.setAlpha(230);
-    painter->setPen(QPen(palette().color(QPalette::PlaceholderText), 1.0));
-    painter->setBrush(bg);
-    painter->drawRoundedRect(box, 4.0, 4.0);
-    for (std::size_t i = 0; i < std::size(lines); ++i)
-    {
-        painter->setPen(colors[i]);
-        painter->drawText(QPointF(box.left() + pad, box.top() + pad + fm.ascent() + i * fm.height()), lines[i]);
-    }
+    const QColor text = palette().color(QPalette::Text);
+    chartcursor::drawBox(*painter, plot, x,
+                         {{tr("Time: %1 ms").arg(QLocale().toString(pt->t_ms, 'f', 3)), text},
+                          {tr("Bullet travel: %1 %2").arg(format(pt->x_mm - startMm(), *m_lengthUnit), unit(*m_lengthUnit)), text},
+                          {tr("Pressure: %1 %2").arg(format(pt->p_bar, *m_pressureUnit), unit(*m_pressureUnit)), kPressure},
+                          {tr("Velocity: %1 %2").arg(format(pt->v_ms, *m_velocityUnit), unit(*m_velocityUnit)), kVelocity},
+                          {tr("Energy: %1 %2").arg(format(pt->e_J, *m_energyUnit), unit(*m_energyUnit)), kEnergy},
+                          {tr("Burnt propellant: %1 %").arg(QLocale().toString(100.0 * pt->z, 'f', 1)), text}},
+                         font(), palette());
     painter->restore();
 }
 

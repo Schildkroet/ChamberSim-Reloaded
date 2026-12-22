@@ -22,13 +22,11 @@
 
 #include "measurement.h"
 #include "numeric.h"
-#include "physicalpowders.h"
 #include "solver.h"
 
 #include <QDate>
 
 #include <algorithm>
-#include <array>
 #include <atomic>
 #include <cmath>
 #include <set>
@@ -85,25 +83,22 @@ double &field(SimInput &in, Param p)
     return in.vivacityBa;
 }
 
-// keeps the model valid: Ba > 0, 0 < z1 < z2 < 1, a0 >= 0 (the physical values may be degressive from the start: a0 >= -3)
-void clamp(std::vector<double> &x, const std::vector<Param> &params, bool physical)
+// keeps the model valid: Ba > 0, 0 < z1 < z2 < 1, a0 >= 0 (the physical values may be degressive from the start: a0 >= -3). `start` has the
+// z1 or z2 that is not fitted.
+void clamp(std::vector<double> &x, const std::vector<Param> &params, SimInput start)
 {
-    double z1 = -1.0;
-    for (std::size_t i = 0; i < params.size(); ++i)
+    constexpr double kGap = 0.02;  // between z1 and z2
+    const auto valueOf = [&](Param p) -> double *
     {
-        switch (params[i])
-        {
-        case Param::Ba: x[i] = std::clamp(x[i], 0.01, 50.0); break;
-        case Param::A0: x[i] = std::clamp(x[i], physical ? -3.0 : 0.0, 20.0); break;
-        case Param::Z1:
-            x[i] = std::clamp(x[i], 0.02, 0.95);
-            z1 = x[i];
-            break;
-        case Param::Z2: x[i] = std::clamp(x[i], 0.05, 0.99); break;
-        }
-    }
-    for (std::size_t i = 0; i < params.size(); ++i)
-        if (params[i] == Param::Z2 && z1 > 0.0) x[i] = std::max(x[i], z1 + 0.02);
+        const auto it = std::ranges::find(params, p);
+        return it == params.end() ? nullptr : &x[static_cast<std::size_t>(it - params.begin())];
+    };
+    if (double *ba = valueOf(Param::Ba)) *ba = std::clamp(*ba, 0.01, 50.0);
+    if (double *a0 = valueOf(Param::A0)) *a0 = std::clamp(*a0, start.physicalBurn ? -3.0 : 0.0, 20.0);
+    double *z1 = valueOf(Param::Z1), *z2 = valueOf(Param::Z2);
+    if (z1) *z1 = std::clamp(*z1, 0.02, 0.95);
+    if (z2) *z2 = std::max(std::clamp(*z2, 0.05, 0.99), (z1 ? *z1 : field(start, Param::Z1)) + kGap);
+    else if (z1) *z1 = std::min(*z1, field(start, Param::Z2) - kGap);
 }
 
 struct Simulated
@@ -313,7 +308,6 @@ Result fit(const std::vector<Sample> &given, const Options &options)
     if (given.empty() || options.params.empty()) return res;
     std::vector<Sample> samples;
     for (const Sample &s : given) samples.push_back(prepared(s, options.model));
-    const bool physical = options.model == Model::Physical;
     const auto &params = options.params;
     const std::size_t n = params.size();
     LOG_Debug() << "Powder fit:" << samples.size() << "samples," << n << "parameters, at most" << options.maxIterations << "iterations";
@@ -321,9 +315,8 @@ Result fit(const std::vector<Sample> &given, const Options &options)
     std::vector<double> x;
     SimInput start = samples.front().input;
     for (const Param p : params) x.push_back(field(start, p));
-    // all four values of the model at the start (apply() writes them, with the fitted ones replaced)
-    for (const Param p : {Param::Ba, Param::A0, Param::Z1, Param::Z2}) res.base[static_cast<std::size_t>(p)] = field(start, p);
-    clamp(x, params, physical);
+    if (start.physicalBurn) res.base = *start.physicalBurn;  // apply() writes them with the fitted values replaced
+    clamp(x, params, start);
     res.before = x;
 
     std::vector<Simulated> simsBefore;
@@ -367,7 +360,7 @@ Result fit(const std::vector<Sample> &given, const Options &options)
             }
             std::vector<double> xn = x;
             for (std::size_t a = 0; a < n; ++a) xn[a] += step[a];
-            clamp(xn, params, physical);
+            clamp(xn, params, start);
             const std::vector<double> rn = residuals(samples, params, xn, options.pressureWeight, options.threads);
             const double cn = sumSquares(rn);
             if (cn < cost)
@@ -420,32 +413,28 @@ std::vector<Result> fitAll(const std::vector<Sample> &samples, Options options)
 
 void apply(EntryList &propellant, const Result &result)
 {
-    auto values = result.base;
-    for (std::size_t i = 0; i < result.params.size() && i < result.after.size(); ++i)
-        values[static_cast<std::size_t>(result.params[i])] = result.after[i];
-    if (result.model == Model::Physical)
+    if (result.model == Model::Original)
     {
-        // physRef: the load's Ba, a0, z1, z2 at this moment (apply the original model's result first); keep the effective grain
-        // geometry of the powder when the load already carries one
-        PhysicalBurn burn{.Ba = values[0], .a0 = values[1], .z1 = values[2], .z2 = values[3]};
-        if (const auto old = readPhysicalBurn(propellant))
-        {
-            burn.grain = old->grain;
-            burn.grainLd = old->grainLd;
-            burn.grainHole = old->grainHole;
-            burn.grainAmplitude = old->grainAmplitude;
-        }
-        writePhysicalBurn(propellant, burn);
+        for (std::size_t i = 0; i < result.params.size() && i < result.after.size(); ++i)
+            propellant.set(name(result.params[i]), result.after[i]);
         return;
     }
-    for (const Param p : result.params) propellant.set(name(p), values[static_cast<std::size_t>(p)]);
+    SimInput fitted;
+    fitted.physicalBurn = result.base;
+    for (std::size_t i = 0; i < result.params.size() && i < result.after.size(); ++i) field(fitted, result.params[i]) = result.after[i];
+    writePhysicalBurn(propellant, fitted.physicalBurn);  // physRef: the load's Ba, a0, z1, z2 at this moment (the original's result first)
 }
 
 void apply(EntryList &propellant, const std::vector<Result> &results)
 {
+    bool applied = false;
     for (const Model m : {Model::Original, Model::Physical})  // the physical values refer to the original's values: those first
         for (const Result &r : results)
-            if (r.model == m && r.improved) apply(propellant, r);
+            if (r.model == m && (r.improved || (applied && m == Model::Physical)))
+            {
+                apply(propellant, r);
+                applied = true;
+            }
 }
 
 double fitQuality(const Result &result)

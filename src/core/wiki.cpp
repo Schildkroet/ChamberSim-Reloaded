@@ -141,60 +141,51 @@ QString imageHtml(const QString &inner, const ImageResolver &images, int pageWid
 }
 
 // ---- inline formatting ----
+
+// Replaces every match of `re` by what `replacement` returns for it.
+template <class F>
+void replaceMatches(QString &text, const QRegularExpression &re, F replacement)
+{
+    QString out;
+    qsizetype pos = 0;
+    for (auto it = re.globalMatch(text); it.hasNext();)
+    {
+        const QRegularExpressionMatch m = it.next();
+        out += QStringView(text).mid(pos, m.capturedStart() - pos);
+        out += replacement(m);
+        pos = m.capturedEnd();
+    }
+    text = out + text.mid(pos);
+}
+
 QString inlineHtml(const QString &raw, const ImageResolver &images, int pageWidth)
 {
+    QString text = raw;
+    // finished HTML is kept in a list, with a private-use character as its placeholder in the text
+    const auto keep = [](QStringList &list, const QString &html, char16_t first)
+    {
+        list << html;
+        return QChar(static_cast<char16_t>(first + list.size() - 1));
+    };
     // images first (they contain characters that the later rules would touch)
     QStringList imageHtmls;
-    QString text = raw;
-    {
-        static const QRegularExpression re(u"\\{\\{(.+?)\\}\\}"_s);
-        QString out;
-        qsizetype pos = 0;
-        for (auto it = re.globalMatch(text); it.hasNext();)
-        {
-            const auto m = it.next();
-            out += text.mid(pos, m.capturedStart() - pos);
-            out += QChar(static_cast<char16_t>(0xE000 + imageHtmls.size()));  // private-use placeholder
-            imageHtmls << imageHtml(m.captured(1), images, pageWidth);
-            pos = m.capturedEnd();
-        }
-        text = out + text.mid(pos);
-    }
+    static const QRegularExpression image(u"\\{\\{(.+?)\\}\\}"_s);
+    replaceMatches(text, image, [&](const auto &m) { return keep(imageHtmls, imageHtml(m.captured(1), images, pageWidth), 0xE000); });
     // monospace spans keep their content literal
     QStringList monoSpans;
-    {
-        static const QRegularExpression re(u"''(.+?)''"_s);
-        QString out;
-        qsizetype pos = 0;
-        for (auto it = re.globalMatch(text); it.hasNext();)
-        {
-            const auto m = it.next();
-            out += text.mid(pos, m.capturedStart() - pos);
-            out += QChar(static_cast<char16_t>(0xE100 + monoSpans.size()));
-            monoSpans << u"<tt>%1</tt>"_s.arg(escape(m.captured(1)));
-            pos = m.capturedEnd();
-        }
-        text = out + text.mid(pos);
-    }
+    static const QRegularExpression mono(u"''(.+?)''"_s);
+    replaceMatches(text, mono, [&](const auto &m) { return keep(monoSpans, u"<tt>%1</tt>"_s.arg(escape(m.captured(1))), 0xE100); });
     // links [[target|text]]
     QStringList links;
-    {
-        static const QRegularExpression re(u"\\[\\[(.+?)\\]\\]"_s);
-        QString out;
-        qsizetype pos = 0;
-        for (auto it = re.globalMatch(text); it.hasNext();)
-        {
-            const auto m = it.next();
-            out += text.mid(pos, m.capturedStart() - pos);
-            out += QChar(static_cast<char16_t>(0xE200 + links.size()));
-            const QString target = m.captured(1).section(u'|', 0, 0).trimmed();
-            const QString label = m.captured(1).contains(u'|') ? m.captured(1).section(u'|', 1) : target;
-            const QString href = target.contains(u'@') && !target.contains(u':') ? u"mailto:"_s + target : target;
-            links << u"<a href=\"%1\">%2</a>"_s.arg(escape(href), escape(label));
-            pos = m.capturedEnd();
-        }
-        text = out + text.mid(pos);
-    }
+    static const QRegularExpression link(u"\\[\\[(.+?)\\]\\]"_s);
+    replaceMatches(text, link,
+                   [&](const auto &m)
+                   {
+                       const QString target = m.captured(1).section(u'|', 0, 0).trimmed();
+                       const QString label = m.captured(1).contains(u'|') ? m.captured(1).section(u'|', 1) : target;
+                       const QString href = target.contains(u'@') && !target.contains(u':') ? u"mailto:"_s + target : target;
+                       return keep(links, u"<a href=\"%1\">%2</a>"_s.arg(escape(href), escape(label)), 0xE200);
+                   });
 
     text = escape(text);
 
@@ -202,31 +193,19 @@ QString inlineHtml(const QString &raw, const ImageResolver &images, int pageWidt
     static const QRegularExpression colorOpen(u"&lt;color\\s+([^&]+?)&gt;"_s), sizeOpen(u"&lt;size[ =]\\s*(\\d+)(%?)&gt;"_s);
     text.replace(u"&lt;/color&gt;"_s, u"</span>"_s);
     text.replace(u"&lt;/size&gt;"_s, u"</span>"_s);
-    {
-        QString out;
-        qsizetype pos = 0;
-        for (auto it = colorOpen.globalMatch(text); it.hasNext();)
-        {
-            const auto m = it.next();
-            out += text.mid(pos, m.capturedStart() - pos);
-            const QString c = colorOf(m.captured(1));
-            out += c.isEmpty() ? u"<span>"_s : u"<span style=\"color:%1\">"_s.arg(c);
-            pos = m.capturedEnd();
-        }
-        text = out + text.mid(pos);
-        out.clear();
-        pos = 0;
-        for (auto it = sizeOpen.globalMatch(text); it.hasNext();)
-        {
-            const auto m = it.next();
-            out += text.mid(pos, m.capturedStart() - pos);
-            const double n = m.captured(1).toDouble();
-            const double pt = m.captured(2) == u"%" ? 10.0 * n / 100.0 : n;  // percentages refer to a 10 pt base
-            out += u"<span style=\"font-size:%1pt\">"_s.arg(pt);
-            pos = m.capturedEnd();
-        }
-        text = out + text.mid(pos);
-    }
+    replaceMatches(text, colorOpen,
+                   [](const auto &m)
+                   {
+                       const QString c = colorOf(m.captured(1));
+                       return c.isEmpty() ? u"<span>"_s : u"<span style=\"color:%1\">"_s.arg(c);
+                   });
+    replaceMatches(text, sizeOpen,
+                   [](const auto &m)
+                   {
+                       const double n = m.captured(1).toDouble();
+                       const double pt = m.captured(2) == u"%" ? 10.0 * n / 100.0 : n;  // percentages refer to a 10 pt base
+                       return u"<span style=\"font-size:%1pt\">"_s.arg(pt);
+                   });
 
     // emphasis (no nesting problems for the combinations the manual shows)
     static const QRegularExpression bold(u"\\*\\*(.+?)\\*\\*"_s), italic(u"(?<!:)//(.+?)//"_s), underline(u"__(.+?)__"_s);

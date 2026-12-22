@@ -20,13 +20,13 @@
 #pragma once
 
 #include "loadfile.h"
+#include "physicalpowders.h"
 #include "projectdata.h"
 #include "simconfig.h"
 
 #include <QString>
 #include <QStringList>
 
-#include <array>
 #include <vector>
 
 // Fits a powder's model values to the measured charges of one or more loads (Levenberg-Marquardt).
@@ -94,7 +94,7 @@ struct Result
     int iterations{};
     bool improved{};
     Model model{Model::Original};
-    std::array<double, 4> base{};  // Ba, a0, z1, z2 at the start
+    PhysicalBurn base;  // Physical: the values at the start, with the grain geometry (not fitted)
 };
 
 // Starts from the model values of the first sample's load; all samples share them.
@@ -103,7 +103,8 @@ struct Result
 // Fits both models (shotshells: the original only); the original's result first.
 [[nodiscard]] std::vector<Result> fitAll(const std::vector<Sample> &samples, Options options);
 
-// Writes the fitted values into a load's propellant section; the list version only the improved results.
+// Writes the fitted values into a load's propellant section. The list version writes the improved results; the physical values also when only
+// the original's have changed, because they apply only together with the Ba, a0, z1, z2 they refer to.
 void apply(EntryList &propellant, const Result &result);
 void apply(EntryList &propellant, const std::vector<Result> &results);
 

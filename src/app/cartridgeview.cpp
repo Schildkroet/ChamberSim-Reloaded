@@ -492,7 +492,6 @@ void CartridgeView::paintEvent(QPaintEvent *)
     const auto Y = [&](double y) { return yPix0 - y * scale; };
 
     paintRound(p, m_round, X, Y, dark);
-    const double rb = m_round.bulletDiameter / 2.0;
     const double yBase = m_round.bulletBase(), yTip = m_round.bulletTip();
 
     // ---- dimension lines: a horizontal letter at the top of each line, the values are listed in the table ----

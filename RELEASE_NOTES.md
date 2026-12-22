@@ -30,6 +30,17 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
 
 ### Fixed
 
+- **Fitting a powder.** Applying a fit dropped the grain geometry of the Physical Model, and a fit that improved only the GRT values
+  switched the powder's physical burn values off. A fit of z1 or z2 alone could also put z1 above z2.
+- **Ladder steps say why they failed.** Every failed step was called "charge too high"; it now also names a stuck bullet or invalid
+  input. The table of the Charge tab follows the chosen charge unit.
+- **Existing files are not replaced without asking** when the program adds the file name suffix (load, record, PDF).
+- **Settings: Cancel, Esc and the close button undo everything** that Apply has changed, including the solver profile and the database.
+- **Measurements keep their exact values.** Leaving the temperature, air pressure or humidity field rounded the stored value and marked
+  the load as changed.
+- **Smaller corrections:** the burn-rate chart shows the z1 and z2 in use; the throat angle is no longer shown as a length; the report
+  shows "–" instead of a red mark when the powder burns out after the muzzle; a load given by a relative path opens only once.
+
 - **Reload Swiss bulk densities.** All 14 RS powders take the bulk density of Reload Swiss's data sheets. RS14 had a
   placeholder of 900 g/l instead of about 320 g/l, so its case fill (load ratio) was shown at about a third of the real
   value.

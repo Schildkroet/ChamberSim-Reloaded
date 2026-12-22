@@ -35,8 +35,9 @@
 #include "measurementview.h"
 #include "powderfitdialog.h"
 #include "buttonstyle.h"
-#include "chargeview.h"
+#include "laddercells.h"
 #include "propertypanel.h"
+#include "roundedcard.h"
 #include "reportview.h"
 #include "selectrecorddialog.h"
 #include "theme.h"
@@ -138,23 +139,6 @@ QImage renderOffscreen(QWidget &w, QSize size)
     w.hide();
     return img;
 }
-
-// A rounded panel painted from the current palette (a style sheet with palette() would not follow a theme change).
-class ResultCard : public QFrame
-{
-public:
-    using QFrame::QFrame;
-
-protected:
-    void paintEvent(QPaintEvent *) override
-    {
-        QPainter p(this);
-        p.setRenderHint(QPainter::Antialiasing);
-        p.setBrush(palette().brush(QPalette::AlternateBase));
-        p.setPen(palette().color(QPalette::Mid));
-        p.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), 6, 6);
-    }
-};
 
 // A small line icon for a result card, painted in the palette's text colour (follows the theme, no image files).
 class CardGlyph : public QWidget
@@ -298,13 +282,7 @@ LoadView::LoadView(QWidget *parent)
     m_comparison->setTextFormat(Qt::RichText);
 
     // The four key results as large cards, the rest in three captioned groups (index = position in m_values).
-    struct Entry
-    {
-        QString label;
-        QString tip;
-    };
-    const std::array<Entry, 4> cards = {Entry{tr("Maximum pressure"), {}}, Entry{tr("Muzzle velocity"), {}},
-                                        Entry{tr("Projectile energy"), {}}, Entry{tr("Barrel time (BT)"), {}}};
+    const std::array<QString, 4> cards{tr("Maximum pressure"), tr("Muzzle velocity"), tr("Projectile energy"), tr("Barrel time (BT)")};
     struct Group
     {
         QString title;
@@ -323,8 +301,8 @@ LoadView::LoadView(QWidget *parent)
     cardRow->setSpacing(8);
     for (std::size_t i = 0; i < cards.size(); ++i)
     {
-        auto *card = new ResultCard;
-        auto *caption = new QLabel(cards[i].label);
+        auto *card = new RoundedCard(6.0);
+        auto *caption = new QLabel(cards[i]);
         QLabel *value = valueLabel();
         value->setTextFormat(Qt::RichText);
         auto *cl = new QVBoxLayout(card);
@@ -394,16 +372,16 @@ LoadView::LoadView(QWidget *parent)
     infoCol->addLayout(results);
     // white on red: the maximum pressure is above the permitted one
     m_overpressure->setObjectName(u"overpressureWarning"_s);
-    setupBanner(m_overpressure, m_overpressureText, QColor(0xc4, 0x2b, 0x1c), Qt::white, QStyle::SP_MessageBoxWarning);
+    setupBanner(m_overpressure, m_overpressureText, QColor(theme::kOverpressureFill), Qt::white, QStyle::SP_MessageBoxWarning);
     // dark on orange: the Physical Model runs without the powder's physical burn values
     m_burnNotice->setObjectName(u"burnValuesNotice"_s);
     m_burnNoticeText->setObjectName(u"burnValuesNoticeText"_s);
-    setupBanner(m_burnNotice, m_burnNoticeText, QColor(0xff, 0xb3, 0x47), QColor(0x2b, 0x1a, 0x00), QStyle::SP_MessageBoxInformation);
+    setupBanner(m_burnNotice, m_burnNoticeText, QColor(theme::kOrangeFill), QColor(theme::kTextOnOrange), QStyle::SP_MessageBoxInformation);
     m_burnNoticeText->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::TextSelectableByMouse);
     connect(m_burnNoticeText, &QLabel::linkActivated, this, [this] { offerPhysicalBurn(); });
     m_outdatedNotice->setObjectName(u"outdatedPowderNotice"_s);
     m_outdatedNoticeText->setObjectName(u"outdatedPowderNoticeText"_s);
-    setupBanner(m_outdatedNotice, m_outdatedNoticeText, QColor(0xff, 0xb3, 0x47), QColor(0x2b, 0x1a, 0x00),
+    setupBanner(m_outdatedNotice, m_outdatedNoticeText, QColor(theme::kOrangeFill), QColor(theme::kTextOnOrange),
                 QStyle::SP_MessageBoxInformation);
     m_outdatedNoticeText->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::TextSelectableByMouse);
     connect(m_outdatedNoticeText, &QLabel::linkActivated, this, [this] { offerPowderUpdate(); });
@@ -539,6 +517,7 @@ LoadView::LoadView(QWidget *parent)
                 m_chamber->update();
                 applyChartUnits();
                 updateLadderUi();
+                m_chargeView->setLadder(m_ladder, m_focus, m_input.maxPressure_bar);
                 showResult();
             });
     connect(&SolverPreferences::instance(), &SolverPreferences::changed, this, &LoadView::recompute);
@@ -877,7 +856,7 @@ void LoadView::recompute()
     m_result = m_ladder[static_cast<std::size_t>(m_focus)].result;
     LOG_Debug() << "Simulated" << title() << ":" << m_ladder.size() << "ladder step(s), focus" << m_focus << ", pmax"
                 << m_result.maxPressure_bar << "bar, v0" << m_result.muzzleVelocity_ms << "m/s";
-    if (!m_result.ok()) LOG_Warn() << "Simulation of" << title() << "failed (charge too high, input out of range?)";
+    if (!m_result.ok()) LOG_Warn() << "Simulation of" << title() << "failed:" << ladderFailureText(m_result.status);
     m_focusInput = m_input;
     m_focusInput.charge_g = m_ladder[static_cast<std::size_t>(m_focus)].charge_g;
 
@@ -885,8 +864,7 @@ void LoadView::recompute()
     m_chart->setLadder(otherLadderResults());
     m_cartridge->setLoad(m_file, m_focusInput);
     m_chamber->setLoad(m_file, m_focusInput);
-    if (m_input.vivacityBa > 0.0) m_vivacity->setCurve(csr::vivacityCurve(m_input, calibration()), m_input.z1, m_input.z2);
-    else m_vivacity->clear();
+    showBurnRate(*m_vivacity);
     m_measurements->setPredictor(
         [in = m_input, cal = &calibration()](double charge_g)
         {
@@ -902,6 +880,13 @@ void LoadView::recompute()
     m_chargeView->setLadder(m_ladder, m_focus, m_input.maxPressure_bar);
     showResult();
     m_report->invalidate();
+}
+
+void LoadView::showBurnRate(VivacityChart &chart) const
+{
+    if (m_input.vivacityBa <= 0.0) return chart.clear();
+    const auto [z1, z2] = csr::burnLimits(m_input, calibration());
+    chart.setCurve(csr::vivacityCurve(m_input, calibration()), z1, z2);
 }
 
 bool LoadView::isGrtFile() const
@@ -1105,26 +1090,20 @@ void LoadView::updateLadderUi()
             auto *item = new QTableWidgetItem(text);
             item->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
             m_ladderTable->setItem(row, col, item);
+            return item;
         };
         cell(0, shown(s.charge_g, Quantity::BulletMass));
         if (s.result.ok())
         {
-            cell(1, shown(s.result.maxPressure_bar, Quantity::Pressure));
-            if (m_input.maxPressure_bar > 0.0 && s.result.maxPressure_bar > m_input.maxPressure_bar)
-            {
-                QTableWidgetItem *item = m_ladderTable->item(row, 1);
-                item->setForeground(Qt::white);
-                item->setBackground(QColor(0xc4, 0x2b, 0x1c));
-                item->setText(u"\u26a0 "_s + item->text());
-                item->setToolTip(tr("Above the permitted maximum pressure %1").arg(shown(m_input.maxPressure_bar, Quantity::Pressure)));
-            }
+            markOverpressure(cell(1, shown(s.result.maxPressure_bar, Quantity::Pressure)), s.result.maxPressure_bar,
+                             m_input.maxPressure_bar);
             cell(2, shown(s.result.muzzleVelocity_ms, Quantity::Velocity));
             cell(3, shown(s.result.muzzleEnergy_J, Quantity::Energy));
             cell(4, loadRatioText(s.result.loadRatio));
         }
         else
         {
-            cell(1, tr("charge too high"));
+            cell(1, ladderFailureText(s.result.status));
             for (int c = 2; c < 5; ++c) cell(c, noValueText());
         }
     }
@@ -1148,7 +1127,7 @@ csr::report::Data LoadView::reportData() const
     const QImage curvesImage = renderOffscreen(curves, {1100, 560});
 
     VivacityChart burn;
-    if (m_input.vivacityBa > 0.0) burn.setCurve(csr::vivacityCurve(m_input, calibration()), m_input.z1, m_input.z2);
+    showBurnRate(burn);
     const QImage burnImage = renderOffscreen(burn, {1100, 600});
 
     QImage stacked(1100, curvesImage.height() + burnImage.height(), QImage::Format_ARGB32);

@@ -111,9 +111,9 @@ UnitConverterDialog::UnitConverterDialog(QWidget *parent)
     connect(this, &QDialog::finished, this,
             [this]
             {
-                QSettings s;
-                s.setValue(QLatin1String(kQuantityKey), m_quantity->currentData().toInt());
-                s.setValue(QLatin1String(kUnitKey), m_from->currentData().toString());
+                QSettings settings;
+                settings.setValue(QLatin1String(kQuantityKey), m_quantity->currentData().toInt());
+                settings.setValue(QLatin1String(kUnitKey), m_from->currentData().toString());
             });
 }
 

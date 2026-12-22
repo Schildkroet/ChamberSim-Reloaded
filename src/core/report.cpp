@@ -223,6 +223,11 @@ Data buildData(const LoadFile &lf, const SimInput &in, const SimResult &r, const
             num(u"result.BurnOutTime"_s, r.points[r.indexBurnout].t_ms, Quantity::Time);
             num(u"result.BurnOutPos"_s, r.points[r.indexBurnout].x_mm, Quantity::Length);
         }
+        else
+        {  // burns on after the muzzle
+            txt(u"result.BurnOutTime"_s, u"–"_s);
+            txt(u"result.BurnOutPos"_s, u"–"_s);
+        }
         d.set(u"result.Efficiency"_s, Value::ofFraction(r.efficiency));
         num(u"result.IPSCFactor"_s, r.ipscFactor);
         num(u"result.MIPFactor"_s, r.mipFactor);

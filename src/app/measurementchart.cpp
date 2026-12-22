@@ -19,6 +19,8 @@
 
 #include "measurementchart.h"
 
+#include "chartcursor.h"
+
 #include <QChart>
 #include <QEvent>
 #include <QLegend>
@@ -32,6 +34,7 @@
 #include <QValueAxis>
 
 #include <algorithm>
+#include <cmath>
 #include <limits>
 
 namespace
@@ -323,13 +326,9 @@ void MeasurementChart::drawForeground(QPainter *painter, const QRectF &rect)
     const double x = sceneX(csr::units::toDisplay(charge_g, *m_chargeUnit));
 
     const auto unit = [](const csr::units::Unit &u) { return QString::fromUtf8(u.symbol); };
-    QList<QString> lines{tr("Charge: %1 %2").arg(format(charge_g, *m_chargeUnit), unit(*m_chargeUnit))};
-    QList<QColor> colors{palette().color(QPalette::Text)};
-    const auto add = [&](const QString &l, const QColor &c)
-    {
-        lines.append(l);
-        colors.append(c);
-    };
+    QList<chartcursor::Line> lines{
+        {tr("Charge: %1 %2").arg(format(charge_g, *m_chargeUnit), unit(*m_chargeUnit)), palette().color(QPalette::Text)}};
+    const auto add = [&](const QString &l, const QColor &c) { lines.append({l, c}); };
     if (pred)
     {
         add(tr("Velocity (sim.): %1 %2").arg(format(pred->velocity_ms, *m_velocityUnit), unit(*m_velocityUnit)), kVelocity);
@@ -360,10 +359,7 @@ void MeasurementChart::drawForeground(QPainter *painter, const QRectF &rect)
 
     painter->save();
     painter->setRenderHint(QPainter::Antialiasing);
-    QColor lineColor = palette().color(QPalette::Text);
-    lineColor.setAlpha(140);
-    painter->setPen(QPen(lineColor, 1.0, Qt::DashLine));
-    painter->drawLine(QPointF(x, plot.top()), QPointF(x, plot.bottom()));
+    chartcursor::drawLine(*painter, plot, x, palette());
     if (pred)
     {
         const double cx = csr::units::toDisplay(charge_g, *m_chargeUnit);
@@ -375,31 +371,8 @@ void MeasurementChart::drawForeground(QPainter *painter, const QRectF &rect)
         } dots[] = {{m_simVelocity, csr::units::toDisplay(pred->velocity_ms, *m_velocityUnit), kVelocity},
                     {m_simPressure, csr::units::toDisplay(pred->pressure_bar, *m_pressureUnit), kPressure}};
         for (const auto &d : dots)
-        {
-            painter->setPen(QPen(palette().color(QPalette::Base), 1.5));
-            painter->setBrush(d.color);
-            painter->drawEllipse(chart()->mapToScene(chart()->mapToPosition({cx, d.value}, d.series)), 4.0, 4.0);
-        }
+            chartcursor::drawDot(*painter, chart()->mapToScene(chart()->mapToPosition({cx, d.value}, d.series)), d.color, palette());
     }
-    QFont f = font();
-    f.setPointSizeF(f.pointSizeF() * 0.9);
-    painter->setFont(f);
-    const QFontMetricsF fm(f);
-    double w = 0.0;
-    for (const QString &l : lines) w = std::max(w, fm.horizontalAdvance(l));
-    const double pad = 6.0, h = lines.size() * fm.height() + 2 * pad;
-    w += 2 * pad;
-    QRectF box(x + 10.0, plot.top() + 6.0, w, h);  // right of the line, on the left near the right edge
-    if (box.right() > plot.right()) box.moveRight(x - 10.0);
-    QColor bg = palette().color(QPalette::Base);
-    bg.setAlpha(230);
-    painter->setPen(QPen(palette().color(QPalette::PlaceholderText), 1.0));
-    painter->setBrush(bg);
-    painter->drawRoundedRect(box, 4.0, 4.0);
-    for (qsizetype i = 0; i < lines.size(); ++i)
-    {
-        painter->setPen(colors[i]);
-        painter->drawText(QPointF(box.left() + pad, box.top() + pad + fm.ascent() + i * fm.height()), lines[i]);
-    }
+    chartcursor::drawBox(*painter, plot, x, lines, font(), palette());
     painter->restore();
 }
