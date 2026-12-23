@@ -7,7 +7,8 @@ pressure, muzzle pressure, projectile energy, muzzle velocity, barrel
 time, burnout pressure, gas outflow velocity, projectile speed
 (revolutions per minute), recoil energy, load ratio, the fraction of
 burnt powder, the effective efficiency and the heat and friction loss.
-The model in use is named above the values.
+The model in use is named above the values. A load
+ratio above 100 % is a compressed load and is marked *(C!)*.
 
 Warnings appear in colored banners: *Above the permitted maximum
 pressure*, *Charge too high* (the charge does not fit into the case
@@ -20,16 +21,18 @@ data-reference="sec:propellant">6.3</a>).
 ## Chart
 
 The big chart shows pressure, energy and velocity as curves. A drop-down
-menu switches the horizontal axis between time and position. Vertical
+menu switches the horizontal axis between time and position (the bullet
+travel from its start position). Vertical
 lines mark the transitions of the powder burn (z1, z2), the position of
 the maximum pressure, burnout and 95 % of the muzzle velocity. The
-colored bands show the permitted maximum pressure. Move the mouse over
+colored bands, named in the legend, show the permitted maximum pressure. Move the mouse over
 the chart to read the values at that point.
 
 ## Burn-rate chart
 
 The smaller chart shows the burn rate $B_a\cdot\varphi(z)$ over the
-burnt fraction.
+burnt fraction. In a narrow window it sits below the results instead of
+beside them.
 
 ## Reference overlay
 

@@ -21,7 +21,7 @@
 \setlength{\parskip}{6pt}
 
 % Two versions: the manual's own revision, and the program version it describes (build.sh takes the latter from CMakeLists.txt)
-\newcommand{\manualversion}{1.2}
+\newcommand{\manualversion}{1.3}
 \providecommand{\programversion}{0.3}
 
 \definecolor{accent}{HTML}{2A7FBF}
@@ -446,19 +446,22 @@ and handgun results.
 \subsection{Results tab}
 The \ui{Results} tab shows a summary of the load and the key values: maximum pressure, muzzle pressure, projectile energy, muzzle
 velocity, barrel time, burnout pressure, gas outflow velocity, projectile speed (revolutions per minute), recoil energy, load ratio, the fraction of burnt
-powder, the effective efficiency and the heat and friction loss. The model in use is named above the values.
+powder, the effective efficiency and the heat and friction loss. The model in use is named above the values. A load ratio above 100\,\% is a compressed load and is
+marked \emph{(C!)}.
 
 Warnings appear in colored banners: \emph{Above the permitted maximum pressure}, \emph{Charge too high} (the charge does not fit into the case behind
 the bullet) and \emph{Invalid input} (the simulation cannot run with these values). Two orange notices concern the powder: \emph{No physical burn
 values} and \emph{Powder values differ from the database} (see section~\ref{sec:propellant}).
 
 \subsection{Chart}
-The big chart shows pressure, energy and velocity as curves. A drop-down menu switches the horizontal axis between time and position. Vertical
+The big chart shows pressure, energy and velocity as curves. A drop-down menu switches the horizontal axis between time and position (the bullet travel from its start
+position). Vertical
 lines mark the transitions of the powder burn (z1, z2), the position of the maximum pressure, burnout and 95\,\% of the muzzle velocity. The colored
-bands show the permitted maximum pressure. Move the mouse over the chart to read the values at that point.
+bands, named in the legend, show the permitted maximum pressure. Move the mouse over the chart to read the values at that point.
 
 \subsection{Burn-rate chart}
-The smaller chart shows the burn rate $B_a\cdot\varphi(z)$ over the burnt fraction.
+The smaller chart shows the burn rate $B_a\cdot\varphi(z)$ over the burnt fraction. In a narrow window it sits
+below the results instead of beside them.
 
 \subsection{Reference overlay}
 \menu{File}\sep\ui{Overlay reference result\dots} (Ctrl+R) draws a saved result (a JSON file, for example from a run of the original program) as dashed

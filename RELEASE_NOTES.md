@@ -19,6 +19,14 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
 - **Caliber 8.6 Blackout (8.6 BLK).** Case and chamber dimensions, rifling and the maximum pressure (62,000 psi =
   4275 bar) from SAAMI's drawing of 2026; the case capacity (47.8 grain H₂O) is estimated from the outline like for the
   other calibers, so measure your own brass for best results.
+- **Caliber 6 mm GT.** Case and chamber dimensions from SAAMI's drawing of 2022.
+- **Compressed loads are marked.** A load ratio above 100 % shows *(C!)*, in the results and in the ladder table.
+- **Charts.** The position axis now shows the bullet travel from its start position (0 at the left edge) instead of the position
+  of the bullet base. The permitted-pressure bands are named in the legend, and in a narrow window the burn-rate chart moves below
+  the results instead of being cut off.
+- **`csr_sim` and GRT files.** `*.grtload` files are calculated with GRT Original by default, like in the program (before: the
+  Physical Model unless `--grt-original` was given). Each row also names the model and the permitted pressure and flags a load
+  above it.
 
 - **Physical Model: start loads of rifle cartridges.** Within a load table the model's pressure rose too little from the start to
   the maximum load, so start loads came out too high (+1.5 % against the maximum load, Reload Swiss +8 %) and the velocity gained too
@@ -59,6 +67,14 @@ Changes in ChamberSim Reloaded. Pre-built binaries are on the
   the load as changed.
 - **Smaller corrections:** the burn-rate chart shows the z1 and z2 in use; the throat angle is no longer shown as a length; the report
   shows "–" instead of a red mark when the powder burns out after the muzzle; a load given by a relative path opens only once.
+- **Bullets seated less deep than their boat tail** (or hollow base) now take only the part inside the case off the case volume,
+  so such loads give slightly different pressures and velocities.
+- **"Invalid input" names the box** that is wrong.
+- **Calibers without a groove diameter:** the bullet lists of the new-load dialog and of the load filter by the bullet diameter.
+- **Measurements:** a charge name made from the charge follows it when the charge is changed.
+- **Database:** a missing C.I.P. date stays empty instead of becoming today's date, and exporting one of your own bullets no longer
+  warns that "gValid must be true or false".
+- **Translations:** the messages of the chronograph file import and the close button of the dialogs were shown in English.
 
 - **Reload Swiss bulk densities.** All 14 RS powders take the bulk density of Reload Swiss's data sheets. RS14 had a
   placeholder of 900 g/l instead of about 320 g/l, so its case fill (load ratio) was shown at about a third of the real
