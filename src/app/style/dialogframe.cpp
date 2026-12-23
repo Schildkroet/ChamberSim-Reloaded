@@ -21,6 +21,7 @@
 #include "titlebar.h"
 #include "windowborder.h"
 
+#include <QCoreApplication>
 #include <QDialog>
 #include <QGuiApplication>
 #include <QLibrary>
@@ -98,6 +99,8 @@ bool x11Compositing()
 
 class DialogTitleBar : public QWidget
 {
+    Q_DECLARE_TR_FUNCTIONS(DialogTitleBar)
+
 public:
     DialogTitleBar(QDialog *dialog, QLabel *title, int height)
         : QWidget(dialog)

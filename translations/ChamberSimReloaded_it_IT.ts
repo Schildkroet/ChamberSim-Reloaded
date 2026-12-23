@@ -373,7 +373,7 @@
 <context>
     <name>DialogTitleBar</name>
     <message>
-        <location filename="../src/app/style/dialogframe.cpp" line="+114"/>
+        <location filename="../src/app/style/dialogframe.cpp" line="+117"/>
         <source>Close</source>
         <translation>Chiudi</translation>
     </message>
@@ -3421,7 +3421,7 @@ pressione Δ</translation>
 <context>
     <name>csr</name>
     <message>
-        <location filename="../src/core/load/chronograph.cpp" line="+112"/>
+        <location filename="../src/core/load/chronograph.cpp" line="+113"/>
         <location line="+560"/>
         <source>Series %1</source>
         <translation>Serie %1</translation>

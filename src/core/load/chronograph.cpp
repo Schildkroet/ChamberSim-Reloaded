@@ -82,9 +82,10 @@ QStringList splitLine(const QString &line, QChar separator)
     return fields;
 }
 
+// lupdate files the tr() calls below under the namespace; the context here has to be the same
 QString tr(const char *text)
 {
-    return QCoreApplication::translate("csr::chronograph", text);
+    return QCoreApplication::translate("csr", text);
 }
 
 QString unknownFile()
